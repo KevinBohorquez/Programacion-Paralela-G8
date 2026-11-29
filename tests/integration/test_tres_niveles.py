@@ -148,6 +148,7 @@ def test_v3_suma_n_y_cierre_de_e2(np_, tmp_path):
 
 def test_hilos_por_trabajador_y_csv(tmp_path):
     fila, v, e = correr(3, tmp_path / "r.csv", hilos=3)
+    assert v["rangos"][0]["hilos"] == 1, "el maestro no usa hilos OpenMP"
     for r in v["rangos"][1:]:
         assert r["hilos"] == 3, r
     assert fila["backend"] == "mpi_omp_cuda"

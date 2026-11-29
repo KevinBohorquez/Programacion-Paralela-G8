@@ -24,7 +24,9 @@ struct ResumenRango {
     std::uint64_t hilos = 1;     // hilos OpenMP efectivos de este rango (1 si no hay OpenMP)
     std::string schedule;        // schedule efectivo de este rango (vacío si no hay OpenMP)
     bool coherente = true;
-    std::uint64_t trabajadores_gpu = 0;  // solo en el rango 0 de mpi_omp_cuda (EXT3): rangos que usaron GPU
+    // Solo en el rango 0 de mpi_omp_cuda (EXT3), que es el maestro y resume a los trabajadores para el CSV:
+    std::uint64_t trabajadores_gpu = 0;     // rangos que usaron GPU
+    std::uint64_t hilos_trabajadores = 0;   // hilos de cada trabajador de CPU (1 si todos usaron GPU)
 };
 
 // Esquema de reparto: procesa su parte y devuelve el acumulador local y su resumen.

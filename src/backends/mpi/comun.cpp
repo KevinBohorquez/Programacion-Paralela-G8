@@ -138,7 +138,7 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
                           << " OMP_PLACES=" << entorno_o("OMP_PLACES", "no_definida") << '\n';
             if (cfg.backend == "mpi_omp_cuda")  // EXT3: res es el del maestro, que resume a los trabajadores
                 std::cout << "[verif] tres_niveles procesos=" << procesos << " trabajadores_gpu=" << res.trabajadores_gpu
-                          << " hilos_por_trabajador_cpu=" << res.hilos << " schedule=" << res.schedule
+                          << " hilos_por_trabajador_cpu=" << res.hilos_trabajadores << " schedule=" << res.schedule
                           << " OMP_PROC_BIND=" << entorno_o("OMP_PROC_BIND", "no_definida")
                           << " OMP_PLACES=" << entorno_o("OMP_PLACES", "no_definida") << '\n';
             std::uint64_t suma_local = 0;
@@ -184,7 +184,9 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
                 fila.acc = g;
                 fila.meta = pp::capturar_metadatos();
                 fila.meta.tiempo_s = tiempo;
-                fila.meta.hilos_usados = static_cast<int>(res.hilos);
+                // En mpi_omp_cuda el rango 0 es el maestro: el CSV lleva los hilos de los trabajadores de CPU.
+                fila.meta.hilos_usados =
+                    static_cast<int>(cfg.backend == "mpi_omp_cuda" ? res.hilos_trabajadores : res.hilos);
                 fila.meta.schedule_usado = res.schedule;
                 fila.meta.procesos = procesos;
                 fila.meta.nodos = nodos;

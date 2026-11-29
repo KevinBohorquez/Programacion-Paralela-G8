@@ -221,7 +221,8 @@ mpi_pi::ResumenRango esquema_tres_niveles(MPI_Comm comm, const pp::Configuracion
 
     // El rango 0 resume a los trabajadores para el CSV: hilos y schedule de los trabajadores de CPU
     // (1 y vacío si todos usaron GPU) y cuántos rangos usaron GPU (decide si se escribe la grilla).
-    res.hilos = hilos_cpu > 0 ? hilos_cpu : 1;
+    // res.hilos sigue siendo el del propio rango 0 (1 en el maestro) para su línea [verif].
+    res.hilos_trabajadores = hilos_cpu > 0 ? hilos_cpu : 1;
     res.schedule = schedule_cpu;
     res.trabajadores_gpu = estado.trabajadores_gpu;
     return res;
