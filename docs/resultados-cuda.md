@@ -1,4 +1,4 @@
-# Resultados de la extensión CUDA: X5 (T40) y EXT2 (T41)
+# Resultados de la extensión CUDA: X5 (T40), EXT2 (T41) y EXT3 (T54, T55)
 
 **Responsable:** Lita (R4) · **Revisores:** R6 (T40), David R1 (T41) · **Fecha:** 19/11/2026 · **Rama:** `lita-cuda`
 **Equipo:** Intel Core i5-12400F (6 núcleos físicos, 12 lógicos, sin núcleos E), 7,7 GiB visibles en WSL2,
@@ -121,3 +121,49 @@ tabla usa el suyo.
   grandes reducen los mensajes, pero alargan la cola final de los trabajadores de CPU. No se barrió el tamaño de bloque.
 - El kernel trabaja en doble precisión; una versión en simple precisión sería mucho más rápida en esta GPU, pero
   rompería la equivalencia exacta con la CPU (V2), que es el criterio del proyecto.
+
+## 3. EXT3 · ejecutable de tres niveles MPI + OpenMP + CUDA (T54, T55)
+
+**Ejecutable:** `pp_mpi_omp_cuda` (`src/backends/tres_niveles/`). **Motor GPU:** `src/backends/cuda/motor_gpu.cpp`
+(con CUDA) o `src/backends/tres_niveles/motor_gpu_vacio.cpp` (sin CUDA). **Contrato:** `docs/contratos.md` §6.
+**Evidencia de T55:** `results/validacion/t55_v2_tres_niveles.txt` (`scripts/cuda/evidencia_t55.sh`, una sección por GPU).
+Las mediciones de rendimiento de los tres niveles son X8 (T56), con este ejecutable.
+
+### Diseño
+
+- **El mismo E2 de EXT2**, con otra función por bloque: cada trabajador procesa sus bloques WORK con el mejor recurso
+  de su PC. El maestro, los mensajes REQ/WORK/STOP y la comprobación de cobertura no cambian.
+- **Nivel OpenMP (T54):** un trabajador de CPU llama a `ejecutar_openmp` sobre su bloque con `--hilos` y `--schedule`
+  (reducción de k, n e histograma entre hilos). Solo el hilo principal llama a MPI (`MPI_THREAD_FUNNELED`, exigido
+  igual que en el híbrido). Sin CUDA se enlaza un motor vacío y **todos** los trabajadores usan la CPU: el ejecutable
+  compila y se prueba en la imagen `pp-g8` y en la CI.
+- **Nivel GPU (T55):** los rangos de cada PC se agrupan con `MPI_Comm_split_type(MPI_COMM_TYPE_SHARED)` (equivale a
+  `OMPI_COMM_WORLD_LOCAL_RANK`, sin depender de Open MPI). Dentro de cada PC solo cuentan los trabajadores, así que en
+  la PC del maestro la GPU la toma el rango local 1 y no el maestro, que no simula. El trabajador en la posición `w`
+  usa la GPU `w` si existe (`cudaSetDevice(w)`); con una GPU por PC, solo el primero. Si no hay GPU visible, no hay
+  controlador o la GPU no sirve (p. ej. un binario sin su arquitectura), el rango vuelve a la CPU y explica el motivo.
+- **Fuera del tiempo medido:** la asignación, el contexto CUDA (espera bloqueante: el rango de GPU duerme mientras
+  corre el kernel) y la reserva de la grilla se hacen en una preparación que `ejecutar_mpi` llama antes de la barrera.
+- **Un binario para todas las GPU del equipo:** las arquitecturas por defecto son `75;89;120` (T1000 del laboratorio,
+  RTX 4060, RTX 5060 y RTX 5090 Laptop). `sm_120` exige CUDA ≥ 12.8.
+
+### Validación
+
+- **Lado CPU** (siempre, también en la CI): `ext3_cpu_*` con 1–4 procesos, 2–3 hilos, `static`/`dynamic`, H5 y bloques
+  grandes; V1 bit a bit frente a la referencia secuencial, V3 (suma de `n_local` = N y cobertura de la cola), un STOP
+  por trabajador y bloques procesados = asignados (`stop_por_trabajador=OK`). Las GPU se ocultan con
+  `CUDA_VISIBLE_DEVICES` vacío y la prueba falla si algún rango aparece con `rol=gpu`.
+- **Lado GPU** (con CUDA): `ext3_gpu_*` con 1–4 procesos, H5 y otra grilla; el primer trabajador usa la GPU y los
+  demás OpenMP, con V1 OK. Como en EXT2, la igualdad bit a bit con la GPU es empírica; el criterio formal es V2.
+- **Integración** (`tests/integration/test_tres_niveles.py`): k, n, IC de Wilson e `hist512` iguales a `pp_serial`
+  con 1/2/4 procesos y 1/3 hilos; V4; columnas del CSV; vuelta a la CPU sin GPU visible; con GPU, la asignación del
+  rango 1 y V2 frente a `pp_serial`.
+- **Compatibilidad:** `pp_mpi_estatico`, `pp_mpi_dinamico`, `pp_hibrido` y `pp_mpi_dinamico_gpu` siguen pasando todas
+  sus pruebas (V1–V4, EXT2, V2 y V8).
+
+### Límites
+
+- Una GPU por trabajador y una GPU usada por rango: para aprovechar en una misma PC la GPU y todos los núcleos se
+  lanzan dos rangos (el de GPU y uno de CPU con `--hilos` = núcleos − 1), más el maestro en su PC.
+- El reparto entre CPU y GPU es el de la cola dinámica con bloques de tamaño fijo (`--lote`); no se ajusta el tamaño
+  del bloque a cada recurso.

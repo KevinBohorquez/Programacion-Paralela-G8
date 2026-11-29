@@ -26,8 +26,11 @@ const char* nombre_nivel(int nivel) {
     }
 }
 
-// E2 y su variante con trabajador GPU (T41, mpi_dinamico_gpu) informan bloques en lugar de intervalos.
-bool es_dinamico(const std::string& backend) { return backend.rfind("mpi_dinamico", 0) == 0; }
+// E2, su variante con trabajador GPU (T41, mpi_dinamico_gpu) y el ejecutable de tres niveles (T54/T55,
+// mpi_omp_cuda, que también reparte con la cola E2) informan bloques en lugar de intervalos.
+bool es_dinamico(const std::string& backend) {
+    return backend.rfind("mpi_dinamico", 0) == 0 || backend == "mpi_omp_cuda";
+}
 
 const char* entorno_o(const char* nombre, const char* defecto) {
     const char* e = std::getenv(nombre);
@@ -56,6 +59,8 @@ std::pair<int, std::string> distribucion_por_nodo(MPI_Comm comm, int rango, int 
 }
 }  // namespace
 
+bool usa_openmp(const std::string& backend) { return backend == "hibrido" || backend == "mpi_omp_cuda"; }
+
 FuncionEscenario escenario_del_modelo(const pp::Configuracion& cfg) {
     const pp::Parametros params = cfg.params;
     const std::uint64_t clave = pp::derivar_clave(cfg.semilla, cfg.config_id);
@@ -63,7 +68,7 @@ FuncionEscenario escenario_del_modelo(const pp::Configuracion& cfg) {
     return [=](std::uint64_t j, pp::Acumulador& acc) { acc.agregar(pp::simular_escenario(params, clave, base + j)); };
 }
 
-int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esquema) {
+int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esquema, const Preparacion& preparar) {
     int provisto = 0;
     if (MPI_Init_thread(&argc, &argv, MPI_THREAD_FUNNELED, &provisto) != MPI_SUCCESS) return 2;
     int rango = 0, procesos = 1;
@@ -85,10 +90,12 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
     cfg.backend = backend;  // la etiqueta la fija el ejecutable, no el archivo de configuración
     pp::fijar_rango_progreso(rango);  // las líneas [prog] de MPI llevan rango= (solo con --progreso)
 
-    // El híbrido llama a MPI solo desde el hilo principal: exige al menos MPI_THREAD_FUNNELED.
-    if (cfg.backend == "hibrido" && provisto < MPI_THREAD_FUNNELED) {
+    // El híbrido y el de tres niveles llaman a MPI solo desde el hilo principal (los hilos OpenMP nunca
+    // lo hacen): exigen al menos MPI_THREAD_FUNNELED.
+    if (usa_openmp(cfg.backend) && provisto < MPI_THREAD_FUNNELED) {
         if (rango == 0)
-            std::cerr << "error: MPI concedió " << nombre_nivel(provisto) << " y el híbrido exige MPI_THREAD_FUNNELED\n";
+            std::cerr << "error: MPI concedió " << nombre_nivel(provisto) << " y " << cfg.backend
+                      << " exige MPI_THREAD_FUNNELED\n";
         MPI_Finalize();
         return 2;
     }
@@ -97,6 +104,7 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
     try {
         const FuncionEscenario escenario = escenario_del_modelo(cfg);
         const auto [nodos, distribucion] = distribucion_por_nodo(MPI_COMM_WORLD, rango, procesos);
+        if (preparar) preparar(MPI_COMM_WORLD, cfg);  // fuera del tiempo medido (contexto CUDA, grilla)
 
         MPI_Barrier(MPI_COMM_WORLD);
         const double t0 = MPI_Wtime();
@@ -128,6 +136,11 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
                           << " nucleos_totales=" << static_cast<std::uint64_t>(procesos) * res.hilos
                           << " schedule=" << res.schedule << " OMP_PROC_BIND=" << entorno_o("OMP_PROC_BIND", "no_definida")
                           << " OMP_PLACES=" << entorno_o("OMP_PLACES", "no_definida") << '\n';
+            if (cfg.backend == "mpi_omp_cuda")  // EXT3: res es el del maestro, que resume a los trabajadores
+                std::cout << "[verif] tres_niveles procesos=" << procesos << " trabajadores_gpu=" << res.trabajadores_gpu
+                          << " hilos_por_trabajador_cpu=" << res.hilos << " schedule=" << res.schedule
+                          << " OMP_PROC_BIND=" << entorno_o("OMP_PROC_BIND", "no_definida")
+                          << " OMP_PLACES=" << entorno_o("OMP_PLACES", "no_definida") << '\n';
             std::uint64_t suma_local = 0;
             bool coherentes = true;
             for (int r = 0; r < procesos; ++r) {
@@ -135,7 +148,7 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
                 std::cout << "[verif] rango=" << r;
                 if (es_dinamico(cfg.backend)) std::cout << " bloques=" << t[2];
                 else std::cout << " inicio=" << t[0] << " fin=" << t[1];
-                if (cfg.backend == "hibrido") std::cout << " hilos=" << t[5];
+                if (usa_openmp(cfg.backend)) std::cout << " hilos=" << t[5];
                 std::cout << " n_local=" << t[3] << '\n';
                 suma_local += t[3];
                 coherentes = coherentes && t[4] == 1;
@@ -176,7 +189,8 @@ int ejecutar_mpi(int argc, char** argv, const char* backend, const Esquema& esqu
                 fila.meta.procesos = procesos;
                 fila.meta.nodos = nodos;
                 fila.meta.distribucion = distribucion;
-                if (cfg.backend == "mpi_dinamico_gpu") {  // T41: grilla del trabajador GPU (0 = automática)
+                // T41 y T55: grilla de los trabajadores GPU (0 = automática); vacía si ningún rango usó GPU.
+                if (cfg.backend == "mpi_dinamico_gpu" || (cfg.backend == "mpi_omp_cuda" && res.trabajadores_gpu > 0)) {
                     fila.meta.bloques = cfg.bloques;
                     fila.meta.hilos_por_bloque = cfg.hilos_por_bloque;
                 }

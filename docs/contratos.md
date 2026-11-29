@@ -1,6 +1,6 @@
 # Contratos de CLI, configuración y CSV (T02)
 
-**Responsable:** David · **Revisor:** Rhamses · **Versión del contrato:** 1
+**Responsable:** David · **Revisor:** Rhamses · **Versión del contrato:** 2 (S15: backend `mpi_omp_cuda` de EXT3, T54/T55)
 
 Este documento fija las interfaces que comparten los backends. Describe lo que **ya implementan** `pp_serial`, `pp_openmp`, `pp_mpi_estatico` y `pp_mpi_dinamico` (código de Ashley en `src/core`, `src/io`, `src/stats` y de David en `src/backends/mpi`). Si algo cambia, se edita este archivo en el mismo PR y se sube la versión.
 
@@ -70,6 +70,7 @@ Todos los ejecutables aceptan las mismas opciones (`--ayuda` las lista). Cada cl
 - `--progreso`: escribe líneas de avance `[prog]` en `stderr` (formato en `docs/contrato-sala-control.md` §1); sin la opción la salida no cambia.
 - Los ejecutables MPI se lanzan con `mpirun -np P`; el número de procesos lo fija `mpirun`.
 - `pp_cuda` (EXT1, `-DPP_BUILD_CUDA=ON`, compilado en WSL con `scripts/cuda/compilar_wsl.sh`) usa el mismo núcleo que la CPU (`include/nucleo_hd.hpp`), con un hilo por escenario y lanzamientos de a lo sumo 2²⁰ escenarios para no superar el *watchdog* de Windows. Escribe `hilos = 1` y la grilla en `bloques` e `hilos_por_bloque`.
+- `pp_mpi_omp_cuda` (EXT3, T54/T55; se compila con `-DPP_BUILD_MPI=ON`, con o sin CUDA) reparte con la cola E2 y cada trabajador procesa sus bloques en GPU (el primer trabajador de cada PC con GPU) o con OpenMP (`--hilos`, `--schedule`). Sin CUDA, o sin GPU visible (`CUDA_VISIBLE_DEVICES` vacío), todos los trabajadores usan la CPU. Detalle en §6.
 - **Códigos de salida:** `0` correcto; `2` error de argumentos, configuración, E/S o MPI; `3` falló una verificación (suma ≠ N en `pp_openmp` y MPI, o V1 en MPI).
 
 ## 5. CSV de resultados
@@ -86,12 +87,12 @@ La columna `kappa` (H5) se agregó después, también **al final**. Los lectores
 
 | Columna | Tipo / unidad | Regla |
 | --- | --- | --- |
-| `backend` | texto | `serial`, `openmp`, `mpi_estatico`, `mpi_dinamico`, `hibrido`, `cuda` o `mpi_dinamico_gpu` (EXT2: E2 con el último rango en la GPU; escribe la grilla de la GPU en `bloques` e `hilos_por_bloque`). |
+| `backend` | texto | `serial`, `openmp`, `mpi_estatico`, `mpi_dinamico`, `hibrido`, `cuda`, `mpi_dinamico_gpu` (EXT2: E2 con el último rango en la GPU; escribe la grilla de la GPU en `bloques` e `hilos_por_bloque`) o `mpi_omp_cuda` (EXT3: E2 con GPU y OpenMP por trabajador; escribe la grilla solo si algún rango usó GPU). |
 | `estacion`, `regimen`, `config_id`, `semilla` | texto, texto, entero, entero | Copia de la configuración. |
 | `n`, `k` | `uint64` | `n` es lo **simulado** (debe ser igual a lo pedido, V3) y `k` las inundaciones. |
 | `p_hat`, `wilson_inf`, `wilson_sup` | reales | `k / n` e intervalo de Wilson al 95 %. |
 | `dias`, `capacidad`, `umbral`, `p01`, `p11`, `alfa`, `theta` | según §3 | Parámetros usados. |
-| `hilos` | entero | Hilos efectivos por proceso (1 si no hay OpenMP). |
+| `hilos` | entero | Hilos efectivos por proceso (1 si no hay OpenMP). En `mpi_omp_cuda`, hilos de cada trabajador de CPU (1 si todos usaron GPU). |
 | `procesos` | entero | Procesos MPI (1 si no hay MPI). |
 | `repeticion`, `calentamiento` | entero | 0 y 1 para calentamiento; 1–5 y 0 para las medidas. |
 | `schedule` | texto | `schedule` efectivo (por ejemplo `dynamic:1`); vacío si no aplica. |
@@ -143,3 +144,22 @@ En el CSV, `procesos` es P y `hilos` son los hilos efectivos por proceso. Un `pr
 | `mpirun --map-by ppr:<procesos>:node:PE=<hilos>` | `close` u otro, con `OMP_PLACES=cores` | Open MPI reserva `hilos` núcleos distintos a cada proceso; la lista de lugares de cada proceso se limita a sus núcleos y `close` ya no solapa procesos. |
 
 `OMP_PROC_BIND=close` con `--bind-to none` solo es aceptable cuando se verifica equivalencia y no se mide tiempo (por ejemplo, las pruebas CTest `pp_hibrido_<p>x<h>`). Los valores efectivos quedan en la columna `afinidad` y en el log `[verif]`; el ejemplo de arriba muestra el formato, no la afinidad recomendada.
+
+### Tres niveles MPI + OpenMP + CUDA (`pp_mpi_omp_cuda`, EXT3)
+
+El maestro (rango 0) y los mensajes REQ/WORK/STOP son los de `mpi_dinamico`; cambia cómo procesa cada trabajador su bloque WORK. Los rangos de cada PC se agrupan con `MPI_Comm_split_type(MPI_COMM_TYPE_SHARED)` y, dentro de cada PC, el trabajador en la posición `w` (sin contar al maestro) usa la GPU `w` si `w` < número de GPU visibles; los demás, y todos los de una PC sin GPU, usan `ejecutar_openmp` con `--hilos` y `--schedule`. Si una GPU no se puede usar (por ejemplo, un binario sin su arquitectura), ese rango vuelve a la CPU y lo informa. Exige `MPI_THREAD_FUNNELED` como el híbrido. La asignación, el contexto CUDA y la reserva de la grilla ocurren antes de la barrera que abre la medición, fuera de `tiempo_s`.
+
+Además de las líneas `[verif]` de E2 (con `hilos=` por rango y una línea `tres_niveles`), el rango 0 imprime líneas `[ext3]`:
+
+```text
+[ext3] rango=0 nodo=pc1 local=0 rol=maestro
+[ext3] rango=1 nodo=pc1 local=1 rol=gpu dispositivo=0 gpu=NVIDIA GeForce RTX 4060;cc=8.9;sm=24;cuda_rt=13.3;driver=13.5
+[ext3] rango=2 nodo=pc1 local=2 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] procesos=3 nodos=1 trabajadores_gpu=1 trabajadores_cpu=1 cuda_compilado=1
+[ext3] trabajadores=2 stop_recibidos=2 bloques_maestro=32 bloques_trabajadores=32 stop_por_trabajador=OK
+[verif] backend=mpi_omp_cuda procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] tres_niveles procesos=3 trabajadores_gpu=1 hilos_por_trabajador_cpu=4 schedule=static OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=1 bloques=21 hilos=1 n_local=1312500
+```
+
+`stop_por_trabajador=OK` exige que cada trabajador haya salido de la cola con su STOP y que los bloques procesados sumen los asignados por el maestro; si no, el rango 0 marca la ejecución como incoherente (`estado=FALLO`, código 3). Con GPU, la igualdad bit a bit de V1 es empírica, como en EXT2; el criterio formal de la GPU es V2 (diferencia relativa del conteo ≤ 10⁻⁶).
