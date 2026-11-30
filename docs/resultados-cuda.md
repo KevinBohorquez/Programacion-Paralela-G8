@@ -158,6 +158,11 @@ Las mediciones de rendimiento de los tres niveles son X8 (T56), con este ejecuta
 - **Integración** (`tests/integration/test_tres_niveles.py`): k, n, IC de Wilson e `hist512` iguales a `pp_serial`
   con 1/2/4 procesos y 1/3 hilos; V4; columnas del CSV; vuelta a la CPU sin GPU visible; con GPU, la asignación del
   rango 1 y V2 frente a `pp_serial`.
+- **Resultado de T55** (`t55_v2_tres_niveles.txt`): V2 OK en la RTX 4060 (CC 8.9) y en la RTX 5060 (CC 12.0, código
+  `sm_120` del mismo binario por defecto), con k e histograma iguales a la CPU (`dif_rel=0`) en las 4 configuraciones,
+  las 3 grillas y los 5 bordes. En las dos PC el rango 1 toma la GPU 0, los rangos 2–3 usan OpenMP con 2 hilos y V1
+  da OK; con `CUDA_VISIBLE_DEVICES` vacío todos vuelven a la CPU. En la 5060 el kernel usa 108 registros por hilo
+  (94 en la 4060), así que admite hasta 512 hilos por bloque (640 en la 4060); la grilla automática se ajusta sola.
 - **Compatibilidad:** `pp_mpi_estatico`, `pp_mpi_dinamico`, `pp_hibrido` y `pp_mpi_dinamico_gpu` siguen pasando todas
   sus pruebas (V1–V4, EXT2, V2 y V8).
 
