@@ -37,6 +37,10 @@ ResumenRango maestro(MPI_Comm comm, int procesos, const pp::Configuracion& cfg) 
         std::uint64_t basura = 0;
         MPI_Status st;
         MPI_Recv(&basura, 1, MPI_UINT64_T, MPI_ANY_SOURCE, ETIQUETA_REQ, comm, &st);
+        ++res.msg_rec;
+        res.bytes_rec += sizeof basura;
+        ++res.msg_env;  // WORK o STOP, ambos de dos enteros
+        res.bytes_env += 2 * sizeof(std::uint64_t);
         if (siguiente < cfg.n) {
             const std::uint64_t i1 = std::min(cfg.n, siguiente + cfg.lote);
             const std::uint64_t rango[2] = {siguiente, i1};
@@ -63,8 +67,14 @@ ResumenRango trabajador(MPI_Comm comm, const FuncionBloque& bloque, pp::Acumulad
         std::uint64_t rango[2] = {0, 0};
         MPI_Status st;
         MPI_Recv(rango, 2, MPI_UINT64_T, 0, MPI_ANY_TAG, comm, &st);
+        ++res.msg_env;
+        res.bytes_env += sizeof pedido;
+        ++res.msg_rec;
+        res.bytes_rec += sizeof rango;
         if (st.MPI_TAG == ETIQUETA_STOP) break;
+        const double t0 = MPI_Wtime();  // T32: solo el bloque, sin la espera del WORK
         bloque(rango[0], rango[1], local);
+        res.t_computo += MPI_Wtime() - t0;
         ++res.bloques;
     }
     return res;
@@ -88,7 +98,9 @@ ResumenRango esquema_dinamico_bloques(MPI_Comm comm, const pp::Configuracion& cf
     ResumenRango res;
     if (procesos == 1) {  // sin trabajadores, el rango 0 procesa todo
         if (pp::progreso_activo()) pp::reportar_bloque(0, 0, cfg.n);
+        const double t0 = MPI_Wtime();
         bloque(0, cfg.n, local);
+        res.t_computo = MPI_Wtime() - t0;
         res.bloques = 1;
     } else if (rango == 0) {
         res = maestro(comm, procesos, cfg);

@@ -259,6 +259,8 @@ def ejecutar_plan(plan, correr, repeticiones, nucleos, meta, referencia="serial"
         verif = reps[-1][1]
         trabajos = [v.get("n_local", 0) for v in verif]
         bloques = [v["bloques"] for v in verif if "bloques" in v]
+        m = cb.metricas_rangos([v for _, v in reps])  # T32: media de las repeticiones medidas
+        dec = {"t_computo": 6, "t_esquema": 6}
         asignacion = cb.asignar_rangos(hosts, punto.procesos) if hosts else []
         fila = dict(
             experimento=punto.experimento, backend=punto.backend, n=punto.n, procesos=punto.procesos,
@@ -278,6 +280,11 @@ def ejecutar_plan(plan, correr, repeticiones, nucleos, meta, referencia="serial"
                   if serial_excluido else ""),
             trabajo_rangos=";".join(map(str, trabajos)), bloques_rangos=";".join(map(str, bloques)),
             desbalance=cb.desbalance(trabajos),
+            nodo_rangos=";".join(m["nodo"]) if m else "",
+            **{f"{c}_rangos": ";".join(f"{x:.{dec.get(c, 1)}f}" for x in m[c]) if m else ""
+               for c in cb.CAMPOS_RANGO},
+            desbalance_tiempo=cb.desbalance_tiempo(m["t_computo"], trabajos) if m else "",
+            mensajes_esquema=round(sum(m["msg_env"])) if m else "",
         )
         fila.update(meta)
         fila["commit_binario"] = sims[0].get("commit", "")

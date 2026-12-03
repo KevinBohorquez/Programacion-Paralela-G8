@@ -16,9 +16,11 @@ ResumenRango esquema_hibrido(MPI_Comm comm, const pp::Configuracion& cfg, const 
     const auto [inicio, fin] = intervalo_estatico(cfg.n, rango, procesos);
     const std::uint64_t clave = pp::derivar_clave(cfg.semilla, cfg.config_id);
     // Las llamadas MPI quedan fuera de las regiones paralelas (MPI_THREAD_FUNNELED).
+    const double t0 = MPI_Wtime();  // T32: cómputo del rango
     local = pp::ejecutar_openmp(cfg.params, clave, cfg.config_id, cfg.n, inicio, fin, cfg.hilos, cfg.schedule);
 
     ResumenRango res;
+    res.t_computo = MPI_Wtime() - t0;
     res.inicio = inicio;
     res.fin = fin;
     res.bloques = fin > inicio ? 1 : 0;

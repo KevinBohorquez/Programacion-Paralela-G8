@@ -42,7 +42,7 @@ def _entero(d, clave):
 def parse_verif(texto):
     """Lee las líneas `[verif]` que el rango 0 imprime (src/backends/mpi/comun.cpp)."""
     v = {"backend": None, "procesos": None, "nivel_hilos": None, "rangos": [], "suma_n": None,
-         "suma_n_rangos": None, "k": None, "estado": None, "v1": None, "tiempo_s": None}
+         "suma_n_rangos": None, "k": None, "estado": None, "v1": None, "tiempo_s": None, "comunicacion": {}}
     for linea in texto.splitlines():
         if not linea.startswith("[verif]"):
             continue
@@ -50,7 +50,14 @@ def parse_verif(texto):
         if "rango" in d:
             v["rangos"].append({"rango": int(d["rango"]), "n_local": _entero(d, "n_local"),
                                 "bloques": _entero(d, "bloques"), "inicio": _entero(d, "inicio"),
-                                "fin": _entero(d, "fin"), "hilos": _entero(d, "hilos")})
+                                "fin": _entero(d, "fin"), "hilos": _entero(d, "hilos"),
+                                # T32: nodo observado, tiempos (s) y mensajes punto a punto del esquema
+                                "nodo": d.get("nodo"),
+                                "t_computo": float(d["t_computo"]) if "t_computo" in d else None,
+                                "t_esquema": float(d["t_esquema"]) if "t_esquema" in d else None,
+                                **{c: _entero(d, c) for c in ("msg_env", "msg_rec", "bytes_env", "bytes_rec")}})
+        elif "msg_esquema" in d:
+            v["comunicacion"] = {k: (int(x) if x.isdigit() else x) for k, x in d.items()}
         elif "estado" in d:
             v.update(suma_n=int(d["suma_n"]), suma_n_rangos=int(d["suma_n_rangos"]), k=int(d["k"]),
                      estado=d["estado"])

@@ -24,6 +24,13 @@ struct ResumenRango {
     std::uint64_t hilos = 1;     // hilos OpenMP efectivos de este rango (1 si no hay OpenMP)
     std::string schedule;        // schedule efectivo de este rango (vacío si no hay OpenMP)
     bool coherente = true;
+    // T32: tiempo de este rango simulando escenarios (s, MPI_Wtime) y mensajes punto a punto del esquema
+    // (E1: ninguno; E2: REQ/WORK/STOP). La reducción final (MPI_Reduce) se informa aparte.
+    double t_computo = 0.0;
+    std::uint64_t msg_env = 0;
+    std::uint64_t msg_rec = 0;
+    std::uint64_t bytes_env = 0;
+    std::uint64_t bytes_rec = 0;
     // Solo en el rango 0 de mpi_omp_cuda (EXT3), que es el maestro y resume a los trabajadores para el CSV:
     std::uint64_t trabajadores_gpu = 0;     // rangos que usaron GPU
     std::uint64_t hilos_trabajadores = 0;   // hilos de cada trabajador de CPU (1 si todos usaron GPU)

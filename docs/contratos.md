@@ -115,14 +115,27 @@ Los ejecutables MPI imprimen desde el rango 0 líneas con prefijo `[verif]`, par
 
 ```text
 [verif] backend=mpi_estatico procesos=4 n_solicitado=10007 nivel_hilos_mpi=1 nucleo=pp_core
-[verif] rango=0 inicio=0 fin=2502 n_local=2502
-[verif] rango=1 inicio=2502 fin=5005 n_local=2503
+[verif] rango=0 inicio=0 fin=2502 n_local=2502 nodo=pc1 t_computo=0.007512 t_esquema=0.007530 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2502 fin=5005 n_local=2503 nodo=pc2 t_computo=0.009104 t_esquema=0.009121 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
 ...
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
 [verif] suma_n=10007 suma_n_rangos=10007 suma_hist=10007 k=… estado=OK
 [verif] v1_referencia=OK k_ref=…
 ```
 
 En `mpi_dinamico` cada rango informa `bloques=` en lugar de `inicio`/`fin`, y el rango 0 comprueba que los bloques asignados cubran `[0, N)` sin solape ni huecos. Cualquier `estado` distinto de `OK` termina con código 3.
+
+Campos de cada rango después de `n_local` (T32, para comparar E1 y E2 en nodos heterogéneos):
+
+| Campo | Significado |
+| --- | --- |
+| `nodo` | `MPI_Get_processor_name` del rango: el nodo observado, no el deducido del hostfile. |
+| `t_computo` | Segundos (`MPI_Wtime`) simulando escenarios. En E2 suma solo los bloques WORK, sin las esperas; el maestro tiene 0. |
+| `t_esquema` | Segundos desde la barrera que abre la medición hasta que el rango termina su parte, antes de `MPI_Reduce`. `t_esquema − t_computo` es la espera y la comunicación del rango. |
+| `msg_env`, `msg_rec` | Mensajes punto a punto del esquema que el rango envió y recibió. E1 y el híbrido: 0. E2: cada trabajador envía un REQ por bloque y uno más, y recibe un WORK por bloque y un STOP; el maestro recibe todos los REQ y responde a cada uno. |
+| `bytes_env`, `bytes_rec` | Bytes de esos mensajes (REQ: 8; WORK y STOP: 16). |
+
+La línea `[verif] comunicacion` suma los mensajes y bytes del esquema (contados por quien envía) e indica la reducción final, igual en todos los esquemas: un `MPI_Reduce` de `2 + 512` enteros de 8 bytes por rango. Los ejecutables que reutilizan E2 (`pp_mpi_dinamico_gpu`, `pp_mpi_omp_cuda`) publican los mismos campos; las comprobaciones finales propias de `pp_mpi_omp_cuda` no se cuentan como mensajes del esquema. `ejecutar_barridos.py` guarda la media de las repeticiones medidas en las columnas `nodo_rangos`, `t_computo_rangos`, `t_esquema_rangos`, `msg_env_rangos`, `msg_rec_rangos`, `bytes_env_rangos`, `bytes_rec_rangos`, `desbalance_tiempo` y `mensajes_esquema`.
 
 ### Híbrido MPI + OpenMP (`pp_hibrido`)
 
