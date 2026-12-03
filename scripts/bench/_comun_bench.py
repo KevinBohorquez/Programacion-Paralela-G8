@@ -67,8 +67,15 @@ def nproc():
 
 
 def info_gpu():
-    """Nombres de GPU NVIDIA separados por ';', o "" si no hay nvidia-smi."""
-    txt = _salida(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"])
+    """Nombres de GPU NVIDIA separados por ';', o "" si no hay nvidia-smi.
+
+    En WSL nvidia-smi vive en /usr/lib/wsl/lib, que no siempre está en el PATH de una sesión SSH de mpirun.
+    """
+    txt = ""
+    for exe in ("nvidia-smi", "/usr/lib/wsl/lib/nvidia-smi"):
+        txt = _salida([exe, "--query-gpu=name,driver_version", "--format=csv,noheader"])
+        if txt.strip():
+            break
     return ";".join(l.strip().replace(",", " driver") for l in txt.splitlines() if l.strip())
 
 

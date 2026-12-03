@@ -56,61 +56,50 @@ de esas dos PC: `dos_respaldos_verificados` permanece en `false`.
 
 ## T56 — Medidor X8
 
-La entrada se amplía sin cambiar el protocolo EXT2 de Lita:
+> **Corrección del 03/12 (Lita), tras integrar T54/T55 en `dev`.** El medidor de este avance se probó con
+> dobles de prueba; contra el ejecutable real tenía tres problemas: buscaba `pp_mpi_omp_cuda` en
+> `src/backends/cuda/` (está en `src/backends/tres_niveles/`); con `--map-by slot` y el hostfile, los
+> `--procesos` llenaban primero la PC que lanza, así que con slots = núcleos el clúster quedaba en una sola PC;
+> y las tres variantes usaban el mismo número de procesos y hilos, es decir, presupuestos de núcleos
+> distintos. Lo que sigue describe el medidor corregido.
 
 ```bash
-python3 scripts/bench/medir_cpu_gpu.py --experimento x8 \
-  --hostfile /ruta/hostfile --build-cpu-dir build/docker --build-dir build/cuda \
-  --cargas 1e7,2e7,5e7,1e8 --procesos 4 --hilos 2 --dry-run
+python3 scripts/bench/medir_cpu_gpu.py --experimento x8 --hostfile ~/hosts   --build-cpu-dir build/lab --build-dir build/lab-gpu --t1-csv <T1 de la PC que lanza>   --cargas 1e7,2e7,5e7,1e8 --dry-run
 ```
 
-El plan compara MPI dinámico, MPI + OpenMP y MPI + OpenMP + GPU en el clúster y
-repite las tres configuraciones en una sola PC: seis puntos por N. Cada punto
-incluye calentamiento y cinco repeticiones. Se usa el mismo número de procesos,
-semilla, configuración y lote; MPI puro utiliza un hilo por trabajador. No se
-presenta esto como una comparación a igual presupuesto de núcleos entre niveles.
+**Reparto a igual hardware.** Antes de planear, el medidor sondea cada PC del hostfile con `mpirun`
+(un rango por PC) y lee sus núcleos físicos y sus GPU NVIDIA; los `slots` del hostfile no se usan. Con eso,
+cada variante ocupa exactamente los núcleos físicos de cada PC:
 
-La ejecución oficial usa el mismo comando sin `--dry-run` y con
-`--host-en-reposo`, después de comprobar `docker ps` y el reposo de **todas** las
-PC, coordinar el turno y completar las dependencias. La bandera registra la
-declaración del operador, no mide por sí sola la ausencia de interferencia.
+| Variante | Ejecutable | Por PC (el maestro E2 ocupa un núcleo de la primera) |
+| --- | --- | --- |
+| `mpi` | `pp_mpi_dinamico` | un proceso de un hilo por núcleo |
+| `mpi_openmp` | `pp_mpi_omp_cuda` con `CUDA_VISIBLE_DEVICES` vacía | un trabajador con todos los núcleos en hilos |
+| `mpi_openmp_gpu` | `pp_mpi_omp_cuda` (build con CUDA) | un trabajador por GPU y otro OpenMP con los núcleos restantes |
 
-Requisitos que el medidor comprueba o cuyo incumplimiento provoca un fallo:
+Cada variante se mide en el clúster (todas las PC) y en una sola PC (la que lanza): seis puntos por N, con
+calentamiento y cinco repeticiones. Se lanza en modo MPMD, un contexto `-np k --host pc:k` por PC, porque
+cada PC puede llevar otro `--hilos`. La columna `reparto` del CSV lo resume, p. ej. `master:M+G+C4;nodo1:G+C5`
+(M maestro, G trabajador GPU, C*n* trabajador CPU con *n* hilos), junto con `nucleos` y `nucleos_ocupados`.
 
-- T25: hostfile de dos o tres PC. El primer host debe ser la PC que ejecuta el
-  script, para que el rango 0 escriba su CSV temporal localmente. Debe haber slots
-  suficientes para `--procesos`, sin sobresuscribir el lanzador MPI.
-- Rutas absolutas iguales del repositorio, YAML, Python 3 y binarios en cada PC.
-  `_lanzador_x8.py` recoge hostname, CPU, núcleos, RAM, GPU y SHA-256 del binario y
-  del YAML en cada rango, antes de `MPI_Init`; se comprueba que los hashes coincidan.
-- T54: `pp_mpi_omp_cuda` compilado **sin CUDA** en `--build-cpu-dir`; MPI puro usa
-  `pp_mpi_dinamico` del mismo build. El build también debe contener `pp_serial`.
-- T54/T55: `pp_mpi_omp_cuda` compilado **con CUDA** en `--build-dir`.
-  No se sustituye por `pp_mpi_dinamico_gpu`, que corresponde a EXT2.
-- Ambos builds en Release y T59 de la misma PC, commit, semilla y `config_id`,
-  con cinco tiempos. Para cada N se corre además una referencia serial de
-  equivalencia; no se extrapola el tiempo T1 a otros N.
-- Contrato de salida pendiente de T54/T55: `[verif] rango=R bloques=B n_local=N`
-  para todos los rangos, maestro 0 sin escenarios, y verificación global
-  `estado=OK`. El rango GPU debe identificarse con `[gpu] rango=R ...` o
-  `tipo=gpu` en su línea `[verif]`. La suma de bloques WORK de los trabajadores
-  debe ser `ceil(N/lote)`; el contador de bloques del maestro no se vuelve a sumar.
+**Qué se verifica en cada corrida** (si algo falla, el punto se rechaza y `x8.json` queda en `estado=error`):
 
-Sin esas líneas no se inventa el reparto por PC ni se acepta el fallback CPU
-como ejecución con GPU. Se exige equivalencia de `k`, `n` e `hist512` en el
-calentamiento y todas las repeticiones. La demanda de hilos por PC se compara
-con sus núcleos físicos y queda marcada en `sobresuscrito`.
+- `k`, `n` e `hist512` iguales a la referencia serial del mismo N (una por N, en la PC que lanza).
+- `[verif]`: todos los rangos, maestro sin escenarios, bloques de los trabajadores = `ceil(N/lote)`, `estado=OK`.
+- Cada contexto en una PC distinta y todos sus rangos en la misma (hostname observado por `_lanzador_x8.py`).
+- Rol de cada rango según `[ext3]` de `pp_mpi_omp_cuda` (y `[gpu]` en stderr): un trabajador previsto como GPU
+  que vuelve a la CPU invalida el punto; ninguna GPU en las variantes CPU.
+- Hilos efectivos de cada trabajador CPU iguales a los pedidos; mismo SHA-256 de binario y YAML en todas las PC.
 
-Salidas: `results/bench/x8.csv`, `x8_rangos.csv`, `x8.log` y `x8.json`; figuras
-`results/figures/x8_fraccion_bloques.svg` y `.png`, por rango y por PC. Cada punto
-conserva sus cinco tiempos, calentamiento, metadatos, CV y equivalencia. Si una
-corrida falla, el log y los puntos anteriores se conservan y `x8.json` queda en
-`estado=error`; solo una campaña completa y graficada queda como `completada`.
-No se sobrescriben salidas existentes.
+La campaña oficial exige cinco repeticiones, `--host-en-reposo`, N de 10⁷ a 10⁸, los dos ámbitos y un T1 de la
+PC que lanza con el mismo commit, semilla y configuración (`medir_secuencial.py`); el speedup se calcula solo
+en el N de ese T1. `--prueba` quita esas exigencias para comprobar el montaje (el CSV queda con `oficial=0`),
+y `--ambitos local` mide solo la PC que lanza. Salidas: `results/bench/x8.csv`, `x8_rangos.csv`, `x8.log`,
+`x8.json` y `results/figures/x8_fraccion_bloques.svg/.png` (por rango y por PC). No sobrescribe salidas.
 
-**No hay mediciones X8 nuevas.** T25 y T54/T55 siguen pendientes en `master`.
-El medidor está probado contra dobles de prueba y deberá comprobarse contra el
-ejecutable real cuando esos entregables estén integrados.
+Prueba funcional del 03/12 (no es medición): `--ambitos local --prueba --repeticiones 1 --cargas 1e6,2e6` en un
+i5-12400F (6 núcleos) con RTX 4060, WSL Ubuntu-24.04: repartos `M+C1×5`, `M+C5` y `M+G+C4`, equivalencia con
+el serial en todas las corridas y figura generada. El ámbito `cluster` se comprueba en el laboratorio.
 
 ## T61 — X3 listo para ejecutar
 
