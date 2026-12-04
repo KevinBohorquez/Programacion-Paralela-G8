@@ -1,0 +1,12 @@
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.016468 t_esquema=1.016476 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.037833 t_esquema=1.037844 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=0.993044 t_esquema=0.993052 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] v1_referencia=OK k_ref=2122915
+[verif] tiempo_s=1.03674
+backend=hibrido hilos=24 schedule=dynamic:1 semilla=20261015 config_id=0
+n=20000000 k=2122915 p_hat=0.10614575 wilson=[0.10601083061883662, 0.10628082067862257]
+tiempo_s=1.0367428780000001 cpu="Intel(R) Core(TM) i9-14900K" fisicos=16 logicos=32 OMP_PROC_BIND=no_definida;OMP_PLACES=no_definida

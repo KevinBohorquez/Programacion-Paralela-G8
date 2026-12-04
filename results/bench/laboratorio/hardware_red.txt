@@ -1,0 +1,29 @@
+Thu Dec  3 21:49:08 -05 2026
+== 2026-12-03 21:49:08  commit=55838b0ff7bd
+master ompi=4.1.6 commit=55838b0ff7bd bin=f37e94ecf40d cudart=ok carga=4.13 hwloc=-gl
+nodo1  ompi=4.1.6 commit=55838b0ff7bd bin=f37e94ecf40d cudart=ok carga=4.59 hwloc=-gl
+nodo2  ompi=4.1.6 commit=55838b0ff7bd bin=f37e94ecf40d cudart=ok carga=4.27 hwloc=-gl
+mpirun en las 3: master nodo1 nodo2 
+== master
+CPU(s):                                  32
+Model name:                              Intel(R) Core(TM) i9-14900K
+Core(s) per socket:                      16
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          14
+NVIDIA T1000 8GB, 596.71
+== nodo1
+CPU(s):                                  32
+Model name:                              Intel(R) Core(TM) i9-14900K
+Core(s) per socket:                      16
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          14
+NVIDIA T1000 8GB, 596.71
+== nodo2
+CPU(s):                                  32
+Model name:                              Intel(R) Core(TM) i9-14900K
+Core(s) per socket:                      16
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          14           0           0          14
+NVIDIA T1000 8GB, 596.71
+rtt min/avg/max/mdev = 1.323/1.669/2.006/0.229 ms
+rtt min/avg/max/mdev = 1.514/1.869/2.372/0.315 ms

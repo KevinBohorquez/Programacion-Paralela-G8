@@ -1,0 +1,3 @@
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | 20000000 | 5.5000 | 6.3794 | 1.160 | E1 | 1.000 | 1.006 | 1.004 | 1.006 | 0.000 | 0.090 | 654 | master=7500000;nodo1=7500000;nodo2=5000000 | master=5750000;nodo1=8562500;nodo2=5687500 | master=16.379;nodo1=16.338;nodo2=10.843 | master=12.543;nodo1=18.734;nodo2=12.432 | ok |
