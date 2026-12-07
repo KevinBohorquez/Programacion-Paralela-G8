@@ -35,7 +35,7 @@
 | Documento | Qué contiene | Estado |
 | --- | --- | --- |
 | [guia-reproduccion.md](guia-reproduccion.md) | Cómo compilar, probar y repetir cada resultado desde un clon limpio; PC de referencia (T44). | Vigente |
-| [cluster-mpi.md](cluster-mpi.md) | Clúster MPI de tres PC del laboratorio (03/12) y clúster del equipo por Tailscale (T25). | Vigente |
+| [cluster-mpi.md](cluster-mpi.md) | Clúster MPI de tres PC del laboratorio (03/12, T25) y montaje del clúster heterogéneo de T32. | Vigente |
 | [inventario-gpu.md](inventario-gpu.md) | GPU disponibles y requisitos para EXT1/EXT2 (T23). | Vigente (decisión en `decision-cuda.md`) |
 
 ## 5. Resultados

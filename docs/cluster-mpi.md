@@ -1,6 +1,6 @@
 # Clúster MPI de varias PC (T25)
 
-Este documento describe cómo se ejecutó el simulador en un clúster MPI de tres PC y dónde están sus resultados. La corrida oficial se hizo el **03/12/2026** en el laboratorio, con tres PC iguales, sobre el commit `55838b0` de la rama `dev`. El clúster reemplaza al Swarm del plan original: Open MPI se comunica por TCP directamente entre las instancias WSL2, sin Docker.
+Este documento describe cómo se ejecutó el simulador en un clúster MPI de tres PC, dónde están sus resultados y cómo se monta el clúster heterogéneo de T32. La corrida oficial se hizo el **03/12/2026** en el laboratorio, con tres PC iguales, sobre el commit `55838b0` de la rama `dev`. El clúster reemplaza al Swarm del plan original: Open MPI se comunica por TCP directamente entre las instancias WSL2, sin Docker.
 
 ## 1. Equipos y red
 
@@ -41,6 +41,14 @@ mpirun -np 2 --host master:1,nodo1:1 --map-by slot $RED \
   --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida r.csv
 ```
 
+Las corridas de E1/E2 se lanzaron con el script de T32 (`mpi_homogeneo_p16.log`):
+
+```bash
+python3 scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 16 \
+  --hosts master:6,nodo1:5,nodo2:5 --red-tcp 192.168.128.0/24 \
+  --build-dir build/lab --salida results/bench/laboratorio/mpi_homogeneo_p16.csv
+```
+
 El híbrido de T25 se lanzó con un rango por PC (`-np 3`, `--host master:1,nodo1:1,nodo2:1`) y 1, 2, 4 y 24 hilos por rango. Los logs del híbrido guardan la salida `[verif]` de cada rango, pero no la línea de `mpirun`. Las de E1/E2 y X8 sí quedan en `mpi_homogeneo_*.log` y `x8.log`.
 
 ## 4. Resultados
@@ -67,7 +75,7 @@ Referencia T1 = **41,51 s** (N = 2·10⁷, secuencial en `master`, desviación 0
 | 8 | 5,50 | 6,38 | 7,55 | 1,16 |
 | 16 | 2,90 | 3,13 | 14,33 | 1,08 |
 
-Con PC iguales gana E1: la carga ya está pareja y en E2 el rango 0 solo reparte (con 2 procesos hay un único trabajador). La ventaja de E2 aparece con recursos distintos, como CPU con GPU en X8 o CPU heterogéneas en T32, que sigue pendiente.
+Con PC iguales gana E1: la carga ya está pareja y en E2 el rango 0 solo reparte (con 2 procesos hay un único trabajador). La ventaja de E2 aparece con recursos distintos: CPU con GPU en X8 o CPU heterogéneas en T32 (§6).
 
 **X8, tres niveles** (`x8.csv`, `x8_rangos.csv`; análisis en [decision-cuda.md §9](decision-cuda.md#9-estado-del-repositorio)): con N = 2·10⁷ en las tres PC, MPI tarda 1,46 s, MPI + OpenMP 1,43 s y MPI + OpenMP + GPU 1,19 s (34,9× T1). En una sola PC los tiempos son 4,29, 4,21 y 3,42 s. Las GPU T1000 procesaron ≈ 23 % de los escenarios.
 
@@ -84,6 +92,28 @@ Con PC iguales gana E1: la carga ya está pareja y en E2 el rango 0 solo reparte
 | `secuencial_t1_master.csv`, `.log` | T1 de la PC que lanza. |
 | `x8.csv`, `x8_rangos.csv`, `x8.json`, `x8.log`, `x8_consola.log` | X8 (T56). La figura está en `results/figures/laboratorio/x8_fraccion_bloques.{png,svg}`. |
 
-## 6. Clúster del equipo por Tailscale
+## 6. Clúster heterogéneo para T32 (PC de Angela, Miguel y Ashley)
 
-Para trabajar fuera del laboratorio, el equipo montó un segundo clúster con PC distintas unidas por una red privada Tailscale: una VM con Ubuntu Server y dos instancias WSL2 con RTX 4060 y RTX 5060. Usa la misma configuración de Open MPI, cambiando la interfaz por `tailscale0` en `btl_tcp_if_include` y `oob_tcp_if_include`. Ese clúster está previsto para la comparación E1/E2 en CPU heterogéneas (T32). Las direcciones y las claves de la red no se versionan.
+La comparación E1/E2 en CPU distintas (T32) se hace con las PC de **Angela, Miguel y Ashley**, que tienen procesadores diferentes. Se monta igual que el del laboratorio (§2): las tres en la misma red local, el mismo usuario y la misma ruta del repositorio, el mismo commit compilado en Release, SSH sin contraseña entre ellas y Open MPI restringido a la interfaz de esa red.
+
+Pasos, desde la PC que lanza (en el ejemplo, la de Miguel, `pcm`; las otras son `pca` y `pcs`, nombres del `/etc/hosts` de cada una):
+
+1. En cada PC, anotar CPU, núcleos físicos y lógicos, y memoria (`lscpu`, `free -g`). Fijar los slots de cada una en su número de núcleos físicos.
+2. Comprobar la red con la subred local de las tres PC (en el ejemplo, `192.168.1.0/24`); debe imprimir los tres nombres:
+
+```bash
+RED_LAN=192.168.1.0/24
+mpirun -np 3 --host pcm:1,pca:1,pcs:1 --mca btl tcp,self \
+  --mca btl_tcp_if_include $RED_LAN --mca oob_tcp_if_include $RED_LAN hostname
+```
+
+3. Probar el plan sin ejecutar y luego medir:
+
+```bash
+python3 scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 2,4,8,16 \
+  --hosts pcm:<núcleos>,pca:<núcleos>,pcs:<núcleos> --red-tcp $RED_LAN \
+  --build-dir build/lab --salida results/bench/mpi_heterogeneo.csv --dry-run
+# sin --dry-run para la corrida oficial
+```
+
+El CSV registra, por rango, el nodo, los escenarios, el tiempo de cómputo y de espera y los mensajes, y el resumen (`mpi_heterogeneo_resumen.md`) compara E1 y E2. Con CPU distintas se espera que E2 gane, porque reparte los lotes según la velocidad de cada PC. Es el resultado opuesto al de §4, donde las PC eran iguales.

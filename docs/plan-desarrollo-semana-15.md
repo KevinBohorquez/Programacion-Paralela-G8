@@ -156,6 +156,20 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 
 Estado: **En curso** (80 %) · semana S12
 
+**Propuesta para cerrar la meta (07/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. El bootstrap vigente (H5) cubre 4 de esas 13 capacidades (10, 15, 20 y 30), así que faltan 9 × 1000 × 10⁶ = 9×10⁹ escenarios. Con ellos, el bootstrap de las 13 capacidades oficiales suma exactamente 1,3×10¹⁰. El script es reanudable y en el `--dry-run` informa 9000 puntos pendientes de 14 000. En una PC de 10 núcleos tarda unas 2 h:
+
+```bash
+python3 scripts/run/analizar-riesgo.py bootstrap --k 100 --n 1e6 --hilos 10 \
+  --capacidades 5,10,15,20,25,30,35,40,45,50,55,60,65 \
+  --salida results/cientifico/bootstrap_h5.csv --manifiesto results/cientifico/bootstrap_h5_manifiesto.json \
+  --logs results/cientifico/logs_h5
+python3 scripts/run/analizar-riesgo.py analizar --x6 results/cientifico/x6_h5.csv \
+  --bootstrap-csv results/cientifico/bootstrap_h5.csv --tablas results/cientifico/tablas_h5 --figuras results/figures/h5
+python3 scripts/run/auditar_campana.py --actualizar-manifiestos
+```
+
+Después: copiar `results/cientifico/` a una segunda PC y verificar con `auditar_campana.py --respaldo`.
+
 **Qué hacer:**
 
 1. Particionar en lotes con rangos no solapados y registrar semilla, commit y configuración (hecho en `x6_manifiesto.json` y `bootstrap_manifiesto.json`).
@@ -291,7 +305,7 @@ Estado: **En curso** (50 %) · semana S14
 
 Estado: **En curso** (80 %) · semana S11
 
-**Avance (03/12):** `comparar_mpi_heterogeneo.py` ya registra tiempo de cómputo, espera, mensajes y nodo por rango (`55838b0`). Se midió E1/E2 con 2/4/8/16 procesos en tres PC **iguales** (`results/bench/laboratorio/mpi_homogeneo_p*`): E1 gana en todos los puntos (E2/E1 de 2,03 a 1,08). Falta la corrida en CPU heterogéneas, por ejemplo en el clúster Tailscale ([cluster-mpi.md §6](cluster-mpi.md#6-clúster-del-equipo-por-tailscale)).
+**Avance (03/12):** `comparar_mpi_heterogeneo.py` ya registra tiempo de cómputo, espera, mensajes y nodo por rango (`55838b0`). Se midió E1/E2 con 2/4/8/16 procesos en tres PC **iguales** (`results/bench/laboratorio/mpi_homogeneo_p*`): E1 gana en todos los puntos (E2/E1 de 2,03 a 1,08). Falta la corrida en CPU heterogéneas, con las PC de Angela, Miguel y Ashley ([cluster-mpi.md §6](cluster-mpi.md#6-clúster-heterogéneo-para-t32-pc-de-angela-miguel-y-ashley)).
 
 **Qué hacer:**
 
