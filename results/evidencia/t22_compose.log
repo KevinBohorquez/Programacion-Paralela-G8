@@ -1,0 +1,429 @@
+# T22: docker compose -f docker/compose.yaml up --abort-on-container-exit --exit-code-from nodo1 (Docker Desktop en Windows, laptop de Kevin)
+# Variables: GIT_COMMIT=38890309c54e PP_N=2000000 PP_PROCESOS=2,3 PP_SLOTS=1 PP_REPS=5
+# Se omite la salida de docker build de la imagen pp-g8 (anterior a esta corrida).
+== commit 38890309c54e N=2000000 procesos=2,3 slots=1 reps=5 
+ Network pp-g8-mpi_mpi Creating 
+ Network pp-g8-mpi_mpi Created 
+ Volume pp-g8-mpi_binarios Creating 
+ Volume pp-g8-mpi_binarios Created 
+ Container pp-g8-mpi-nodo2-1 Creating 
+ Container pp-g8-mpi-nodo3-1 Creating 
+ Container pp-g8-mpi-nodo2-1 Created 
+ Container pp-g8-mpi-nodo3-1 Created 
+ Container pp-g8-mpi-nodo1-1 Creating 
+ Container pp-g8-mpi-nodo1-1 Created 
+Attaching to nodo1-1, nodo2-1, nodo3-1
+ Container pp-g8-mpi-nodo3-1 Starting 
+ Container pp-g8-mpi-nodo2-1 Starting 
+ Container pp-g8-mpi-nodo3-1 Started 
+ Container pp-g8-mpi-nodo2-1 Started 
+ Container pp-g8-mpi-nodo1-1 Starting 
+nodo3-1  | Server listening on 0.0.0.0 port 22.
+nodo3-1  | Server listening on :: port 22.
+nodo2-1  | Server listening on 0.0.0.0 port 22.
+nodo2-1  | Server listening on :: port 22.
+nodo1-1  | [nodo1] compilando en /opt/pp/build
+ Container pp-g8-mpi-nodo1-1 Started 
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 58466 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 58466:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 58466
+nodo1-1  | [nodo1] nodo2 listo
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 54372 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 54372:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 54372
+nodo1-1  | [nodo1] nodo3 listo
+nodo1-1  | 2026-12-07T19:01:24 inicio scripts/bench/ejecutar_barridos.py --experimento x3 --recursos 2,3 --cargas 2000000 --reps 5 --hosts nodo1:1,nodo2:1,nodo3:1 --red-tcp eth0 --build-dir /opt/pp/build --config config/sintetico.yaml --lote 0 '--mpirun-extra=-x PP_COMMIT' --backend mpi_estatico --salida /resultados/e1_estatico.csv | commit=38890309c54e cpu=12th Gen Intel(R) Core(TM) i7-1255U nucleos=18 gpu=- red=eth0=172.21.0.4/16
+nodo1-1  | 2026-12-07T19:01:24 $ /opt/pp/build/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpxpj7_wlj/r.csv
+nodo1-1  | 2026-12-07T19:01:36 
+nodo1-1  | 2026-12-07T19:01:36 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpr596sl2c/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 34062 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 47316 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 47316:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 47316
+nodo3-1  | Received disconnect from 172.21.0.4 port 34062:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 34062
+nodo1-1  | 2026-12-07T19:01:44 [verif] backend=mpi_estatico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=1000000 n_local=1000000 nodo=nodo1 t_computo=7.012045 t_esquema=7.012049 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=1000000 fin=2000000 n_local=1000000 nodo=nodo2 t_computo=6.990163 t_esquema=6.990165 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=7.01218
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:01:44 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpod3zlodv/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 34078 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 47330 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 47330:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 47330
+nodo3-1  | Received disconnect from 172.21.0.4 port 34078:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 34078
+nodo1-1  | 2026-12-07T19:01:52 [verif] backend=mpi_estatico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=1000000 n_local=1000000 nodo=nodo1 t_computo=7.069706 t_esquema=7.069710 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=1000000 fin=2000000 n_local=1000000 nodo=nodo2 t_computo=7.060519 t_esquema=7.060522 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=7.07005
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:01:52 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpk3b5qs_v/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 40180 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 44248 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 40180:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 40180
+nodo3-1  | Received disconnect from 172.21.0.4 port 44248:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 44248
+nodo1-1  | 2026-12-07T19:02:00 [verif] backend=mpi_estatico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=1000000 n_local=1000000 nodo=nodo1 t_computo=7.511063 t_esquema=7.511066 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=1000000 fin=2000000 n_local=1000000 nodo=nodo2 t_computo=7.626190 t_esquema=7.626193 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=7.62646
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:00 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpibaad5mw/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 60662 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 49256 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 49256:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 49256
+nodo3-1  | Received disconnect from 172.21.0.4 port 60662:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 60662
+nodo1-1  | 2026-12-07T19:02:13 [verif] backend=mpi_estatico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=1000000 n_local=1000000 nodo=nodo1 t_computo=11.020057 t_esquema=11.020061 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=1000000 fin=2000000 n_local=1000000 nodo=nodo2 t_computo=10.980024 t_esquema=10.980028 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=11.0202
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:13 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpwzy_vwm1/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 51570 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 50730 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 50730:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 50730
+nodo2-1  | Received disconnect from 172.21.0.4 port 51570:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 51570
+nodo1-1  | 2026-12-07T19:02:23 [verif] backend=mpi_estatico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=1000000 n_local=1000000 nodo=nodo1 t_computo=8.964255 t_esquema=8.964258 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=1000000 fin=2000000 n_local=1000000 nodo=nodo2 t_computo=9.419357 t_esquema=9.419360 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=9.41956
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:23 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpevb4ib_i/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 37728 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 51904 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 37728:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 37728
+nodo3-1  | Received disconnect from 172.21.0.4 port 51904:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 51904
+nodo1-1  | 2026-12-07T19:02:32 [verif] backend=mpi_estatico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=1000000 n_local=1000000 nodo=nodo1 t_computo=7.768835 t_esquema=7.768838 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=1000000 fin=2000000 n_local=1000000 nodo=nodo2 t_computo=7.745238 t_esquema=7.745241 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=7.76908
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:32 mpi_estatico n=2000000      2x1  media=8.5811s sd=1.6207s k=212206 equivalencia=ok ref=serial
+nodo1-1  | 2026-12-07T19:02:32 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpvomgvpre/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 46852 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 43604 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 43604:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 43604
+nodo3-1  | Received disconnect from 172.21.0.4 port 46852:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 46852
+nodo1-1  | 2026-12-07T19:02:39 [verif] backend=mpi_estatico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=666667 n_local=666667 nodo=nodo1 t_computo=5.906977 t_esquema=5.906985 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=666667 fin=1333334 n_local=666667 nodo=nodo2 t_computo=5.949362 t_esquema=5.949368 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=2 inicio=1333334 fin=2000000 n_local=666666 nodo=nodo3 t_computo=5.804853 t_esquema=5.804859 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=5.94975
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:39 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpg3s8wq41/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 54374 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 60890 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 54374:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 54374
+nodo3-1  | Received disconnect from 172.21.0.4 port 60890:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 60890
+nodo1-1  | 2026-12-07T19:02:47 [verif] backend=mpi_estatico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=666667 n_local=666667 nodo=nodo1 t_computo=7.049257 t_esquema=7.049260 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=666667 fin=1333334 n_local=666667 nodo=nodo2 t_computo=6.881111 t_esquema=6.881115 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=2 inicio=1333334 fin=2000000 n_local=666666 nodo=nodo3 t_computo=6.869202 t_esquema=6.869205 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=7.04947
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:47 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp8nyewbqh/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 41514 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 37934 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 41514:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 41514
+nodo2-1  | Received disconnect from 172.21.0.4 port 37934:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 37934
+nodo1-1  | 2026-12-07T19:02:55 [verif] backend=mpi_estatico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=666667 n_local=666667 nodo=nodo1 t_computo=6.653400 t_esquema=6.653404 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=666667 fin=1333334 n_local=666667 nodo=nodo2 t_computo=6.424203 t_esquema=6.424206 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=2 inicio=1333334 fin=2000000 n_local=666666 nodo=nodo3 t_computo=6.394389 t_esquema=6.394393 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=6.65362
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:02:55 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpn6m_v4ni/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 57132 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 38214 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 38214:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 38214
+nodo3-1  | Received disconnect from 172.21.0.4 port 57132:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 57132
+nodo1-1  | 2026-12-07T19:03:02 [verif] backend=mpi_estatico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=666667 n_local=666667 nodo=nodo1 t_computo=6.107465 t_esquema=6.107469 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=666667 fin=1333334 n_local=666667 nodo=nodo2 t_computo=6.023003 t_esquema=6.023006 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=2 inicio=1333334 fin=2000000 n_local=666666 nodo=nodo3 t_computo=6.061733 t_esquema=6.061737 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=6.10766
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:03:02 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpm8ny6_0s/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 38218 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 57142 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 57142:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 57142
+nodo2-1  | Received disconnect from 172.21.0.4 port 38218:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 38218
+nodo1-1  | 2026-12-07T19:03:09 [verif] backend=mpi_estatico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=666667 n_local=666667 nodo=nodo1 t_computo=5.771472 t_esquema=5.771475 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=666667 fin=1333334 n_local=666667 nodo=nodo2 t_computo=5.813160 t_esquema=5.813164 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=2 inicio=1333334 fin=2000000 n_local=666666 nodo=nodo3 t_computo=5.777472 t_esquema=5.777476 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=5.81093
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:03:09 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpdof2vygq/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 53416 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 54226 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 54226:11: disconnected by user
+nodo2-1  | Received disconnect from 172.21.0.4 port 53416:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 53416
+nodo3-1  | Disconnected from user root 172.21.0.4 port 54226
+nodo1-1  | 2026-12-07T19:03:15 [verif] backend=mpi_estatico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 inicio=0 fin=666667 n_local=666667 nodo=nodo1 t_computo=5.392785 t_esquema=5.392788 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=1 inicio=666667 fin=1333334 n_local=666667 nodo=nodo2 t_computo=5.345920 t_esquema=5.345926 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] rango=2 inicio=1333334 fin=2000000 n_local=666666 nodo=nodo3 t_computo=5.277337 t_esquema=5.277341 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+nodo1-1  | [verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=5.39304
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:03:15 mpi_estatico n=2000000      3x1  media=6.2029s sd=0.6592s k=212206 equivalencia=ok ref=serial
+nodo1-1  | 2026-12-07T19:03:15 escrito /resultados/e1_estatico.csv (2 filas)
+nodo1-1  | 2026-12-07T19:03:16 inicio scripts/bench/ejecutar_barridos.py --experimento x3 --recursos 2,3 --cargas 2000000 --reps 5 --hosts nodo1:1,nodo2:1,nodo3:1 --red-tcp eth0 --build-dir /opt/pp/build --config config/sintetico.yaml --lote 0 '--mpirun-extra=-x PP_COMMIT' --backend mpi_dinamico --salida /resultados/e2_dinamico.csv | commit=38890309c54e cpu=12th Gen Intel(R) Core(TM) i7-1255U nucleos=18 gpu=- red=eth0=172.21.0.4/16
+nodo1-1  | 2026-12-07T19:03:16 $ /opt/pp/build/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpndlyma_m/r.csv
+nodo1-1  | 2026-12-07T19:03:27 
+nodo1-1  | 2026-12-07T19:03:27 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp0u2aq31z/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 50630 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 40858 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 50630:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 50630
+nodo2-1  | Received disconnect from 172.21.0.4 port 40858:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 40858
+nodo1-1  | 2026-12-07T19:03:43 [verif] backend=mpi_dinamico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=14.814417 msg_env=33 msg_rec=33 bytes_env=528 bytes_rec=264
+nodo1-1  | [verif] rango=1 bloques=32 n_local=2000000 nodo=nodo2 t_computo=14.804962 t_esquema=14.814488 msg_env=33 msg_rec=33 bytes_env=264 bytes_rec=528
+nodo1-1  | [verif] comunicacion msg_esquema=66 bytes_esquema=792 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=14.8146
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:03:43 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpiljr5c1b/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 34184 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 59230 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 59230:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 59230
+nodo2-1  | Received disconnect from 172.21.0.4 port 34184:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 34184
+nodo1-1  | 2026-12-07T19:03:57 [verif] backend=mpi_dinamico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=13.547438 msg_env=33 msg_rec=33 bytes_env=528 bytes_rec=264
+nodo1-1  | [verif] rango=1 bloques=32 n_local=2000000 nodo=nodo2 t_computo=13.539642 t_esquema=13.547427 msg_env=33 msg_rec=33 bytes_env=264 bytes_rec=528
+nodo1-1  | [verif] comunicacion msg_esquema=66 bytes_esquema=792 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=13.5475
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:03:57 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmps1d1y0c_/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 60042 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 46382 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 46382:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 46382
+nodo2-1  | Received disconnect from 172.21.0.4 port 60042:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 60042
+nodo1-1  | 2026-12-07T19:04:13 [verif] backend=mpi_dinamico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=15.403619 msg_env=33 msg_rec=33 bytes_env=528 bytes_rec=264
+nodo1-1  | [verif] rango=1 bloques=32 n_local=2000000 nodo=nodo2 t_computo=15.393987 t_esquema=15.403681 msg_env=33 msg_rec=33 bytes_env=264 bytes_rec=528
+nodo1-1  | [verif] comunicacion msg_esquema=66 bytes_esquema=792 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=15.4038
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:04:13 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpst7lv_mv/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 34966 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 52632 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 34966:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 34966
+nodo2-1  | Received disconnect from 172.21.0.4 port 52632:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 52632
+nodo1-1  | 2026-12-07T19:04:29 [verif] backend=mpi_dinamico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=14.167366 msg_env=33 msg_rec=33 bytes_env=528 bytes_rec=264
+nodo1-1  | [verif] rango=1 bloques=32 n_local=2000000 nodo=nodo2 t_computo=14.156963 t_esquema=14.167352 msg_env=33 msg_rec=33 bytes_env=264 bytes_rec=528
+nodo1-1  | [verif] comunicacion msg_esquema=66 bytes_esquema=792 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=14.1676
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:04:29 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpe2vz7nc9/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 55924 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 38094 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 38094:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 38094
+nodo3-1  | Received disconnect from 172.21.0.4 port 55924:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 55924
+nodo1-1  | 2026-12-07T19:04:44 [verif] backend=mpi_dinamico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=14.672960 msg_env=33 msg_rec=33 bytes_env=528 bytes_rec=264
+nodo1-1  | [verif] rango=1 bloques=32 n_local=2000000 nodo=nodo2 t_computo=14.664142 t_esquema=14.672940 msg_env=33 msg_rec=33 bytes_env=264 bytes_rec=528
+nodo1-1  | [verif] comunicacion msg_esquema=66 bytes_esquema=792 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=14.6731
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:04:44 $ mpirun -np 2 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpjljp6m8m/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 44408 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 42096 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 42096:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 42096
+nodo2-1  | Received disconnect from 172.21.0.4 port 44408:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 44408
+nodo1-1  | 2026-12-07T19:05:02 [verif] backend=mpi_dinamico procesos=2 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=16.795401 msg_env=33 msg_rec=33 bytes_env=528 bytes_rec=264
+nodo1-1  | [verif] rango=1 bloques=32 n_local=2000000 nodo=nodo2 t_computo=16.783253 t_esquema=16.795463 msg_env=33 msg_rec=33 bytes_env=264 bytes_rec=528
+nodo1-1  | [verif] comunicacion msg_esquema=66 bytes_esquema=792 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=16.7956
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:05:02 mpi_dinamico n=2000000      2x1  media=14.9175s sd=1.2513s k=212206 equivalencia=ok ref=serial
+nodo1-1  | 2026-12-07T19:05:02 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmps1p71aso/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 33336 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 57396 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 33336:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 33336
+nodo3-1  | Received disconnect from 172.21.0.4 port 57396:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 57396
+nodo1-1  | 2026-12-07T19:05:14 [verif] backend=mpi_dinamico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=10.731769 msg_env=34 msg_rec=34 bytes_env=544 bytes_rec=272
+nodo1-1  | [verif] rango=1 bloques=16 n_local=1000000 nodo=nodo2 t_computo=10.708765 t_esquema=10.723029 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] rango=2 bloques=16 n_local=1000000 nodo=nodo3 t_computo=10.725391 t_esquema=10.731729 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] comunicacion msg_esquema=68 bytes_esquema=816 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=10.7322
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:05:14 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp3p7oo399/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 48528 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 58682 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Received disconnect from 172.21.0.4 port 58682:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 58682
+nodo2-1  | Received disconnect from 172.21.0.4 port 48528:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 48528
+nodo1-1  | 2026-12-07T19:05:24 [verif] backend=mpi_dinamico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=8.997341 msg_env=34 msg_rec=34 bytes_env=544 bytes_rec=272
+nodo1-1  | [verif] rango=1 bloques=16 n_local=1000000 nodo=nodo2 t_computo=8.952884 t_esquema=8.964492 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] rango=2 bloques=16 n_local=1000000 nodo=nodo3 t_computo=8.989641 t_esquema=8.997318 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] comunicacion msg_esquema=68 bytes_esquema=816 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=8.99766
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:05:24 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp1z3iw87s/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 59594 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 36382 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 59594:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 59594
+nodo3-1  | Received disconnect from 172.21.0.4 port 36382:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 36382
+nodo1-1  | 2026-12-07T19:05:37 [verif] backend=mpi_dinamico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=11.542974 msg_env=34 msg_rec=34 bytes_env=544 bytes_rec=272
+nodo1-1  | [verif] rango=1 bloques=17 n_local=1062500 nodo=nodo2 t_computo=11.125408 t_esquema=11.151050 msg_env=18 msg_rec=18 bytes_env=144 bytes_rec=288
+nodo1-1  | [verif] rango=2 bloques=15 n_local=937500 nodo=nodo3 t_computo=11.537795 t_esquema=11.542936 msg_env=16 msg_rec=16 bytes_env=128 bytes_rec=256
+nodo1-1  | [verif] comunicacion msg_esquema=68 bytes_esquema=816 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=11.5431
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:05:37 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpdbews6wi/r.csv
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 32946 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 48152 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 48152:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 48152
+nodo3-1  | Received disconnect from 172.21.0.4 port 32946:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 32946
+nodo1-1  | 2026-12-07T19:05:47 [verif] backend=mpi_dinamico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=9.022159 msg_env=34 msg_rec=34 bytes_env=544 bytes_rec=272
+nodo1-1  | [verif] rango=1 bloques=16 n_local=1000000 nodo=nodo2 t_computo=9.017187 t_esquema=9.022159 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] rango=2 bloques=16 n_local=1000000 nodo=nodo3 t_computo=8.949364 t_esquema=8.953091 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] comunicacion msg_esquema=68 bytes_esquema=816 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=9.02241
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:05:47 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpugnbs1sk/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 42788 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 42586 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 42788:11: disconnected by user
+nodo1-1  | 2026-12-07T19:05:58 [verif] backend=mpi_dinamico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo2-1  | Disconnected from user root 172.21.0.4 port 42788
+nodo3-1  | Received disconnect from 172.21.0.4 port 42586:11: disconnected by user
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=9.862030 msg_env=34 msg_rec=34 bytes_env=544 bytes_rec=272
+nodo1-1  | [verif] rango=1 bloques=16 n_local=1000000 nodo=nodo2 t_computo=9.848242 t_esquema=9.852341 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] rango=2 bloques=16 n_local=1000000 nodo=nodo3 t_computo=9.856881 t_esquema=9.862018 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] comunicacion msg_esquema=68 bytes_esquema=816 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=9.8621
+nodo1-1  | 
+nodo3-1  | Disconnected from user root 172.21.0.4 port 42586
+nodo1-1  | 2026-12-07T19:05:58 $ mpirun -np 3 --host nodo1:1,nodo2:1,nodo3:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include eth0 --mca oob_tcp_if_include eth0 -x PP_COMMIT /opt/pp/build/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 2000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp2s97zjmf/r.csv
+nodo2-1  | Accepted publickey for root from 172.21.0.4 port 55090 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo3-1  | Accepted publickey for root from 172.21.0.4 port 54318 ssh2: ED25519 SHA256:B3kzzFxUAxDmQcZANX9I4Jks28NDs90HVe2B8RNHQio
+nodo2-1  | Received disconnect from 172.21.0.4 port 55090:11: disconnected by user
+nodo2-1  | Disconnected from user root 172.21.0.4 port 55090
+nodo3-1  | Received disconnect from 172.21.0.4 port 54318:11: disconnected by user
+nodo3-1  | Disconnected from user root 172.21.0.4 port 54318
+nodo1-1  | 2026-12-07T19:06:08 [verif] backend=mpi_dinamico procesos=3 n_solicitado=2000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+nodo1-1  | [verif] rango=0 bloques=32 n_local=0 nodo=nodo1 t_computo=0.000000 t_esquema=9.001618 msg_env=34 msg_rec=34 bytes_env=544 bytes_rec=272
+nodo1-1  | [verif] rango=1 bloques=16 n_local=1000000 nodo=nodo2 t_computo=8.584475 t_esquema=8.591128 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] rango=2 bloques=16 n_local=1000000 nodo=nodo3 t_computo=8.997178 t_esquema=9.001596 msg_env=17 msg_rec=17 bytes_env=136 bytes_rec=272
+nodo1-1  | [verif] comunicacion msg_esquema=68 bytes_esquema=816 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+nodo1-1  | [verif] suma_n=2000000 suma_n_rangos=2000000 suma_hist=2000000 k=212206 estado=OK
+nodo1-1  | [verif] tiempo_s=9.00199
+nodo1-1  | 
+nodo1-1  | 2026-12-07T19:06:08 mpi_dinamico n=2000000      3x1  media=9.6855s sd=1.1025s k=212206 equivalencia=ok ref=serial
+nodo1-1  | 2026-12-07T19:06:08 escrito /resultados/e2_dinamico.csv (2 filas)
+nodo1-1  | | procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+nodo1-1  | |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+nodo1-1  | | 2 | 2000000 | 8.5811 | 14.9175 | 1.738 | E1 | 1.000 | 1.000 | 1.006 | 1.000 | 0.000 | 0.010 | 66 | nodo1=1000000;nodo2=1000000 | nodo1=0;nodo2=2000000 | nodo1=8.467;nodo2=8.566 | nodo2=14.908 | ok |
+nodo1-1  | | 3 | 2000000 | 6.2029 | 9.6855 | 1.561 | E1 | 1.000 | 1.000 | 1.012 | 1.008 | 0.000 | 0.011 | 68 | nodo1=666667;nodo2=666667;nodo3=666666 | nodo1=0;nodo2=1000000;nodo3=1000000 | nodo1=6.195;nodo2=6.097;nodo3=6.076 | nodo2=9.506;nodo3=9.666 | ok |
+nodo1-1  | escrito /resultados/e1_e2_comparacion_resumen.csv
+[Knodo1-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container pp-g8-mpi-nodo1-1 Stopping 
+ Container pp-g8-mpi-nodo1-1 Stopped 
+ Container pp-g8-mpi-nodo2-1 Stopping 
+ Container pp-g8-mpi-nodo3-1 Stopping 
+nodo2-1  | Received signal 15; terminating.
+nodo3-1  | Received signal 15; terminating.
+ Container pp-g8-mpi-nodo2-1 Stopped 
+[Knodo2-1 exited with code 0
+ Container pp-g8-mpi-nodo3-1 Stopped 
+[Knodo3-1 exited with code 0
+== codigo de salida 0 
+ Container pp-g8-mpi-nodo1-1 Stopping 
+ Container pp-g8-mpi-nodo1-1 Stopped 
+ Container pp-g8-mpi-nodo1-1 Removing 
+ Container pp-g8-mpi-nodo1-1 Removed 
+ Container pp-g8-mpi-nodo3-1 Stopping 
+ Container pp-g8-mpi-nodo2-1 Stopping 
+ Container pp-g8-mpi-nodo3-1 Stopped 
+ Container pp-g8-mpi-nodo3-1 Removing 
+ Container pp-g8-mpi-nodo2-1 Stopped 
+ Container pp-g8-mpi-nodo2-1 Removing 
+ Container pp-g8-mpi-nodo3-1 Removed 
+ Container pp-g8-mpi-nodo2-1 Removed 
+ Network pp-g8-mpi_mpi Removing 
+ Volume pp-g8-mpi_binarios Removing 
+ Volume pp-g8-mpi_binarios Removed 
+ Network pp-g8-mpi_mpi Removed 
+fin 07/12/2026 14:06:18,78 

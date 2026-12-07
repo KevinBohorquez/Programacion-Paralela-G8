@@ -23,7 +23,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | --- | --- | --- | --- |
 | [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 4 | T43, T44, T49, T52 |
 | [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 2 | T34, T61 |
-| [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 2 | T22, T59 |
+| [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 1 | T59 |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
 | [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 4 | T33, T45, T46, T50 |
@@ -222,7 +222,7 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 | T14 | Medir T1 secuencial y actualizar escalones de carga | Completado | Lita (R4) | 06/10 |
 | T15 | Implementar backend OpenMP con reducción de k, n e histograma | Completado | Lita (R4) | 13/10 |
 | T21 | Ejecutar V1/V3/V4 y barrido MPI E1/E2 con 2/4/8/16 procesos | Completado | David (R1) | 20/10 |
-| T22 | Preparar Compose para MPI E1/E2 y exportación de resultados | En curso | David (R1) | 20/10 (vencida) |
+| T22 | Preparar Compose para MPI E1/E2 y exportación de resultados | Completado | David (R1) | 20/10 |
 | T37 | Documentar procesos MPI, hilos OpenMP, reducción y afinidad | Completado | David (R1) | 10/11 |
 | T48 | Preparar anexo de reproducibilidad y esquemas de datos | Completado | David (R1) | 24/11 |
 | T54 | Lado CPU del ejecutable de tres niveles `pp_mpi_omp_cuda`: trabajador E2 con OpenMP por bloque | Completado | Lita (R4) | 24/11 |
@@ -232,23 +232,9 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 
 #### T22 — Preparar Compose para MPI E1/E2 y exportación de resultados
 
-Estado: **En curso** (80 %) · semana S09
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Definir servicios y red.
-2. Montar carpeta de salida.
-3. Documentar un comando para lanzar E1 y E2.
-4. Comprobar salida CSV y código de retorno.
-5. Guardar logs de contenedor.
-6. Copiar los logs y CSV de `results/compose/` (excluido por `.gitignore` desde 3dcafa3) a `results/evidencia/` y versionarlos.
-
-- **Qué entregar:** `docker/compose.yaml`. Formato: YAML Compose; logs y CSV de E1/E2 exportados desde contenedores.
-- **Entradas y dependencias:** Imagen T05; ejecutables E1/E2; `docker/compose.yaml`.
-- **Evidencia:** `docker/compose.yaml`, comando de ejecución, logs E1/E2 y CSV exportados en `results/evidencia/`. Pendiente: los logs y CSV no están versionados porque `results/compose/` está en `.gitignore` (3dcafa3).
-- **Criterio de aceptación:** Un comando levanta contenedores, corre ambos esquemas y guarda CSV y logs; los logs y CSV de E1/E2 quedan versionados en `results/evidencia/`.
-- **Revisor:** David (R1)
-- **Fecha límite:** 20/10 (martes 23:59 de S09), vencida
+- **Evidencia:** corrida de `docker/compose.yaml` del 07/12 en Docker Desktop (commit `38890309c54e`, N = 2×10⁶, 2 y 3 procesos, cinco repeticiones): `results/evidencia/t22_compose.log`, `t22_e1_estatico.{csv,log}`, `t22_e2_dinamico.{csv,log}` y `t22_e1_e2_comparacion_resumen.{csv,md}`. Las 24 corridas terminan con k = 212 206 y `estado=OK`; código de salida 0.
 
 #### T54 — Lado CPU del ejecutable de tres niveles pp_mpi_omp_cuda: trabajador E2 con OpenMP por bloque
 
