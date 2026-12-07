@@ -115,36 +115,109 @@ def figura_e1_e2(d, destino, t1, resumen):
     guardar(fig, destino, "lab_e1_e2")
 
 
-def figura_hibrido(d, destino, t1, resumen):
+NUCLEOS_P = 8  # núcleos P del i9-14900K; el resto (16) son E
+
+
+def capacidad(h, r):
+    """Núcleos P equivalentes de una PC con h hilos: los primeros 8 en núcleos P, los siguientes rinden r."""
+    return min(h, NUCLEOS_P) + r * max(0, h - NUCLEOS_P)
+
+
+def ajustar_modelo(medidos, pcs):
+    """Modelo de Amdahl con núcleos heterogéneos, ajustado SOLO con los puntos medidos.
+
+    S(h) = 1 / (f + (1 - f) / (pcs * capacidad(h, r))).
+    f = media de Karp–Flatt en los puntos con h <= 8 (todo en núcleos P);
+    r = rendimiento relativo de un núcleo E, despejado del punto medido con más hilos.
+    Supone que el sistema coloca los primeros 8 hilos en núcleos P (OMP_PROC_BIND no estaba fijado).
+    """
+    bajos = [(h, s) for h, s in medidos if h <= NUCLEOS_P and pcs * h > 1]
+    f = st.mean((1 / s - 1 / (pcs * h)) / (1 - 1 / (pcs * h)) for h, s in bajos)
+    h_max, s_max = max(medidos)
+    if h_max <= NUCLEOS_P:
+        return f, None
+    c = (1 - f) / (1 / s_max - f) / pcs
+    return f, (c - NUCLEOS_P) / (h_max - NUCLEOS_P)
+
+
+def figura_hibrido(d, destino, t1, n_t1, resumen):
     grupos = {}
     for f in leer(d / "hibrido_cluster.csv"):
         if f["calentamiento"] == "1" or f["repeticion"] == "0":
             continue
         grupos.setdefault((int(f["procesos"]), int(f["hilos"])), []).append(float(f["tiempo_s"]))
-    puntos = []
+    puntos, medidos = [], []
     for (p, h), ts in sorted(grupos.items()):
         m = st.mean(ts)
         puntos.append((p * h, t1 / m))
+        medidos.append((h, t1 / m))
         resumen.append(dict(experimento="hibrido_cluster", configuracion=f"{p} procesos x {h} hilos", n=20000000,
                             recursos=f"{p * h} hilos", media_s=f"{m:.4f}", cv=f"{st.stdev(ts) / m:.4f}",
                             speedup_t1=f"{t1 / m:.2f}", eficiencia=f"{t1 / m / (p * h):.3f}", equivalente="1"))
+    pcs = sorted(grupos)[0][0]
+    f, r = ajustar_modelo(medidos, pcs)
+
+    # Punto independiente: X8, MPI + OpenMP en 3 PC con N = n_t1 (otro binario: pp_mpi_omp_cuda, reparto E2).
+    x8 = None
+    for fila in leer(d / "x8.csv"):
+        if fila["ambito"] == "cluster" and fila["variante"] == "mpi_openmp" and int(fila["n"]) == n_t1:
+            hilos = sum(int(t[1:]) for nodo in fila["reparto"].split(";")
+                        for t in nodo.split(":")[1].split("+") if t.startswith("C"))
+            x8 = (hilos, t1 / float(fila["media"]))
+
+    hs = list(range(1, max(h for h, _ in medidos) + 1))
+    modelo = [(pcs * h, 1 / (f + (1 - f) / (pcs * capacidad(h, r)))) for h in hs] if r is not None else []
+    medidos_h = {h for h, _ in medidos}
+    filas_modelo = []
+    for h in (8, 16):
+        if h in medidos_h or r is None:
+            continue
+        s = 1 / (f + (1 - f) / (pcs * capacidad(h, r)))
+        filas_modelo.append(dict(tipo="modelo (no medido)", hilos_por_pc=h, hilos_total=pcs * h,
+                                 speedup=f"{s:.2f}", eficiencia=f"{s / (pcs * h):.3f}",
+                                 f_karp_flatt=f"{f:.5f}", r_nucleo_e=f"{r:.3f}"))
+    if x8:
+        h_pc = x8[0] / pcs
+        s = 1 / (f + (1 - f) / (pcs * capacidad(h_pc, r)))
+        filas_modelo.append(dict(tipo="contraste con X8 (medido)", hilos_por_pc=f"{h_pc:.2f}", hilos_total=x8[0],
+                                 speedup=f"{x8[1]:.2f} medido / {s:.2f} modelo",
+                                 eficiencia=f"{x8[1] / x8[0]:.3f}", f_karp_flatt=f"{f:.5f}", r_nucleo_e=f"{r:.3f}"))
+    if filas_modelo:
+        with (d / "modelo_hibrido_laboratorio.csv").open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(filas_modelo[0]))
+            w.writeheader()
+            w.writerows(filas_modelo)
+
     fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.2))
     xs = [x for x, _ in puntos]
-    a.plot(xs, [s for _, s in puntos], "o-", label="medido")
+    etiqueta_modelo = f"modelo ajustado, no medido\n(f = {f:.4f}; núcleo E = {r:.2f} × P)" if r is not None else None
+    if modelo:
+        a.plot([x for x, _ in modelo], [s for _, s in modelo], "--", color="#1f77b4", alpha=.6, label=etiqueta_modelo)
+    a.plot(xs, [s for _, s in puntos], "o", color="#1f77b4", label="medido (barrido híbrido)")
+    if x8:
+        a.plot(*x8, "^", color="#ff7f0e", markersize=8, label="medido en X8 (otro binario)")
     a.plot(xs, xs, ":", color="gray", label="ideal")
     a.set_xlabel("hilos en total (3 procesos, uno por PC)")
     a.set_ylabel("speedup frente a T1 de master")
     a.set_title("Híbrido MPI + OpenMP en las 3 PC, N = 2e7")
     a.grid(alpha=.3)
-    a.legend(fontsize=8)
+    a.legend(fontsize=7, loc="upper left")
     for x, s in puntos:
         a.annotate(f"{s:.1f}", (x, s), textcoords="offset points", xytext=(4, -12), fontsize=8)
-    b.plot(xs, [s / x for x, s in puntos], "o-", color="#2ca02c")
+    if x8:
+        a.annotate(f"{x8[1]:.1f}", x8, textcoords="offset points", xytext=(4, -12), fontsize=8, color="#ff7f0e")
+    if modelo:
+        b.plot([x for x, _ in modelo], [s / x for x, s in modelo], "--", color="#2ca02c", alpha=.6,
+               label="modelo, no medido")
+    b.plot(xs, [s / x for x, s in puntos], "o", color="#2ca02c", label="medido (barrido híbrido)")
+    if x8:
+        b.plot(x8[0], x8[1] / x8[0], "^", color="#ff7f0e", markersize=8, label="medido en X8")
     b.set_ylim(0, 1.05)
     b.set_xlabel("hilos en total")
     b.set_ylabel("eficiencia (speedup / hilos)")
-    b.set_title("Eficiencia (sin puntos medidos entre 12 y 72 hilos)")
+    b.set_title("Eficiencia: puntos medidos y modelo ajustado")
     b.grid(alpha=.3)
+    b.legend(fontsize=7, loc="lower left")
     guardar(fig, destino, "lab_hibrido")
 
 
@@ -157,7 +230,7 @@ def main():
     resumen = []
     figura_x8(a.dir, a.figuras, t1, n_t1, resumen)
     figura_e1_e2(a.dir, a.figuras, t1, resumen)
-    figura_hibrido(a.dir, a.figuras, t1, resumen)
+    figura_hibrido(a.dir, a.figuras, t1, n_t1, resumen)
     with (a.dir / "resumen_laboratorio.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(resumen[0]))
         w.writeheader()

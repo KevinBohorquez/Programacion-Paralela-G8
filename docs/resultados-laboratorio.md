@@ -130,12 +130,33 @@ Lectura:
 | 4 | 12 | 3,697 s | 0,9 % | 11,23 | 0,936 |
 | 24 | 72 | 1,044 s | 0,5 % | **39,75** | 0,552 |
 
-Figura: `lab_hibrido.png`.
+Figura: `lab_hibrido.png`. Puntos medidos con marcador; el modelo, con línea punteada.
 
 - Hasta 4 hilos por PC, la eficiencia se mantiene por encima de 0,93.
 - Con 24 hilos baja a 0,55. Encaja con la arquitectura del i9-14900K: solo 8 de los 24 núcleos son P, y los E
-  rinden bastante menos que el núcleo P donde se midió T1. Pero **faltan puntos entre 4 y 24 hilos (8 y 16)** para
-  ubicar dónde cae.
+  rinden bastante menos que el núcleo P donde se midió T1.
+
+**Rango intermedio (8 y 16 hilos por PC): modelo ajustado, no medido.** El barrido se midió con 1, 2, 4 y 24 hilos por
+PC. Para el rango intermedio se usa un modelo de Amdahl con núcleos heterogéneos, ajustado solo con esos puntos:
+
+S(h) = 1 / (f + (1 − f) / (3 · c(h))),  con c(h) = min(h, 8) + r · max(0, h − 8)
+
+- f = 0,00725: media de Karp–Flatt en 1, 2 y 4 hilos por PC, que corren en núcleos P.
+- r = 0,655: rendimiento de un núcleo E frente a uno P, despejado del punto de 24 hilos.
+- Supone que el sistema pone los primeros 8 hilos en núcleos P (`OMP_PROC_BIND` no estaba fijado).
+
+| Hilos por PC | Hilos en total | Speedup | Eficiencia | Origen |
+| --- | --- | --- | --- | --- |
+| 8 | 24 | 20,6 | 0,86 | modelo |
+| 16 | 48 | 31,0 | 0,65 | modelo |
+| 15–16 (X8, MPI + OpenMP) | 47 | 28,99 | 0,62 | **medido** (contraste) |
+
+**Contraste independiente:** X8 midió MPI + OpenMP en las mismas 3 PC con 15–16 hilos por PC (`x8.csv`), un punto
+que no se usó para ajustar el modelo. Para esa configuración el modelo da 30,6 y lo medido es 29,0 (5 % menos). Parte
+de la diferencia es esperable: X8 usa otro binario (`pp_mpi_omp_cuda`) con reparto dinámico por bloques y un hilo del
+master coordina. Valores en `modelo_hibrido_laboratorio.csv`.
+
+Según el modelo, la eficiencia baja poco hasta 8 hilos por PC (0,86) y cae desde ahí, cuando entran los núcleos E.
 - **Es la mejor cifra de la sesión: 39,75× con N = 2·10⁷.** Supera a X8 con GPU (34,88×) porque usa 24 hilos por PC
   en lugar de 16. No es una comparación con el mismo presupuesto, así que en el informe no deben ponerse lado a lado
   como si lo fuera.
@@ -157,7 +178,8 @@ CTest de CUDA terminó en 83,8 s, pero el archivo no guarda la línea «tests pa
 
 ## 7. Qué falta o no se guardó
 
-- **Puntos del híbrido con 8 y 16 hilos por PC.** Sin ellos no se sabe en qué punto cae la eficiencia.
+- **Puntos del híbrido con 8 y 16 hilos por PC.** En §5 se cubren con un modelo ajustado y el contraste con X8; si se
+  vuelve a tener acceso al laboratorio, se miden y reemplazan al modelo.
 - **Las pruebas E1.1 (E2 en 3 PC) y E1.3 (tres niveles con roles gpu/cpu)** se vieron en la terminal, pero no se
   guardaron. Los roles de tres niveles sí quedaron verificados de forma indirecta: X8 los valida en sus 24 puntos y
   rechaza la corrida si un trabajador GPU cae a CPU.

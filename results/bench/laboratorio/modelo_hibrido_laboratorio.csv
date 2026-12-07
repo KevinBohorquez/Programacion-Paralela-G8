@@ -1,0 +1,4 @@
+tipo,hilos_por_pc,hilos_total,speedup,eficiencia,f_karp_flatt,r_nucleo_e
+modelo (no medido),8,24,20.57,0.857,0.00725,0.655
+modelo (no medido),16,48,31.01,0.646,0.00725,0.655
+contraste con X8 (medido),15.67,47,28.99 medido / 30.61 modelo,0.617,0.00725,0.655
