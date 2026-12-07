@@ -1,0 +1,2 @@
+procesos,n,t_e1,sd_e1,desbalance_e1,nodos_e1,desbalance_tiempo_e1,espera_max_e1,mensajes_e1,computo_nodos_e1,t_e2,sd_e2,desbalance_e2,nodos_e2,desbalance_tiempo_e2,espera_max_e2,mensajes_e2,computo_nodos_e2,razon_e2_e1,mas_rapido,equivalentes
+2,20000000,21.1067754546,0.05570085239599937,1.0,master=10000000;nodo1=10000000,1.000963496120865,2.0000000020559128e-06,0,master=21.063;nodo1=21.103,42.9438832674,0.07594437863753845,1.0,master=0;nodo1=20000000,1.0,0.7821520000000035,642,nodo1=42.161,2.03460179693345,E1,1

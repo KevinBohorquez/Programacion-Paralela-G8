@@ -1,0 +1,272 @@
+2026-12-03T21:41:09 inicio scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 16 --hosts master:6,nodo1:5,nodo2:5 --red-tcp 192.168.128.0/24 --build-dir build/lab --salida results/bench/laboratorio/mpi_homogeneo_p16.csv | commit=55838b0ff7bd cpu=Intel(R) Core(TM) i9-14900K nucleos=48 gpu=NVIDIA T1000 8GB driver 596.71 red=eth0=192.168.128.61/24
+2026-12-03T21:41:09 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp40jpcsc2/r.csv
+2026-12-03T21:41:12 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=2.772175 t_esquema=2.772177 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=2.771373 t_esquema=2.771374 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=2.776337 t_esquema=2.776338 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=2.766327 t_esquema=2.766328 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=2.772165 t_esquema=2.772166 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=2.772303 t_esquema=2.772304 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.736133 t_esquema=2.736134 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.739566 t_esquema=2.739568 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.735310 t_esquema=2.735312 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.740599 t_esquema=2.740601 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.737525 t_esquema=2.737527 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo2 t_computo=2.770803 t_esquema=2.770805 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=nodo2 t_computo=2.777368 t_esquema=2.777369 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=nodo2 t_computo=2.782122 t_esquema=2.782124 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=nodo2 t_computo=2.776727 t_esquema=2.776728 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=nodo2 t_computo=2.780132 t_esquema=2.780133 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=2.86074
+
+2026-12-03T21:41:12 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpqvg0ogpx/r.csv
+2026-12-03T21:41:16 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=2.777675 t_esquema=2.777677 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=2.779163 t_esquema=2.779164 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=2.774068 t_esquema=2.774069 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=2.779645 t_esquema=2.779647 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=2.774731 t_esquema=2.774733 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=2.779495 t_esquema=2.779496 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.723942 t_esquema=2.723943 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.726996 t_esquema=2.726997 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.723157 t_esquema=2.723159 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.729529 t_esquema=2.729530 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.724875 t_esquema=2.724877 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo2 t_computo=2.785710 t_esquema=2.785711 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=nodo2 t_computo=2.779650 t_esquema=2.779651 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=nodo2 t_computo=2.784527 t_esquema=2.784529 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=nodo2 t_computo=2.783671 t_esquema=2.783673 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=nodo2 t_computo=2.785212 t_esquema=2.785214 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=2.86151
+
+2026-12-03T21:41:16 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp5b4c6nlf/r.csv
+2026-12-03T21:41:20 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=2.784777 t_esquema=2.784779 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=2.785567 t_esquema=2.785568 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=2.783653 t_esquema=2.783654 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=2.784665 t_esquema=2.784666 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=2.784332 t_esquema=2.784333 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=2.783232 t_esquema=2.783234 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.735889 t_esquema=2.735891 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.739756 t_esquema=2.739757 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.737662 t_esquema=2.737664 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.742737 t_esquema=2.742738 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.739782 t_esquema=2.739783 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo2 t_computo=2.788830 t_esquema=2.788832 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=nodo2 t_computo=2.785658 t_esquema=2.785659 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=nodo2 t_computo=2.789367 t_esquema=2.789368 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=nodo2 t_computo=2.791368 t_esquema=2.791370 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=nodo2 t_computo=2.789949 t_esquema=2.789950 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=2.86556
+
+2026-12-03T21:41:20 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp0ckymsii/r.csv
+2026-12-03T21:41:24 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=3.002053 t_esquema=3.002055 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=2.789111 t_esquema=2.789112 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=2.996526 t_esquema=2.996527 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=2.787451 t_esquema=2.787452 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=2.786337 t_esquema=2.786338 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=2.788834 t_esquema=2.788835 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.739538 t_esquema=2.739539 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.743952 t_esquema=2.743954 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.741149 t_esquema=2.741151 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.748812 t_esquema=2.748813 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.747172 t_esquema=2.747173 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo2 t_computo=2.789920 t_esquema=2.789921 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=nodo2 t_computo=2.793695 t_esquema=2.793697 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=nodo2 t_computo=2.790267 t_esquema=2.790268 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=nodo2 t_computo=2.788969 t_esquema=2.788971 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=nodo2 t_computo=2.794553 t_esquema=2.794555 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.02049
+
+2026-12-03T21:41:24 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpdao15x0w/r.csv
+2026-12-03T21:41:28 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=2.795534 t_esquema=2.795536 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=2.787056 t_esquema=2.787057 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=2.787847 t_esquema=2.787848 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=2.790829 t_esquema=2.790831 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=2.790318 t_esquema=2.790320 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=2.784140 t_esquema=2.784142 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.768010 t_esquema=2.768012 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.749312 t_esquema=2.749313 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.748384 t_esquema=2.748386 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.770033 t_esquema=2.770034 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.741363 t_esquema=2.741364 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo2 t_computo=2.786677 t_esquema=2.786679 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=nodo2 t_computo=2.789862 t_esquema=2.789864 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=nodo2 t_computo=2.784468 t_esquema=2.784469 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=nodo2 t_computo=2.787219 t_esquema=2.787221 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=nodo2 t_computo=2.790777 t_esquema=2.790778 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=2.86235
+
+2026-12-03T21:41:28 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpqwtd4wwg/r.csv
+2026-12-03T21:41:31 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=2.792580 t_esquema=2.792582 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=2.785760 t_esquema=2.785761 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=2.788560 t_esquema=2.788561 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=2.792199 t_esquema=2.792200 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=2.791310 t_esquema=2.791312 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=2.788326 t_esquema=2.788327 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.724449 t_esquema=2.724451 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.730946 t_esquema=2.730947 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.729972 t_esquema=2.729974 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.729199 t_esquema=2.729200 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.725418 t_esquema=2.725419 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo2 t_computo=2.790241 t_esquema=2.790243 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=nodo2 t_computo=2.784886 t_esquema=2.784888 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=nodo2 t_computo=2.786126 t_esquema=2.786127 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=nodo2 t_computo=2.790352 t_esquema=2.790353 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=nodo2 t_computo=2.790062 t_esquema=2.790063 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=2.8702
+
+2026-12-03T21:41:31 mpi_estatico n=20000000    16x1  media=2.8960s sd=0.0697s k=2122915 equivalencia=ok ref=mpi_estatico
+2026-12-03T21:41:31 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpsm168xn0/r.csv
+2026-12-03T21:41:35 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=3.135068 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=21 n_local=1312500 nodo=master t_computo=2.938853 t_esquema=2.939162 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=3.074339 t_esquema=3.074831 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=21 n_local=1312500 nodo=master t_computo=2.933521 t_esquema=2.943084 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=4 bloques=22 n_local=1375000 nodo=master t_computo=3.079158 t_esquema=3.079525 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=5 bloques=21 n_local=1312500 nodo=master t_computo=2.941587 t_esquema=2.954717 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=6 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.001377 t_esquema=3.072204 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=7 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.861648 t_esquema=2.932051 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=8 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.001714 t_esquema=3.038021 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=9 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.859852 t_esquema=2.939429 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=10 bloques=22 n_local=1375000 nodo=nodo1 t_computo=2.995360 t_esquema=3.062506 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=11 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.922132 t_esquema=3.000830 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=12 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.925763 t_esquema=3.006885 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=13 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.921941 t_esquema=3.006605 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=14 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.917317 t_esquema=3.000799 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=15 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.926369 t_esquema=3.015410 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.13601
+
+2026-12-03T21:41:35 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp1vrl29av/r.csv
+2026-12-03T21:41:39 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=3.125105 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=22 n_local=1375000 nodo=master t_computo=3.057437 t_esquema=3.057795 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=3.061467 t_esquema=3.061805 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=21 n_local=1312500 nodo=master t_computo=2.920774 t_esquema=2.963082 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=4 bloques=22 n_local=1375000 nodo=master t_computo=3.054438 t_esquema=3.054932 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=5 bloques=22 n_local=1375000 nodo=master t_computo=3.052752 t_esquema=3.094670 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=6 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.906866 t_esquema=2.974318 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=7 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.908085 t_esquema=2.967234 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=8 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.040986 t_esquema=3.078233 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=9 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.904149 t_esquema=2.970432 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=10 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.901583 t_esquema=2.963362 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=11 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.917566 t_esquema=2.998620 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=12 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.917581 t_esquema=3.000347 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=13 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.922414 t_esquema=2.997285 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=14 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.928233 t_esquema=2.999962 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=15 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.925939 t_esquema=3.008934 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.12514
+
+2026-12-03T21:41:39 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp379f0qi8/r.csv
+2026-12-03T21:41:44 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=3.138794 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=22 n_local=1375000 nodo=master t_computo=3.063644 t_esquema=3.063989 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=3.065922 t_esquema=3.066367 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=22 n_local=1375000 nodo=master t_computo=3.062340 t_esquema=3.105993 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=4 bloques=22 n_local=1375000 nodo=master t_computo=3.063101 t_esquema=3.063550 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=5 bloques=21 n_local=1312500 nodo=master t_computo=2.926460 t_esquema=2.959054 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=6 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.903236 t_esquema=2.952655 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=7 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.896446 t_esquema=2.956516 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=8 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.036553 t_esquema=3.069320 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=9 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.898004 t_esquema=2.958772 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=10 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.898483 t_esquema=2.942623 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=11 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.927090 t_esquema=3.010551 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=12 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.928332 t_esquema=3.010283 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=13 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.938694 t_esquema=3.021272 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=14 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.925927 t_esquema=3.009657 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=15 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.927474 t_esquema=3.011636 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.13883
+
+2026-12-03T21:41:44 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpmck25jdu/r.csv
+2026-12-03T21:41:48 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=3.127332 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=22 n_local=1375000 nodo=master t_computo=3.062990 t_esquema=3.063366 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=3.062750 t_esquema=3.063203 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=21 n_local=1312500 nodo=master t_computo=2.928423 t_esquema=2.929929 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=4 bloques=22 n_local=1375000 nodo=master t_computo=3.066717 t_esquema=3.067197 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=5 bloques=22 n_local=1375000 nodo=master t_computo=3.065143 t_esquema=3.101117 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=6 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.883110 t_esquema=2.954775 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=7 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.887417 t_esquema=2.960931 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=8 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.022000 t_esquema=3.056271 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=9 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.883977 t_esquema=2.960055 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=10 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.883493 t_esquema=2.951206 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=11 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.927042 t_esquema=2.997195 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=12 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.928301 t_esquema=3.009917 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=13 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.924460 t_esquema=2.996042 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=14 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.932300 t_esquema=3.014459 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=15 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.927239 t_esquema=3.009383 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.12737
+
+2026-12-03T21:41:48 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp32a7nv4l/r.csv
+2026-12-03T21:41:52 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=3.123852 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=22 n_local=1375000 nodo=master t_computo=3.067147 t_esquema=3.067588 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=3.065352 t_esquema=3.065834 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=21 n_local=1312500 nodo=master t_computo=2.923019 t_esquema=2.946800 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=4 bloques=22 n_local=1375000 nodo=master t_computo=3.065521 t_esquema=3.065881 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=5 bloques=22 n_local=1375000 nodo=master t_computo=3.067669 t_esquema=3.102513 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=6 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.914394 t_esquema=2.960826 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=7 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.903769 t_esquema=2.963157 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=8 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.043853 t_esquema=3.078172 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=9 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.909024 t_esquema=2.961472 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=10 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.904251 t_esquema=2.979988 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=11 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.939295 t_esquema=3.020372 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=12 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.941045 t_esquema=3.023929 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=13 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.939086 t_esquema=3.013653 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=14 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.938778 t_esquema=3.008073 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=15 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.943494 t_esquema=3.027453 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.12388
+
+2026-12-03T21:41:52 $ mpirun -np 16 --host master:6,nodo1:5,nodo2:5 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpqx9c6fc7/r.csv
+2026-12-03T21:41:56 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=3.124049 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=22 n_local=1375000 nodo=master t_computo=3.060942 t_esquema=3.061306 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=3.062233 t_esquema=3.062673 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=21 n_local=1312500 nodo=master t_computo=2.925259 t_esquema=2.945567 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=4 bloques=22 n_local=1375000 nodo=master t_computo=3.058691 t_esquema=3.059293 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=5 bloques=22 n_local=1375000 nodo=master t_computo=3.069768 t_esquema=3.103301 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=6 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.928564 t_esquema=2.992293 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=7 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.926748 t_esquema=2.991854 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=8 bloques=22 n_local=1375000 nodo=nodo1 t_computo=3.060462 t_esquema=3.095065 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=9 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.924536 t_esquema=2.977688 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=10 bloques=21 n_local=1312500 nodo=nodo1 t_computo=2.928479 t_esquema=2.993169 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=11 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.926964 t_esquema=3.006258 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=12 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.924037 t_esquema=3.008068 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=13 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.924005 t_esquema=3.008799 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=14 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.928068 t_esquema=3.011729 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] rango=15 bloques=21 n_local=1312500 nodo=nodo2 t_computo=2.928681 t_esquema=3.003320 msg_env=22 msg_rec=22 bytes_env=176 bytes_rec=352
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.12408
+
+2026-12-03T21:41:56 mpi_dinamico n=20000000    16x1  media=3.1279s sd=0.0063s k=2122915 equivalencia=ok ref=mpi_estatico
+2026-12-03T21:41:56 escrito results/bench/laboratorio/mpi_homogeneo_p16.csv (2 filas)
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 20000000 | 2.8960 | 3.1279 | 1.080 | E1 | 1.000 | 1.031 | 1.019 | 1.033 | 0.000 | 0.083 | 670 | master=7500000;nodo1=6250000;nodo2=6250000 | master=6812500;nodo1=6625000;nodo2=6562500 | master=16.799;nodo1=13.692;nodo2=13.940 | master=15.176;nodo1=14.660;nodo2=14.646 | ok |
+escrito results/bench/laboratorio/mpi_homogeneo_p16_resumen.csv

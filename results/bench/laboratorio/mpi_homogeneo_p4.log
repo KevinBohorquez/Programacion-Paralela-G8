@@ -1,0 +1,128 @@
+2026-12-03T21:37:05 inicio scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 4 --hosts master:2,nodo1:1,nodo2:1 --red-tcp 192.168.128.0/24 --build-dir build/lab --salida results/bench/laboratorio/mpi_homogeneo_p4.csv | commit=55838b0ff7bd cpu=Intel(R) Core(TM) i9-14900K nucleos=48 gpu=NVIDIA T1000 8GB driver 596.71 red=eth0=192.168.128.61/24
+2026-12-03T21:37:05 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpn3inzliu/r.csv
+2026-12-03T21:37:17 [verif] backend=mpi_estatico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=5000000 n_local=5000000 nodo=master t_computo=10.687619 t_esquema=10.687620 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 n_local=5000000 nodo=master t_computo=10.693070 t_esquema=10.693071 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=10000000 fin=15000000 n_local=5000000 nodo=nodo1 t_computo=10.534407 t_esquema=10.534409 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=15000000 fin=20000000 n_local=5000000 nodo=nodo2 t_computo=10.571700 t_esquema=10.571702 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=10.6952
+
+2026-12-03T21:37:17 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp155z4gjg/r.csv
+2026-12-03T21:37:28 [verif] backend=mpi_estatico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=5000000 n_local=5000000 nodo=master t_computo=10.670868 t_esquema=10.670870 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 n_local=5000000 nodo=master t_computo=10.662953 t_esquema=10.662954 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=10000000 fin=15000000 n_local=5000000 nodo=nodo1 t_computo=10.590434 t_esquema=10.590436 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=15000000 fin=20000000 n_local=5000000 nodo=nodo2 t_computo=10.574534 t_esquema=10.574536 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=10.6709
+
+2026-12-03T21:37:28 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpfc2i8ytr/r.csv
+2026-12-03T21:37:40 [verif] backend=mpi_estatico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=5000000 n_local=5000000 nodo=master t_computo=10.618980 t_esquema=10.618982 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 n_local=5000000 nodo=master t_computo=10.628617 t_esquema=10.628618 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=10000000 fin=15000000 n_local=5000000 nodo=nodo1 t_computo=10.538491 t_esquema=10.538493 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=15000000 fin=20000000 n_local=5000000 nodo=nodo2 t_computo=10.629079 t_esquema=10.629081 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=10.6345
+
+2026-12-03T21:37:40 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpdm7jr39u/r.csv
+2026-12-03T21:37:51 [verif] backend=mpi_estatico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=5000000 n_local=5000000 nodo=master t_computo=10.579468 t_esquema=10.579469 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 n_local=5000000 nodo=master t_computo=10.562765 t_esquema=10.562766 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=10000000 fin=15000000 n_local=5000000 nodo=nodo1 t_computo=10.543595 t_esquema=10.543596 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=15000000 fin=20000000 n_local=5000000 nodo=nodo2 t_computo=10.845843 t_esquema=10.845845 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=10.8522
+
+2026-12-03T21:37:51 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp6c597xf5/r.csv
+2026-12-03T21:38:03 [verif] backend=mpi_estatico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=5000000 n_local=5000000 nodo=master t_computo=10.579146 t_esquema=10.579147 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 n_local=5000000 nodo=master t_computo=10.569595 t_esquema=10.569596 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=10000000 fin=15000000 n_local=5000000 nodo=nodo1 t_computo=10.578675 t_esquema=10.578676 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=15000000 fin=20000000 n_local=5000000 nodo=nodo2 t_computo=10.807435 t_esquema=10.807438 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=10.813
+
+2026-12-03T21:38:03 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpp4trrr6g/r.csv
+2026-12-03T21:38:14 [verif] backend=mpi_estatico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=5000000 n_local=5000000 nodo=master t_computo=10.558734 t_esquema=10.558735 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 n_local=5000000 nodo=master t_computo=10.568193 t_esquema=10.568194 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=10000000 fin=15000000 n_local=5000000 nodo=nodo1 t_computo=10.610708 t_esquema=10.610710 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=15000000 fin=20000000 n_local=5000000 nodo=nodo2 t_computo=10.884516 t_esquema=10.884517 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=10.8908
+
+2026-12-03T21:38:14 mpi_estatico n=20000000     4x1  media=10.7723s sd=0.1133s k=2122915 equivalencia=ok ref=mpi_estatico
+2026-12-03T21:38:14 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp11nael3b/r.csv
+2026-12-03T21:38:30 [verif] backend=mpi_dinamico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=14.396370 msg_env=323 msg_rec=323 bytes_env=5168 bytes_rec=2584
+[verif] rango=1 bloques=108 n_local=6750000 nodo=master t_computo=14.330948 t_esquema=14.333779 msg_env=109 msg_rec=109 bytes_env=872 bytes_rec=1744
+[verif] rango=2 bloques=106 n_local=6625000 nodo=nodo1 t_computo=14.044611 t_esquema=14.270391 msg_env=107 msg_rec=107 bytes_env=856 bytes_rec=1712
+[verif] rango=3 bloques=106 n_local=6625000 nodo=nodo2 t_computo=14.218010 t_esquema=14.396312 msg_env=107 msg_rec=107 bytes_env=856 bytes_rec=1712
+[verif] comunicacion msg_esquema=646 bytes_esquema=7752 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.4027
+
+2026-12-03T21:38:30 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpqm0m4ovu/r.csv
+2026-12-03T21:38:45 [verif] backend=mpi_dinamico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=14.478643 msg_env=323 msg_rec=323 bytes_env=5168 bytes_rec=2584
+[verif] rango=1 bloques=108 n_local=6750000 nodo=master t_computo=14.349655 t_esquema=14.353200 msg_env=109 msg_rec=109 bytes_env=872 bytes_rec=1744
+[verif] rango=2 bloques=107 n_local=6687500 nodo=nodo1 t_computo=14.133754 t_esquema=14.378110 msg_env=108 msg_rec=108 bytes_env=864 bytes_rec=1728
+[verif] rango=3 bloques=105 n_local=6562500 nodo=nodo2 t_computo=14.321346 t_esquema=14.478774 msg_env=106 msg_rec=106 bytes_env=848 bytes_rec=1696
+[verif] comunicacion msg_esquema=646 bytes_esquema=7752 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.4862
+
+2026-12-03T21:38:45 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpmbde1v7s/r.csv
+2026-12-03T21:39:00 [verif] backend=mpi_dinamico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=14.457313 msg_env=323 msg_rec=323 bytes_env=5168 bytes_rec=2584
+[verif] rango=1 bloques=108 n_local=6750000 nodo=master t_computo=14.333632 t_esquema=14.336822 msg_env=109 msg_rec=109 bytes_env=872 bytes_rec=1744
+[verif] rango=2 bloques=108 n_local=6750000 nodo=nodo1 t_computo=14.217415 t_esquema=14.457551 msg_env=109 msg_rec=109 bytes_env=872 bytes_rec=1744
+[verif] rango=3 bloques=104 n_local=6500000 nodo=nodo2 t_computo=14.244339 t_esquema=14.408851 msg_env=105 msg_rec=105 bytes_env=840 bytes_rec=1680
+[verif] comunicacion msg_esquema=646 bytes_esquema=7752 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.4646
+
+2026-12-03T21:39:00 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpqnug05r9/r.csv
+2026-12-03T21:39:15 [verif] backend=mpi_dinamico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=14.432018 msg_env=323 msg_rec=323 bytes_env=5168 bytes_rec=2584
+[verif] rango=1 bloques=109 n_local=6812500 nodo=master t_computo=14.429126 t_esquema=14.432330 msg_env=110 msg_rec=110 bytes_env=880 bytes_rec=1760
+[verif] rango=2 bloques=107 n_local=6687500 nodo=nodo1 t_computo=14.076240 t_esquema=14.335817 msg_env=108 msg_rec=108 bytes_env=864 bytes_rec=1728
+[verif] rango=3 bloques=104 n_local=6500000 nodo=nodo2 t_computo=14.248219 t_esquema=14.412329 msg_env=105 msg_rec=105 bytes_env=840 bytes_rec=1680
+[verif] comunicacion msg_esquema=646 bytes_esquema=7752 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.4341
+
+2026-12-03T21:39:15 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmplhp7_a57/r.csv
+2026-12-03T21:39:30 [verif] backend=mpi_dinamico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=14.418180 msg_env=323 msg_rec=323 bytes_env=5168 bytes_rec=2584
+[verif] rango=1 bloques=109 n_local=6812500 nodo=master t_computo=14.415535 t_esquema=14.418181 msg_env=110 msg_rec=110 bytes_env=880 bytes_rec=1760
+[verif] rango=2 bloques=107 n_local=6687500 nodo=nodo1 t_computo=14.085771 t_esquema=14.335004 msg_env=108 msg_rec=108 bytes_env=864 bytes_rec=1728
+[verif] rango=3 bloques=104 n_local=6500000 nodo=nodo2 t_computo=14.255147 t_esquema=14.414473 msg_env=105 msg_rec=105 bytes_env=840 bytes_rec=1680
+[verif] comunicacion msg_esquema=646 bytes_esquema=7752 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.4194
+
+2026-12-03T21:39:30 $ mpirun -np 4 --host master:2,nodo1:1,nodo2:1 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 192.168.128.0/24 --mca oob_tcp_if_include 192.168.128.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpcpdi_0v_/r.csv
+2026-12-03T21:39:45 [verif] backend=mpi_dinamico procesos=4 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=14.442035 msg_env=323 msg_rec=323 bytes_env=5168 bytes_rec=2584
+[verif] rango=1 bloques=109 n_local=6812500 nodo=master t_computo=14.439211 t_esquema=14.442344 msg_env=110 msg_rec=110 bytes_env=880 bytes_rec=1760
+[verif] rango=2 bloques=107 n_local=6687500 nodo=nodo1 t_computo=14.117961 t_esquema=14.357489 msg_env=108 msg_rec=108 bytes_env=864 bytes_rec=1728
+[verif] rango=3 bloques=104 n_local=6500000 nodo=nodo2 t_computo=14.241092 t_esquema=14.400973 msg_env=105 msg_rec=105 bytes_env=840 bytes_rec=1680
+[verif] comunicacion msg_esquema=646 bytes_esquema=7752 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.4434
+
+2026-12-03T21:39:45 mpi_dinamico n=20000000     4x1  media=14.4495s sd=0.0263s k=2122915 equivalencia=ok ref=mpi_estatico
+2026-12-03T21:39:45 escrito results/bench/laboratorio/mpi_homogeneo_p4.csv (2 filas)
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 20000000 | 10.7723 | 14.4495 | 1.341 | E1 | 1.000 | 1.022 | 1.011 | 1.009 | 0.000 | 0.247 | 646 | master=10000000;nodo1=5000000;nodo2=5000000 | master=6812500;nodo1=6687500;nodo2=6500000 | master=21.200;nodo1=10.572;nodo2=10.748 | master=14.393;nodo1=14.126;nodo2=14.262 | ok |
+escrito results/bench/laboratorio/mpi_homogeneo_p4_resumen.csv
