@@ -26,7 +26,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 2 | T22, T59 |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
-| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 6 | T01, T33, T36, T45, T46, T50 |
+| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 5 | T33, T36, T45, T46, T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
@@ -372,7 +372,7 @@ Estado: **No iniciado** (0 %) · semana S15
 
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
-| T01 | Cerrar la definición única y registrar aprobación interna del equipo | En curso | David (R1) | 29/09 (vencida) |
+| T01 | Cerrar la definición única y registrar aprobación interna del equipo | Completado | David (R1) | 29/09 |
 | T07 | Registrar las 60 tareas y responsables en el tablero del equipo | Completado | David (R1) | 29/09 |
 | T18 | Publicar tabla y gráficos OpenMP de tiempo, speedup y eficiencia | Completado | David (R1) | 13/10 |
 | T28 | Redactar secciones 1–4 del informe con alcance y método vigentes | Completado | Angela (R2) | 27/10 |
@@ -385,21 +385,9 @@ Estado: **No iniciado** (0 %) · semana S15
 
 #### T01 — Cerrar la definición única y registrar aprobación interna del equipo
 
-Estado: **En curso** (50 %) · semana S06
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Releer alcance, modelo, variables, entregables y semanas.
-2. Consolidar una sola definición.
-3. Comprobar cada enlace del README.
-4. Registrar revisión individual con fecha.
-
-- **Qué entregar:** `docs/acta-revision-definicion.md`. Formato: DOCX de definición y acta de revisión en MD.
-- **Entradas y dependencias:** `docs/definicion-proyecto.docx`; `README.md`; comentarios de los seis integrantes
-- **Evidencia:** `docs/acta-revision-definicion.md` con seis nombres, observaciones resueltas y commit del DOCX.
-- **Criterio de aceptación:** Documento en `docs/` y registro de revisión de seis integrantes; enlaces del README válidos.
-- **Revisor:** David (R1)
-- **Fecha límite:** 29/09 (martes 23:59 de S06), vencida
+- **Evidencia:** [acta-revision-definicion.md](acta-revision-definicion.md) con la aprobación de los seis integrantes del 07/12 y los cambios aprobados después de la definición.
 
 #### T07 — Registrar las 60 tareas y responsables en el tablero del equipo
 

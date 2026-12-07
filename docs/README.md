@@ -7,7 +7,7 @@
 | Documento | Qué contiene | Estado |
 | --- | --- | --- |
 | [definicion-proyecto.docx](definicion-proyecto.docx) | Definición única: alcance, modelo, variables, entregables y criterios. | Vigente |
-| [acta-revision-definicion.md](acta-revision-definicion.md) | Revisión interna de la definición (T01); faltan las aprobaciones individuales. | Vigente |
+| [acta-revision-definicion.md](acta-revision-definicion.md) | Revisión interna de la definición (T01): aprobada por los seis y cambios posteriores. | Vigente |
 | [plan-desarrollo-semana-15.md](plan-desarrollo-semana-15.md) | Ficha por tarea pendiente de S09–S15, con estados al 07/12. Reproduce la hoja `Tareas` del [cronograma interno](../cronograma/cronograma-interno.xlsx). | Vigente |
 | [avance-angela.md](avance-angela.md) | Auditoría de la campaña X6 (T34) y preparación de X8 y X3 (T56, T61), 26/11. | Vigente |
 | [plan-desarrollo-semana-8.md](plan-desarrollo-semana-8.md) | Plan de S06–S08: repositorio, datos, secuencial y OpenMP. | Histórico |
