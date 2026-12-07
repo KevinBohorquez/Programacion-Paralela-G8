@@ -437,7 +437,9 @@ Estado: **En curso** (50 %) · semana S13
 
 #### T46 — Integrar informe IEEE con problema, modelo, método y resultados
 
-Estado: **En curso** (50 %) · semana S14
+Estado: **En curso** (70 %) · semana S14
+
+**Avance (07/12):** redactadas las secciones 04 (V6 con H5), 05 (equipos y topología del clúster), 06 (sin Swarm), 07 (clúster del laboratorio: híbrido, E1/E2 y X8), 08 y 09. Faltan X1–X3 de T60–T61, la comparación heterogénea de T32, las conclusiones (sección 10) y el resumen.
 
 **Qué hacer:**
 
