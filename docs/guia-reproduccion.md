@@ -73,9 +73,9 @@ El resto de la documentación la llama «PC de referencia» y remite a esta secc
 | Oficial: núcleo, secuencial, OpenMP, MPI estático, dinámico e híbrido | `cmake -S . -B build/docker -DCMAKE_BUILD_TYPE=Release -DPP_BUILD_MPI=ON && cmake --build build/docker --parallel` | `PP_BUILD_MPI=OFF` por defecto: sin la opción solo se compilan secuencial y OpenMP |
 | Copia para la demo web (binarios MPI) | `cmake -S . -B build/docker-mpi -DCMAKE_BUILD_TYPE=Release -DPP_BUILD_MPI=ON && cmake --build build/docker-mpi --parallel` | igual que el oficial |
 | V6 frente a lo observado en CTest | añadir `-DPP_V6_OBSERVADO=ON` | `OFF` por defecto |
-| CUDA | No se compila todavía: la extensión está en desarrollo ([decision-cuda.md](decision-cuda.md)). | `PP_BUILD_CUDA=OFF` |
+| CUDA (EXT1–EXT3) | En WSL nativo, no en `pp-g8` (no trae CUDA): `wsl -d Ubuntu-24.04 -- bash scripts/cuda/compilar_wsl.sh --probar` (§6.7). | `PP_BUILD_CUDA=OFF` por defecto; arquitecturas por defecto `75;89;120` |
 
-Ejecutables: `build/docker/src/backends/{serial/pp_serial, openmp/pp_openmp, mpi/pp_mpi_estatico, mpi/pp_mpi_dinamico, hybrid/pp_hibrido}` y `build/docker/pp_v6_generador`. Todos aceptan `--ayuda` y la CLI de [contratos.md §4](contratos.md#4-línea-de-comandos).
+Ejecutables: `build/docker/src/backends/{serial/pp_serial, openmp/pp_openmp, mpi/pp_mpi_estatico, mpi/pp_mpi_dinamico, hybrid/pp_hibrido, tres_niveles/pp_mpi_omp_cuda}` y `build/docker/pp_v6_generador`. Sin CUDA, `pp_mpi_omp_cuda` usa solo CPU + OpenMP (§6.7). Todos aceptan `--ayuda` y la CLI de [contratos.md §4](contratos.md#4-línea-de-comandos).
 
 Los scripts de medición se niegan a usar un build que no sea `Release` (`--permitir-debug` solo para probarlos).
 
@@ -95,8 +95,8 @@ Con la semilla del YAML, ambas dan `k = 59153` sobre `n = 100000` (V1).
 
 | Suite | Comando (en `pp-g8`) | Resultado esperado |
 | --- | --- | --- |
-| CTest (build oficial, con MPI) | `ctest --test-dir build/docker --output-on-failure` | 20/20: `smoke`, `v6_generador`, `v1_equivalencia_openmp`, `v7_analitico`, `pp_mpi_estatico_np{1,2,4,8,16}`, `pp_mpi_dinamico_np{1,2,4,8,16}` y `pp_hibrido_{1x2,2x2,2x4,4x2,4x4,8x2}`; `v6_observado` «Not Run (Disabled)». Sin `-DPP_BUILD_MPI=ON` quedan solo las cuatro primeras. |
-| Listar sin ejecutar | `ctest --test-dir build/docker -N` | `Total Tests: 21`. |
+| CTest (build oficial, con MPI) | `ctest --test-dir build/docker --output-on-failure` | 27/27: `smoke`, `v6_generador`, `v1_equivalencia_openmp`, `progreso_sala_control`, `v7_analitico`, `pp_mpi_estatico_np{1,2,4,8,16}`, `pp_mpi_dinamico_np{1,2,4,8,16}`, `pp_hibrido_{1x2,2x2,2x4,4x2,4x4,8x2}`, `ext3_cpu_*` (5) y `ext3_integracion`; `v6_observado` «Not Run (Disabled)». Sin `-DPP_BUILD_MPI=ON` quedan solo las cinco primeras. |
+| Listar sin ejecutar | `ctest --test-dir build/docker -N` | `Total Tests: 28`. |
 | V6 frente a lo observado (opcional) | `cmake -S . -B build/docker -DPP_V6_OBSERVADO=ON && ctest --test-dir build/docker -L v6_observado --output-on-failure` | **Falla hoy** en los estadísticos de cola: es un hallazgo documentado (`results/validacion/w0_v6_observado.log`), no un error del entorno. |
 | Pytest unitarias | `PP_BIN_DIR=build/docker/src/backends PP_V6_GENERADOR=build/docker/pp_v6_generador python3 -m pytest -q tests/unit -k "not observado"` | Todas en verde salvo las 16 de V6 observado, que quedan `deselected`. Incluye las pruebas de scripts `test_medir_mpi.py`, `test_medir_hibrido.py`, `test_corrida_oficial.py`, `test_analizar_riesgo.py`, `test_sensibilidad.py`, `test_analizar_rendimiento.py` y `test_graficar_final.py`. |
 | Pytest de integración | `PP_BIN_DIR=build/docker/src/backends python3 -m pytest -q tests/integration` | V1 serial frente a OpenMP (`test_openmp_equivalencia.py`) y `test_mpi.py`: V1, V3 (conservación: la suma de `n_local` es N), V4 (reproducibilidad: dos corridas iguales coinciden) y la terminación limpia de E2 (cada trabajador recibe STOP) con 1, 2 y 4 procesos. Requiere `mpirun` en el `PATH`. |
@@ -203,6 +203,23 @@ python3 scripts/bench/graficar-final.py
 | `graficar-final.py` (`--bench`, `--cientifico`, `--figuras`) | `results/bench/` y `results/cientifico/tablas/` | `results/figures/final_{speedup,eficiencia,karp_flatt,x2_debil,x3_tiempo,hibrido_factorizacion,e1_e2}.{png,svg}` y, si `analizar-riesgo.py`/`sensibilidad.py` no dejaron ya sus figuras, `final_riesgo_<estacion>` y `final_sensibilidad` |
 
 Por eso `graficar-final.py` se ejecuta al final, después de §7.
+
+### 6.7 EXT3: ejecutable de tres niveles MPI + OpenMP + CUDA (T54, T55)
+
+`pp_mpi_omp_cuda` reparte con la cola E2 y cada trabajador procesa sus bloques en la GPU (el primer trabajador de cada PC con GPU) o con OpenMP (`--hilos`, `--schedule`); el contrato está en [contratos.md §6](contratos.md#6-log-de-verificación-mpi). Se compila con `-DPP_BUILD_MPI=ON`, con o sin CUDA.
+
+```bash
+# Con CUDA (WSL Ubuntu-24.04, CUDA 13.3): compila y corre V2, V8, EXT2 y EXT3 con GPU
+wsl -d Ubuntu-24.04 -- bash scripts/cuda/compilar_wsl.sh --probar
+# Una PC: maestro + trabajador GPU + trabajador CPU con 4 hilos
+mpirun -np 3 --bind-to none build/cuda/src/backends/tres_niveles/pp_mpi_omp_cuda   --config config/sintetico.yaml --n 20000000 --hilos 4 --schedule static --verificar
+# Configuración «MPI + OpenMP» de X8 con el mismo binario: ocultar las GPU
+CUDA_VISIBLE_DEVICES= mpirun -np 3 --bind-to none build/cuda/src/backends/tres_niveles/pp_mpi_omp_cuda ...
+# Evidencia de T55 (una sección por GPU; correr en cada PC con GPU, con el árbol limpio)
+wsl -d Ubuntu-24.04 -- bash scripts/cuda/evidencia_t55.sh
+```
+
+En un clúster, `mpirun -x CUDA_VISIBLE_DEVICES=` oculta las GPU en todos los nodos. El rango de cada PC que usa GPU deja libre casi todo su núcleo (espera bloqueante), así que en una PC con GPU conviene lanzar dos rangos (el de GPU y uno de CPU con `--hilos` = núcleos − 1) y, en la PC del maestro, uno más. Sin `--schedule`, OpenMP usa `OMP_SCHEDULE` o el valor del runtime (`dynamic:1` en GCC); para medir, pase `--schedule static`. Pruebas: `ctest -L ext3` y `tests/integration/test_tres_niveles.py`.
 
 ## 7. Corridas científicas (X6, T35, X7)
 

@@ -1,0 +1,120 @@
+# T55 | V2 de EXT3 por GPU y asignación rango -> dispositivo de pp_mpi_omp_cuda
+# Criterio: V2 <= 1e-6 en cada GPU; el primer trabajador de cada PC con GPU usa la GPU y los demás
+# rangos, y los de una PC sin GPU, usan la CPU. Se regenera con scripts/cuda/evidencia_t55.sh en cada PC.
+
+## GPU: NVIDIA GeForce RTX 4060
+# 2026-11-29 16:23 · rama dev, commit db1e98180345 · host master · CPU 12th Gen Intel(R) Core(TM) i5-12400F
+# NVIDIA GeForce RTX 4060, 621.01, 8.9 · Build cuda_13.3.r13.3/compiler.38244171_0
+
+### V2: pp_v2_cuda 1000000
+[V2] gpu=NVIDIA GeForce RTX 4060;cc=8.9;sm=24;cuda_rt=13.3;driver=13.5 n=1000000
+[V2] caso=sintetico_kappa_inf grilla=48x256 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf grilla=2x128 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf grilla=16x512 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf amax_bit_a_bit=171162/200000 max_dif_rel_amax=4.86e-14
+[V2] caso=sintetico_kappa_2 grilla=48x256 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 grilla=2x128 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 grilla=16x512 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 amax_bit_a_bit=170820/200000 max_dif_rel_amax=2.12e-12
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=48x256 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=2x128 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=16x512 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 amax_bit_a_bit=174379/200000 max_dif_rel_amax=4.07e-12
+[V2] caso=tumbes_eltigre_normal grilla=48x256 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal grilla=2x128 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal grilla=16x512 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal amax_bit_a_bit=168273/200000 max_dif_rel_amax=3.47e-12
+[V2] registros_por_hilo=94 max_hilos_por_bloque=640
+[V2] borde n=1 grilla=48x256 lanzamientos=1 k_cpu=1 k_gpu=1 hist_igual=si OK
+[V2] borde n=1000 grilla=64x32 lanzamientos=1 k_cpu=210 k_gpu=210 hist_igual=si OK
+[V2] borde n=777 grilla=200x640 lanzamientos=1 k_cpu=157 k_gpu=157 hist_igual=si OK
+[V2] borde n=1048577 grilla=16x640 lanzamientos=2 k_cpu=239384 k_gpu=239384 hist_igual=si OK
+[V2] borde n=1572864 grilla=480x32 lanzamientos=2 k_cpu=358811 k_gpu=358811 hist_igual=si OK
+[V2] hilos_por_bloque=1024 rechazado con mensaje claro: OK
+[V2] fallo de reserva intermedia: excepcion=OK (CUDA (cudaMalloc t_ini): out of memory)
+[V2] estado=OK
+
+### Asignación rango -> dispositivo: mpirun -np 4 pp_mpi_omp_cuda --config config/sintetico.yaml --n 1000000 --hilos 2 --schedule static --verificar --silencioso
+[ext3] rango=0 nodo=master local=0 rol=maestro
+[ext3] rango=1 nodo=master local=1 rol=gpu dispositivo=0 gpu=NVIDIA GeForce RTX 4060;cc=8.9;sm=24;cuda_rt=13.3;driver=13.5
+[ext3] rango=2 nodo=master local=2 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] rango=3 nodo=master local=3 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] procesos=4 nodos=1 trabajadores_gpu=1 trabajadores_cpu=2 cuda_compilado=1
+[ext3] trabajadores=3 stop_recibidos=3 bloques_maestro=16 bloques_trabajadores=16 stop_por_trabajador=OK
+[verif] backend=mpi_omp_cuda procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] tres_niveles procesos=4 trabajadores_gpu=1 hilos_por_trabajador_cpu=2 schedule=static OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 bloques=16 hilos=1 n_local=0
+[verif] rango=1 bloques=12 hilos=1 n_local=750000
+[verif] rango=2 bloques=2 hilos=2 n_local=125000
+[verif] rango=3 bloques=2 hilos=2 n_local=125000
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] v1_referencia=OK k_ref=106165
+[verif] tiempo_s=0.253522
+
+### Sin GPU visible (CUDA_VISIBLE_DEVICES vacío): todos los trabajadores vuelven a la CPU
+[ext3] rango=0 nodo=master local=0 rol=maestro
+[ext3] rango=1 nodo=master local=1 rol=cpu motivo=cudaGetDeviceCount: no CUDA-capable device is detected
+[ext3] rango=2 nodo=master local=2 rol=cpu motivo=cudaGetDeviceCount: no CUDA-capable device is detected
+[ext3] procesos=3 nodos=1 trabajadores_gpu=0 trabajadores_cpu=2 cuda_compilado=1
+[ext3] trabajadores=2 stop_recibidos=2 bloques_maestro=16 bloques_trabajadores=16 stop_por_trabajador=OK
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] v1_referencia=OK k_ref=106165
+
+## GPU: NVIDIA GeForce RTX 5060
+# 2026-11-29 21:34 · rama dev, commit a2dd3a5a0a0f · host node01 · CPU Intel(R) Core(TM) Ultra 5 225F
+# NVIDIA GeForce RTX 5060, 621.01, 12.0 · Build cuda_13.3.r13.3/compiler.38244171_0
+
+### V2: pp_v2_cuda 1000000
+[V2] gpu=NVIDIA GeForce RTX 5060;cc=12.0;sm=30;cuda_rt=13.3;driver=13.5 n=1000000
+[V2] caso=sintetico_kappa_inf grilla=60x256 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf grilla=2x128 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf grilla=16x512 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf amax_bit_a_bit=171162/200000 max_dif_rel_amax=4.86e-14
+[V2] caso=sintetico_kappa_2 grilla=60x256 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 grilla=2x128 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 grilla=16x512 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 amax_bit_a_bit=170820/200000 max_dif_rel_amax=2.12e-12
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=60x256 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=2x128 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=16x512 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 amax_bit_a_bit=174379/200000 max_dif_rel_amax=4.07e-12
+[V2] caso=tumbes_eltigre_normal grilla=60x256 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal grilla=2x128 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal grilla=16x512 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal amax_bit_a_bit=168273/200000 max_dif_rel_amax=3.47e-12
+[V2] registros_por_hilo=108 max_hilos_por_bloque=512
+[V2] borde n=1 grilla=60x256 lanzamientos=1 k_cpu=1 k_gpu=1 hist_igual=si OK
+[V2] borde n=1000 grilla=64x32 lanzamientos=1 k_cpu=210 k_gpu=210 hist_igual=si OK
+[V2] borde n=777 grilla=200x512 lanzamientos=1 k_cpu=157 k_gpu=157 hist_igual=si OK
+[V2] borde n=1048577 grilla=16x512 lanzamientos=3 k_cpu=239384 k_gpu=239384 hist_igual=si OK
+[V2] borde n=1572864 grilla=480x32 lanzamientos=2 k_cpu=358811 k_gpu=358811 hist_igual=si OK
+[V2] hilos_por_bloque=1024 rechazado con mensaje claro: OK
+[V2] fallo de reserva intermedia: excepcion=OK (CUDA (cudaMalloc t_ini): out of memory)
+[V2] estado=OK
+
+### Asignación rango -> dispositivo: mpirun -np 4 pp_mpi_omp_cuda --config config/sintetico.yaml --n 1000000 --hilos 2 --schedule static --verificar --silencioso
+[ext3] rango=0 nodo=node01 local=0 rol=maestro
+[ext3] rango=1 nodo=node01 local=1 rol=gpu dispositivo=0 gpu=NVIDIA GeForce RTX 5060;cc=12.0;sm=30;cuda_rt=13.3;driver=13.5
+[ext3] rango=2 nodo=node01 local=2 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] rango=3 nodo=node01 local=3 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] procesos=4 nodos=1 trabajadores_gpu=1 trabajadores_cpu=2 cuda_compilado=1
+[ext3] trabajadores=3 stop_recibidos=3 bloques_maestro=16 bloques_trabajadores=16 stop_por_trabajador=OK
+[verif] backend=mpi_omp_cuda procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] tres_niveles procesos=4 trabajadores_gpu=1 hilos_por_trabajador_cpu=2 schedule=static OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 bloques=16 hilos=1 n_local=0
+[verif] rango=1 bloques=11 hilos=1 n_local=687500
+[verif] rango=2 bloques=2 hilos=2 n_local=125000
+[verif] rango=3 bloques=3 hilos=2 n_local=187500
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] v1_referencia=OK k_ref=106165
+[verif] tiempo_s=0.241755
+
+### Sin GPU visible (CUDA_VISIBLE_DEVICES vacío): todos los trabajadores vuelven a la CPU
+[ext3] rango=0 nodo=node01 local=0 rol=maestro
+[ext3] rango=1 nodo=node01 local=1 rol=cpu motivo=cudaGetDeviceCount: no CUDA-capable device is detected
+[ext3] rango=2 nodo=node01 local=2 rol=cpu motivo=cudaGetDeviceCount: no CUDA-capable device is detected
+[ext3] procesos=3 nodos=1 trabajadores_gpu=0 trabajadores_cpu=2 cuda_compilado=1
+[ext3] trabajadores=2 stop_recibidos=2 bloques_maestro=16 bloques_trabajadores=16 stop_por_trabajador=OK
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] v1_referencia=OK k_ref=106165
+

@@ -23,6 +23,7 @@ ResumenRango esquema_estatico(MPI_Comm comm, const pp::Configuracion& cfg, const
     MPI_Comm_size(comm, &procesos);
 
     const auto [inicio, fin] = intervalo_estatico(cfg.n, rango, procesos);
+    const double t0 = MPI_Wtime();  // T32: cómputo del rango (E1 no envía mensajes punto a punto)
     if (!pp::progreso_activo()) {
         for (std::uint64_t i = inicio; i < fin; ++i) escenario(i, local);
     } else {  // mismo tramo, recorrido por bloques de PASO_PROGRESO para informar el avance del rango
@@ -36,6 +37,7 @@ ResumenRango esquema_estatico(MPI_Comm comm, const pp::Configuracion& cfg, const
     }
 
     ResumenRango res;
+    res.t_computo = MPI_Wtime() - t0;
     res.inicio = inicio;
     res.fin = fin;
     res.bloques = fin > inicio ? 1 : 0;

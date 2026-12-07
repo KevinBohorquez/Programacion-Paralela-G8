@@ -67,8 +67,15 @@ def nproc():
 
 
 def info_gpu():
-    """Nombres de GPU NVIDIA separados por ';', o "" si no hay nvidia-smi."""
-    txt = _salida(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"])
+    """Nombres de GPU NVIDIA separados por ';', o "" si no hay nvidia-smi.
+
+    En WSL nvidia-smi vive en /usr/lib/wsl/lib, que no siempre está en el PATH de una sesión SSH de mpirun.
+    """
+    txt = ""
+    for exe in ("nvidia-smi", "/usr/lib/wsl/lib/nvidia-smi"):
+        txt = _salida([exe, "--query-gpu=name,driver_version", "--format=csv,noheader"])
+        if txt.strip():
+            break
     return ";".join(l.strip().replace(",", " driver") for l in txt.splitlines() if l.strip())
 
 
@@ -203,6 +210,42 @@ def desbalance(trabajos):
     if not utiles:
         return ""
     return max(utiles) / (sum(utiles) / len(utiles))
+
+
+CAMPOS_RANGO = ("t_computo", "t_esquema", "msg_env", "msg_rec", "bytes_env", "bytes_rec")
+
+
+def metricas_rangos(verifs):
+    """T32: media por rango, sobre las repeticiones, de t_computo, t_esquema y mensajes de las líneas [verif].
+
+    `verifs` es una lista (una por repetición) de listas de parsear_verif. Devuelve {"nodo": [...],
+    "t_computo": [...], ...} con un valor por rango, o {} si el binario no publica esos campos.
+    """
+    if not verifs or not verifs[0] or "t_computo" not in verifs[0][0]:
+        return {}
+    procesos = len(verifs[0])
+    if any(len(v) != procesos for v in verifs):
+        raise ValueError("las repeticiones tienen distinto número de rangos")
+    out = {"nodo": [str(verifs[-1][r].get("nodo", "")) for r in range(procesos)]}
+    for campo in CAMPOS_RANGO:
+        out[campo] = [sum(float(v[r][campo]) for v in verifs) / len(verifs) for r in range(procesos)]
+    return out
+
+
+def desbalance_tiempo(t_computo, trabajos):
+    """max/media del tiempo de cómputo de los rangos que procesan escenarios; "" si no hay datos."""
+    utiles = [t for t, n in zip(t_computo, trabajos) if n > 0]
+    if not utiles or sum(utiles) <= 0:
+        return ""
+    return max(utiles) / (sum(utiles) / len(utiles))
+
+
+def por_nodo(nodos, valores):
+    """Suma de un valor por rango agrupada por nodo observado, en orden de primera aparición."""
+    total = {}
+    for host, v in zip(nodos, valores):
+        total[host] = total.get(host, 0) + v
+    return total
 
 
 def trabajo_por_nodo(asignacion, trabajos):

@@ -47,6 +47,11 @@ endif()
 if(PP_BUILD_CUDA)
   add_subdirectory(src/backends/cuda)
 endif()
+# EXT3 (T54/T55): MPI + OpenMP + CUDA. Va después de cuda/ porque usa su motor GPU si existe; sin CUDA
+# compila igual con el motor vacío (todos los trabajadores en CPU).
+if(PP_BUILD_MPI AND PP_BUILD_OPENMP)
+  add_subdirectory(src/backends/tres_niveles)
+endif()
 
 # Prueba de humo (T04)
 add_executable(smoke tests/smoke/smoke.cpp)

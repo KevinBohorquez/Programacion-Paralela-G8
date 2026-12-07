@@ -113,6 +113,29 @@ def test_e2_termina_con_stop_para_cada_trabajador(np_, tmp_path):
     assert len(trabajadores) == np_ - 1
 
 
+@pytest.mark.parametrize("np_", [1, 2, 4])
+@pytest.mark.parametrize("esquema", ESQUEMAS)
+def test_t32_tiempo_de_computo_y_mensajes_por_rango(esquema, np_, tmp_path):
+    _, v = correr_mpi(esquema, np_, tmp_path / "r.csv")
+    rangos = v["rangos"]
+    assert all(r["nodo"] and r["t_computo"] >= 0 and r["t_esquema"] >= r["t_computo"] for r in rangos)
+    env = [r["msg_env"] for r in rangos]
+    rec = [r["msg_rec"] for r in rangos]
+    assert sum(env) == sum(rec) == v["comunicacion"]["msg_esquema"]
+    assert sum(r["bytes_env"] for r in rangos) == sum(r["bytes_rec"] for r in rangos) == v["comunicacion"]["bytes_esquema"]
+    assert v["comunicacion"]["bytes_reduccion_por_rango"] == (2 + 512) * 8
+    if esquema == "pp_mpi_estatico" or np_ == 1:  # E1 (y E2 con un proceso) no envían mensajes punto a punto
+        assert sum(env) == 0
+        assert all(r["t_computo"] > 0 for r in rangos)
+        return
+    maestro, trabajadores = rangos[0], rangos[1:]
+    bloques = -(-N // LOTE)
+    # Cada trabajador: un REQ por bloque y uno más que recibe el STOP; el maestro responde a cada REQ.
+    assert all(t["msg_env"] == t["msg_rec"] == t["bloques"] + 1 for t in trabajadores)
+    assert maestro["msg_rec"] == maestro["msg_env"] == bloques + len(trabajadores)
+    assert maestro["t_computo"] == 0 and all(t["t_computo"] > 0 for t in trabajadores if t["bloques"])
+
+
 @pytest.mark.parametrize("esquema", ESQUEMAS)
 def test_v4_reproducible(esquema, tmp_path):
     a, _ = correr_mpi(esquema, 4, tmp_path / "a.csv")

@@ -1,8 +1,13 @@
 # T38 | Responsable: Lita | Extensión CUDA EXT1: kernel (un hilo por escenario), ejecutable pp_cuda y V2.
-# Se activa con -DPP_BUILD_CUDA=ON; necesita nvcc (CUDA Toolkit). Arquitectura por defecto: 89 (RTX 4060);
-# se cambia con -DCMAKE_CUDA_ARCHITECTURES=<cc>. Ver docs/decision-cuda.md y docs/inventario-gpu.md.
+# Se activa con -DPP_BUILD_CUDA=ON; necesita nvcc (CUDA Toolkit). Ver docs/decision-cuda.md y docs/inventario-gpu.md.
+#
+# Arquitecturas por defecto (T55): un mismo binario para todas las GPU del equipo, porque un rango solo
+# puede usar una GPU para la que haya código compilado:
+#   75 = Turing (NVIDIA T1000 del laboratorio), 89 = Ada (RTX 4060), 120 = Blackwell (RTX 5060 y RTX 5090 Laptop).
+# sm_120 exige CUDA 12.8 o posterior; con un toolkit anterior, o para compilar más rápido una sola GPU,
+# se cambia con -DCMAKE_CUDA_ARCHITECTURES=<cc> (p. ej. 89).
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
-  set(CMAKE_CUDA_ARCHITECTURES 89)
+  set(CMAKE_CUDA_ARCHITECTURES "75;89;120")
 endif()
 enable_language(CUDA)
 find_package(CUDAToolkit REQUIRED)
@@ -16,6 +21,11 @@ target_link_libraries(pp_cuda_lib PUBLIC pp_core pp_stats CUDA::cudart)
 
 add_executable(pp_cuda main.cpp)
 target_link_libraries(pp_cuda PRIVATE pp_cuda_lib pp_io pp_stats pp_core)
+
+# EXT3 (T55): motor GPU del ejecutable de tres niveles pp_mpi_omp_cuda (src/backends/tres_niveles).
+# Sin esta biblioteca (compilación sin CUDA), pp_mpi_omp_cuda enlaza el motor vacío y usa solo la CPU.
+add_library(pp_motor_gpu STATIC motor_gpu.cpp)
+target_link_libraries(pp_motor_gpu PUBLIC pp_cuda_lib)
 
 # V2 (equivalencia GPU frente a CPU, tolerancia relativa 1e-6 en el conteo)
 add_executable(pp_v2_cuda ${PROJECT_SOURCE_DIR}/tests/unit/v2_cuda.cpp)

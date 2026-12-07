@@ -67,12 +67,17 @@ struct EjecucionCuda {
     int lanzamientos = 0;      // lanzamientos del kernel (lotes de LOTE_GPU)
 };
 
-// Inicializa el contexto CUDA (fuera del tiempo medido). Lanza std::runtime_error si no hay GPU.
-// Con espera_bloqueante, el hilo que espera a la GPU duerme en lugar de girar (cudaDeviceScheduleBlockingSync):
-// así el trabajador GPU de EXT2 no ocupa un núcleo de CPU mientras corre el kernel.
-void inicializar_cuda(bool espera_bloqueante = false);
+// GPU CUDA visibles para este proceso (respeta CUDA_VISIBLE_DEVICES). No lanza: si no hay controlador,
+// no hay GPU o la consulta falla, devuelve 0 y, si se pasa `motivo`, deja ahí la explicación (T55).
+int contar_gpus(std::string* motivo = nullptr);
 
-// "gpu=<nombre>;cc=<x.y>;sm=<n>;cuda_rt=<x.y>;driver=<x.y>" del dispositivo 0.
+// Inicializa el contexto CUDA en `dispositivo` (fuera del tiempo medido). Lanza std::runtime_error si no
+// hay GPU o el índice no existe. Con espera_bloqueante, el hilo que espera a la GPU duerme en lugar de
+// girar (cudaDeviceScheduleBlockingSync): así el trabajador GPU de EXT2/EXT3 no ocupa un núcleo de CPU
+// mientras corre el kernel. Las funciones de abajo trabajan sobre el dispositivo actual del proceso.
+void inicializar_cuda(bool espera_bloqueante = false, int dispositivo = 0);
+
+// "gpu=<nombre>;cc=<x.y>;sm=<n>;cuda_rt=<x.y>;driver=<x.y>" del dispositivo actual.
 std::string descripcion_gpu();
 
 // Bloques que caben a la vez en la GPU (SM × bloques activos por SM) con `hilos_por_bloque`.

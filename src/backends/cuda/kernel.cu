@@ -94,20 +94,41 @@ __global__ void kernel_amax(Parametros p, uint64_t clave, uint64_t base, uint64_
 
 std::string version(int v) { return std::to_string(v / 1000) + "." + std::to_string((v % 1000) / 10); }
 
+// Dispositivo actual del proceso (el que fijó inicializar_cuda; 0 si nadie lo cambió).
+int dispositivo_actual() {
+    int d = 0;
+    comprobar(cudaGetDevice(&d), "cudaGetDevice");
+    return d;
+}
+
 }  // namespace
 
-void inicializar_cuda(bool espera_bloqueante) {
+int contar_gpus(std::string* motivo) {
+    int n = 0;
+    const cudaError_t e = cudaGetDeviceCount(&n);
+    if (e != cudaSuccess) {
+        if (motivo) *motivo = std::string("cudaGetDeviceCount: ") + cudaGetErrorString(e);
+        cudaGetLastError();  // limpia el error para no contaminar llamadas CUDA posteriores
+        return 0;
+    }
+    if (n == 0 && motivo) *motivo = "no hay GPU CUDA visible";
+    return n;
+}
+
+void inicializar_cuda(bool espera_bloqueante, int dispositivo) {
     int n = 0;
     comprobar(cudaGetDeviceCount(&n), "cudaGetDeviceCount");
     if (n == 0) throw std::runtime_error("no hay GPU CUDA disponible");
-    comprobar(cudaSetDevice(0), "cudaSetDevice");
+    if (dispositivo < 0 || dispositivo >= n)
+        throw std::runtime_error("no existe la GPU " + std::to_string(dispositivo) + " (hay " + std::to_string(n) + ")");
+    comprobar(cudaSetDevice(dispositivo), "cudaSetDevice");
     if (espera_bloqueante) comprobar(cudaSetDeviceFlags(cudaDeviceScheduleBlockingSync), "cudaSetDeviceFlags");
     comprobar(cudaFree(nullptr), "creación del contexto");
 }
 
 std::string descripcion_gpu() {
     cudaDeviceProp prop{};
-    comprobar(cudaGetDeviceProperties(&prop, 0), "cudaGetDeviceProperties");
+    comprobar(cudaGetDeviceProperties(&prop, dispositivo_actual()), "cudaGetDeviceProperties");
     int rt = 0, drv = 0;
     comprobar(cudaRuntimeGetVersion(&rt), "cudaRuntimeGetVersion");
     comprobar(cudaDriverGetVersion(&drv), "cudaDriverGetVersion");
@@ -119,7 +140,7 @@ std::string descripcion_gpu() {
 
 int bloques_residentes(int hilos_por_bloque) {
     cudaDeviceProp prop{};
-    comprobar(cudaGetDeviceProperties(&prop, 0), "cudaGetDeviceProperties");
+    comprobar(cudaGetDeviceProperties(&prop, dispositivo_actual()), "cudaGetDeviceProperties");
     int por_sm = 0;
     comprobar(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&por_sm, kernel_escenarios, hilos_por_bloque, 0),
               "cudaOccupancyMaxActiveBlocksPerMultiprocessor");
@@ -140,7 +161,7 @@ int registros_por_hilo() {
 
 OcupacionCuda ocupacion_cuda(int bloques, int hilos_por_bloque) {
     cudaDeviceProp prop{};
-    comprobar(cudaGetDeviceProperties(&prop, 0), "cudaGetDeviceProperties");
+    comprobar(cudaGetDeviceProperties(&prop, dispositivo_actual()), "cudaGetDeviceProperties");
     OcupacionCuda o;
     o.sm = prop.multiProcessorCount;
     o.hilos_por_sm_max = prop.maxThreadsPerMultiProcessor;

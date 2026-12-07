@@ -12,6 +12,12 @@ En nodos heterogéneos E1 reparte N/P fijo y espera al rango más lento; E2 da m
 nodos rápidos: su trabajo por nodo debería inclinarse hacia ellos. En un solo anfitrión (Compose)
 los nodos son iguales y se espera desbalance ~1 en ambos.
 
+Instrumentación (T32): cada rango publica en su línea [verif] el nodo donde corrió, t_computo (s
+simulando escenarios), t_esquema (s desde la barrera hasta terminar su parte, con esperas y mensajes)
+y los mensajes y bytes punto a punto que envió y recibió. Con ellos, por esquema: desbalance de tiempo
+(max/media de t_computo de los rangos con trabajo), espera máxima de un trabajador (t_esquema -
+t_computo), mensajes del esquema y trabajo/cómputo por nodo OBSERVADO (no deducido del hostfile).
+
 Salidas: CSV completo (una fila por esquema y procesos), CSV resumen y una tabla Markdown en stdout.
 
 Ejemplos (dentro del contenedor lanzador):
@@ -82,6 +88,28 @@ def trabajo_nodos_texto(hosts, procesos, trabajo_rangos):
     return ";".join(f"{h}={t}" for h, t in total.items())
 
 
+def _lista(texto, tipo=float):
+    return [tipo(x) for x in str(texto).split(";")] if texto not in ("", None) else []
+
+
+def metricas_esquema(f):
+    """Métricas de T32 de una fila de ejecutar_barridos (vacías si el binario no publica t_computo)."""
+    nodos = [x for x in str(f.get("nodo_rangos") or "").split(";") if x]
+    tc, te = _lista(f.get("t_computo_rangos")), _lista(f.get("t_esquema_rangos"))
+    trabajos = _lista(f.get("trabajo_rangos"), int)
+    if not (nodos and tc and te and len(nodos) == len(tc) == len(te) == len(trabajos)):
+        return {}
+    con_trabajo = [r for r, n in enumerate(trabajos) if n > 0]
+    fmt = lambda d, dec: ";".join(f"{h}={v:.{dec}f}" if isinstance(v, float) else f"{h}={v}" for h, v in d.items())
+    return dict(
+        desbalance_tiempo=cb.desbalance_tiempo(tc, trabajos),
+        espera_max=max((te[r] - tc[r] for r in con_trabajo), default=0.0),
+        mensajes=f.get("mensajes_esquema", ""),
+        computo_nodos=fmt(cb.por_nodo([nodos[r] for r in con_trabajo], [tc[r] for r in con_trabajo]), 3),
+        trabajo_nodos=fmt(cb.por_nodo(nodos, trabajos), 0),
+    )
+
+
 def resumir(filas, hosts):
     """Una fila por (procesos, n) con E1 y E2 lado a lado."""
     grupos = {}
@@ -96,7 +124,12 @@ def resumir(filas, hosts):
             r[f"t_{e}"] = float(f["media"]) if f else ""
             r[f"sd_{e}"] = float(f["desviacion"]) if f else ""
             r[f"desbalance_{e}"] = float(f["desbalance"]) if f and f.get("desbalance") not in ("", None) else ""
-            r[f"nodos_{e}"] = trabajo_nodos_texto(hosts, procesos, f.get("trabajo_rangos")) if f else ""
+            m = metricas_esquema(f) if f else {}
+            # Trabajo por nodo: el observado (nodo= de cada rango) si existe; si no, deducido del hostfile.
+            r[f"nodos_{e}"] = m.get("trabajo_nodos") or (
+                trabajo_nodos_texto(hosts, procesos, f.get("trabajo_rangos")) if f else "")
+            for campo in ("desbalance_tiempo", "espera_max", "mensajes", "computo_nodos"):
+                r[f"{campo}_{e}"] = m.get(campo, "")
         ambos = "e1" in g and "e2" in g
         r["razon_e2_e1"] = r["t_e2"] / r["t_e1"] if ambos and r["t_e1"] else ""
         r["mas_rapido"] = ("E2" if r["t_e2"] < r["t_e1"] else "E1") if ambos else ""
@@ -111,12 +144,16 @@ def _fmt(x, dec):
 
 def tabla_markdown(resumen):
     cab = ["procesos", "n", "t_E1 (s)", "t_E2 (s)", "E2/E1", "más rápido", "desb. E1", "desb. E2",
-           "trabajo por nodo E1", "trabajo por nodo E2", "V1"]
+           "desb. t E1", "desb. t E2", "espera máx E1 (s)", "espera máx E2 (s)", "mensajes E2",
+           "trabajo por nodo E1", "trabajo por nodo E2", "cómputo por nodo E1 (s)", "cómputo por nodo E2 (s)", "V1"]
     lineas = ["| " + " | ".join(cab) + " |", "|" + "---|" * len(cab)]
     for r in resumen:
         celdas = [r["procesos"], r["n"], _fmt(r["t_e1"], 4), _fmt(r["t_e2"], 4), _fmt(r["razon_e2_e1"], 3),
-                  r["mas_rapido"], _fmt(r["desbalance_e1"], 3), _fmt(r["desbalance_e2"], 3), r["nodos_e1"],
-                  r["nodos_e2"], "ok" if r["equivalentes"] else "FALLA"]
+                  r["mas_rapido"], _fmt(r["desbalance_e1"], 3), _fmt(r["desbalance_e2"], 3),
+                  _fmt(r["desbalance_tiempo_e1"], 3), _fmt(r["desbalance_tiempo_e2"], 3),
+                  _fmt(r["espera_max_e1"], 3), _fmt(r["espera_max_e2"], 3), r["mensajes_e2"],
+                  r["nodos_e1"], r["nodos_e2"], r["computo_nodos_e1"], r["computo_nodos_e2"],
+                  "ok" if r["equivalentes"] else "FALLA"]
         lineas.append("| " + " | ".join(str(c) for c in celdas) + " |")
     return "\n".join(lineas)
 
