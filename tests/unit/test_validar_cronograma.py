@@ -34,6 +34,8 @@ def tareas_base(ultima=61):
     """Una fila por tarea, con responsables rotando entre R1–R6 y revisor distinto."""
     filas = []
     for n in range(1, ultima + 1):
+        if f"T{n:02d}" in vc.RETIRED:
+            continue
         resp = ROLES[(n - 1) % 6]
         filas.append({"A": f"T{n:02d}", "C": f"Tarea {n}", "D": resp, "E": ROLES[n % 6],
                       "F": 6, "G": 6, "H": 46300, "I": "Criterio verificable", "J": "No iniciado"})
@@ -91,6 +93,12 @@ class ValidarCronograma(unittest.TestCase):
     def test_rechaza_id_fuera_de_t01_t61(self):
         errores, _ = self.validar(tareas_base(62))
         self.assertIn("ID fuera de T01–T61: T62", errores)
+
+    def test_rechaza_tarea_retirada(self):
+        filas = tareas_base()
+        filas.append(dict(filas[-1], A="T53"))
+        errores, _ = self.validar(filas)
+        self.assertIn("T53 está retirada y no debe figurar en el tablero", errores)
 
     def test_detecta_tarea_faltante(self):
         errores, _ = self.validar(tareas_base(60))

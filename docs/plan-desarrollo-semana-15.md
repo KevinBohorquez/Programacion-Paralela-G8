@@ -21,13 +21,15 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
-| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 12 | 5 | T43, T44, T49, T52, T53 |
+| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 4 | T43, T44, T49, T52 |
 | [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 2 | T34, T61 |
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 2 | T22, T59 |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
 | [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 6 | T01, T33, T36, T45, T46, T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
+
+**T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
 
 ### David (R1) — integración, MPI, clúster y entregas
 
@@ -44,7 +46,6 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | T44 | Etiquetar código final y documentar reproducción | En curso | Ashley (R3) | 17/11 (vencida) |
 | T49 | Publicar informe técnico final en `reports/` | No iniciado | Rhamses (R6) | 24/11 |
 | T52 | Preparar paquete final de informe, repositorio y presentación | No iniciado | Rhamses (R6) | 01/12 |
-| T53 | Exponer el proyecto y registrar preguntas y respuestas | No iniciado | Rhamses (R6) | 01/12 |
 
 #### T25 — Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, btl_tcp_if_include), sin Swarm
 
@@ -128,23 +129,6 @@ Estado: **No iniciado** (0 %) · semana S15
 - **Entradas y dependencias:** Tag T44; PDF T49; diapositivas T50; demo T51.
 - **Evidencia:** `docs/manifiesto-entrega.md` con ruta, hash, versión y enlace de cada artefacto.
 - **Criterio de aceptación:** Índice de archivos con hashes y enlaces al commit/tag `entrega-final`.
-- **Revisor:** Rhamses (R6)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
-
-#### T53 — Exponer el proyecto y registrar preguntas y respuestas
-
-Estado: **No iniciado** (0 %) · semana S15
-
-**Qué hacer:**
-
-1. Registrar quién presentó cada sección, si demo corrió y con qué configuración.
-2. Anotar preguntas y respuestas textuales breves.
-3. Enlazar versión mostrada.
-
-- **Qué entregar:** `docs/acta-exposicion-final.md`. Formato: Acta MD de exposición: fecha, participantes, demo y preguntas.
-- **Entradas y dependencias:** Guion T50; demo T51; asistentes y fecha de exposición.
-- **Evidencia:** `docs/acta-exposicion-final.md` con fecha, seis participantes, demo, preguntas y commit/tag.
-- **Criterio de aceptación:** Acta interna con fecha, participantes, demostración realizada y preguntas recibidas.
 - **Revisor:** Rhamses (R6)
 - **Fecha límite:** 01/12 (martes 23:59 de S15)
 
@@ -389,7 +373,7 @@ Estado: **No iniciado** (0 %) · semana S15
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
 | T01 | Cerrar la definición única y registrar aprobación interna del equipo | En curso | David (R1) | 29/09 (vencida) |
-| T07 | Registrar las 61 tareas y responsables en el tablero del equipo | Completado | David (R1) | 29/09 |
+| T07 | Registrar las 60 tareas y responsables en el tablero del equipo | Completado | David (R1) | 29/09 |
 | T18 | Publicar tabla y gráficos OpenMP de tiempo, speedup y eficiencia | Completado | David (R1) | 13/10 |
 | T28 | Redactar secciones 1–4 del informe con alcance y método vigentes | Completado | Angela (R2) | 27/10 |
 | T33 | Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4 | En curso | Angela (R2) | 03/11 (vencida) |
@@ -417,11 +401,11 @@ Estado: **En curso** (50 %) · semana S06
 - **Revisor:** David (R1)
 - **Fecha límite:** 29/09 (martes 23:59 de S06), vencida
 
-#### T07 — Registrar las 61 tareas y responsables en el tablero del equipo
+#### T07 — Registrar las 60 tareas y responsables en el tablero del equipo
 
 Estado: **Completado** (100 %) · revisado el 07/12
 
-- **Evidencia:** Cronograma interno con los 61 IDs y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
+- **Evidencia:** Cronograma interno con 60 IDs (T01–T61 sin T53) y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
 
 #### T33 — Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4
 

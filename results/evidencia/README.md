@@ -15,7 +15,7 @@ Cada log empieza con una cabecera: comando exacto, fecha UTC, commit, id de la i
 | `t04_ctest_mpi.log` | T04 (trabajo `mpi` de la CI) | Compilación con `PP_BUILD_MPI=ON` y `ctest`: smoke, V1, MPI estático/dinámico con 1/2/4/8/16 procesos e híbrido. | 18/18 pruebas aprobadas |
 | `t17_v5_archer.log` | T17 (V5) | V5 local (ThreadSanitizer + Archer) con el mismo comando de la CI: código real y control negativo con una carrera deliberada. | 2/2 aprobadas: 0 carreras en el código; el control negativo detecta su carrera |
 | `t17_v5_archer_detalle.log` | T17 (V5) | Salida del detector copiada de `build/v5_archer.log`. | 0 advertencias de ThreadSanitizer |
-| `t07_validar_cronograma.log` | T07 | `validar_cronograma.py` revisa T01–T53 en `cronograma/cronograma-interno.xlsx`. | Correcto |
+| `t07_validar_cronograma.log` | T07 | `validar_cronograma.py` revisa T01–T61 (T53 retirada) en `cronograma/cronograma-interno.xlsx`. | Correcto |
 
 V5 también pasa en la CI (ver abajo): el paso "V5 sin carreras (ThreadSanitizer + Archer)" terminó en
 `success` y su log quedó como artefacto `v5-archer-log` de esa corrida. La imagen local necesita
