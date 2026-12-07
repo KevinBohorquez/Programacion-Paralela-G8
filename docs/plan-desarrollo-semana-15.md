@@ -63,7 +63,7 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 Estado: **En curso** (80 %) · semana S13
 
-**Avance (07/12):** `README.md` y `docs/decision-cuda.md` ya registran EXT1–EXT3 como implementadas y validadas. Falta el PR de `dev` a `master` con CI verde.
+**Avance (07/12):** `README.md` y `docs/decision-cuda.md` ya registran EXT1–EXT3 como implementadas y validadas. `dev` se fusionó en `master` el 07/12 (PR #17); falta confirmar el CI verde de `master`.
 
 **Qué hacer:**
 
