@@ -1,0 +1,196 @@
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=1 nucleos_totales=3 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=1 n_local=6666667 nodo=master t_computo=13.993906 t_esquema=13.993912 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=1 n_local=6666667 nodo=nodo1 t_computo=14.102416 t_esquema=14.102421 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=1 n_local=6666666 nodo=nodo2 t_computo=13.926001 t_esquema=13.926007 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.1035
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=1 nucleos_totales=3 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=1 n_local=6666667 nodo=master t_computo=14.035079 t_esquema=14.035084 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=1 n_local=6666667 nodo=nodo1 t_computo=14.049777 t_esquema=14.049783 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=1 n_local=6666666 nodo=nodo2 t_computo=13.951764 t_esquema=13.951769 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.0514
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=1 nucleos_totales=3 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=1 n_local=6666667 nodo=master t_computo=13.993045 t_esquema=13.993050 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=1 n_local=6666667 nodo=nodo1 t_computo=14.115111 t_esquema=14.115116 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=1 n_local=6666666 nodo=nodo2 t_computo=14.022214 t_esquema=14.022220 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.1158
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=1 nucleos_totales=3 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=1 n_local=6666667 nodo=master t_computo=13.942953 t_esquema=13.942959 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=1 n_local=6666667 nodo=nodo1 t_computo=14.200689 t_esquema=14.200695 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=1 n_local=6666666 nodo=nodo2 t_computo=14.004178 t_esquema=14.004189 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.2016
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=1 nucleos_totales=3 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=1 n_local=6666667 nodo=master t_computo=13.951984 t_esquema=13.951991 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=1 n_local=6666667 nodo=nodo1 t_computo=13.975532 t_esquema=13.975537 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=1 n_local=6666666 nodo=nodo2 t_computo=13.976272 t_esquema=13.976278 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=13.9766
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=1 nucleos_totales=3 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=1 n_local=6666667 nodo=master t_computo=13.935257 t_esquema=13.935262 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=1 n_local=6666667 nodo=nodo1 t_computo=14.081972 t_esquema=14.081978 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=1 n_local=6666666 nodo=nodo2 t_computo=13.931081 t_esquema=13.931086 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=14.0838
+listo: 3 procesos x 1 hilos
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=2 nucleos_totales=6 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=2 n_local=6666667 nodo=master t_computo=7.111946 t_esquema=7.111951 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=2 n_local=6666667 nodo=nodo1 t_computo=7.120070 t_esquema=7.120076 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=2 n_local=6666666 nodo=nodo2 t_computo=7.144940 t_esquema=7.144945 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.14512
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=2 nucleos_totales=6 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=2 n_local=6666667 nodo=master t_computo=7.106696 t_esquema=7.106702 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=2 n_local=6666667 nodo=nodo1 t_computo=7.118864 t_esquema=7.118869 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=2 n_local=6666666 nodo=nodo2 t_computo=7.126777 t_esquema=7.126783 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.12707
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=2 nucleos_totales=6 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=2 n_local=6666667 nodo=master t_computo=7.160791 t_esquema=7.160797 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=2 n_local=6666667 nodo=nodo1 t_computo=7.111775 t_esquema=7.111781 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=2 n_local=6666666 nodo=nodo2 t_computo=7.130060 t_esquema=7.130066 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.16087
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=2 nucleos_totales=6 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=2 n_local=6666667 nodo=master t_computo=7.133916 t_esquema=7.133922 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=2 n_local=6666667 nodo=nodo1 t_computo=7.116398 t_esquema=7.116404 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=2 n_local=6666666 nodo=nodo2 t_computo=7.094690 t_esquema=7.094696 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.134
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=2 nucleos_totales=6 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=2 n_local=6666667 nodo=master t_computo=7.146358 t_esquema=7.146364 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=2 n_local=6666667 nodo=nodo1 t_computo=7.145623 t_esquema=7.145629 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=2 n_local=6666666 nodo=nodo2 t_computo=7.113712 t_esquema=7.113718 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.14645
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=2 nucleos_totales=6 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=2 n_local=6666667 nodo=master t_computo=7.127613 t_esquema=7.127619 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=2 n_local=6666667 nodo=nodo1 t_computo=7.146671 t_esquema=7.146677 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=2 n_local=6666666 nodo=nodo2 t_computo=7.147709 t_esquema=7.147714 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.14744
+listo: 3 procesos x 2 hilos
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=3.673337 t_esquema=3.673343 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.674604 t_esquema=3.674609 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=nodo2 t_computo=3.777592 t_esquema=3.777598 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.7777
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=3.664755 t_esquema=3.664762 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.675301 t_esquema=3.675308 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=nodo2 t_computo=3.694560 t_esquema=3.694566 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.69479
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=3.676372 t_esquema=3.676379 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.665784 t_esquema=3.665791 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=nodo2 t_computo=3.755569 t_esquema=3.755576 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.75579
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=3.666768 t_esquema=3.666773 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.667359 t_esquema=3.667365 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=nodo2 t_computo=3.686885 t_esquema=3.686890 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.68695
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=3.663321 t_esquema=3.663326 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.674711 t_esquema=3.674717 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=nodo2 t_computo=3.677895 t_esquema=3.677900 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.67818
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=3.668941 t_esquema=3.668947 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.664347 t_esquema=3.664357 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=nodo2 t_computo=3.669917 t_esquema=3.669922 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=3.67012
+listo: 3 procesos x 4 hilos
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.025493 t_esquema=1.025502 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.028960 t_esquema=1.028972 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=1.008473 t_esquema=1.008480 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=1.02897
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.029867 t_esquema=1.029875 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.039237 t_esquema=1.039245 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=1.012232 t_esquema=1.012240 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=1.03948
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.013277 t_esquema=1.013283 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.042425 t_esquema=1.042438 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=1.016135 t_esquema=1.016142 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=1.04241
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.023400 t_esquema=1.023407 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.042274 t_esquema=1.042285 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=1.017847 t_esquema=1.017857 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=1.04273
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.024670 t_esquema=1.024677 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.044354 t_esquema=1.044362 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=1.026981 t_esquema=1.026991 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=1.04494
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=24 nucleos_totales=72 schedule=dynamic:1 OMP_PROC_BIND=no_definida OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=24 n_local=6666667 nodo=master t_computo=1.026707 t_esquema=1.026717 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=24 n_local=6666667 nodo=nodo1 t_computo=1.051919 t_esquema=1.051930 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=24 n_local=6666666 nodo=nodo2 t_computo=1.007872 t_esquema=1.007878 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=1.05208
+listo: 3 procesos x 24 hilos

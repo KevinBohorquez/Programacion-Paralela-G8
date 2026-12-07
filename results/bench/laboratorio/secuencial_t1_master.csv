@@ -1,0 +1,2 @@
+backend,n,semilla,config_id,dias,k,repeticiones,cpu,nucleos_fisicos,nucleos_logicos,ram_gb,compilador,tipo_build,commit,fecha,so,t_calentamiento,t1,t2,t3,t4,t5,media,desviacion,us_por_escenario,supera_10us
+serial,20000000,20261015,0,120,2122915,5,Intel(R) Core(TM) i9-14900K,16,32,15.5,c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Release,55838b0ff7bd,2026-12-03T20:49:46-05:00,Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39,41.726222622,41.755088517,41.669203733,41.40943765,41.336736524,41.37913009,41.5099193028,0.1888611453573344,2.07549596514,0

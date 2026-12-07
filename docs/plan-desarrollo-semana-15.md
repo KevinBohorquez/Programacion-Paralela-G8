@@ -4,11 +4,11 @@
 
 Este plan cubre S09–S15. Cada tarea del cronograma tiene un propietario que produce un artefacto comprobable; la columna «Revisor» de Excel designa a quien revisa el resultado, no a un coautor requerido. Cada integrante puede preparar su artefacto con datos sintéticos y contratos publicados mientras llegan las salidas de otras tareas. Solo la integración final depende de que los contratos se cumplan.
 
-CUDA es una extensión en desarrollo (`docs/decision-cuda.md`): EXT1 (kernel validado con V2/V8) y después EXT2 (GPU como trabajador MPI y ejecutable de tres niveles MPI + OpenMP + CUDA). La extensión es desacoplada: el núcleo CPU y sus experimentos mantienen su alcance aunque la GPU no esté lista.
+CUDA es una extensión desacoplada del núcleo CPU (`docs/decision-cuda.md`). Al 07/12 están hechas EXT1 (kernel validado con V2/V8), EXT2 (GPU como trabajador MPI) y el ejecutable de tres niveles MPI + OpenMP + CUDA, medido en el clúster del laboratorio (X8).
 
 ## Especificación por integrante
 
-La fuente es la hoja `Tareas` de [cronograma-interno.xlsx](../cronograma/cronograma-interno.xlsx). GitHub no muestra el contenido de un `.xlsx`, por eso esta sección lo reproduce completo: para cada tarea pendiente copia el criterio de aceptación (columna I) y la ruta, el formato, las entradas, los pasos y la evidencia (columnas V–Z). Si el Excel y este documento difieren, se corrige el que quedó atrás en el mismo pull request. Estados revisados el 20/11.
+La fuente es la hoja `Tareas` de [cronograma-interno.xlsx](../cronograma/cronograma-interno.xlsx). GitHub no muestra el contenido de un `.xlsx`, por eso esta sección lo reproduce completo: para cada tarea pendiente copia el criterio de aceptación (columna I) y la ruta, el formato, las entradas, los pasos y la evidencia (columnas V–Z). Si el Excel y este documento difieren, se corrige el que quedó atrás en el mismo pull request. Estados revisados el 07/12 con la evidencia de `dev` y del laboratorio del 03/12.
 
 Reglas comunes:
 
@@ -17,17 +17,19 @@ Reglas comunes:
 - La fecha límite es el corte interno del Excel (columna H): martes 23:59 de la última semana de la tarea. «Vencida» indica que esa fecha ya pasó y la tarea sigue pendiente.
 - Las mediciones que se repiten (T59, T60 y T61) se ejecutan en la **PC de referencia** descrita en la [guía de reproducción](guia-reproduccion.md#pc-de-referencia), con el host en reposo y coordinando el turno con Miguel, y se versionan con el commit del binario medido.
 
-Cada integrante tiene primero una tabla con todas sus tareas y después una ficha por tarea pendiente («No iniciado» o «En curso») con qué hacer, qué entregar, entradas y dependencias, evidencia, criterio de aceptación, revisor y fecha límite.
+Cada integrante tiene primero una tabla con todas sus tareas y después una ficha por tarea pendiente («No iniciado» o «En curso») con qué hacer, qué entregar, entradas y dependencias, evidencia, criterio de aceptación, revisor y fecha límite. Las tareas cerradas después del corte del 20/11 conservan una ficha corta con su evidencia.
 
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
-| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 12 | 7 | T25, T29, T43, T44, T49, T52, T53 |
-| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 3 | T34, T56, T61 |
-| [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 3 | T22, T54, T59 |
-| [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 4 | T32, T55, T58, T60 |
+| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 4 | T43, T44, T49, T52 |
+| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 2 | T34, T61 |
+| [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 1 | T59 |
+| [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
-| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 7 | T01, T07, T33, T36, T45, T46, T50 |
+| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 4 | T33, T45, T46, T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
+
+**T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
 
 ### David (R1) — integración, MPI, clúster y entregas
 
@@ -38,54 +40,30 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | T19 | Implementar MPI E1 estático con MPI_Reduce | Completado | Ashley (R3) | 20/10 |
 | T20 | Implementar MPI E2 dinámico con REQ/WORK/STOP | Completado | Lita (R4) | 20/10 |
 | T24 | Integrar MPI + OpenMP con `MPI_THREAD_FUNNELED` y afinidad | Completado | Ashley (R3) | 27/10 |
-| T25 | Clúster MPI de 2–3 PC con WSL2 nativo (red mirrored, `sshd` en 2222, firewall Hyper-V, `btl_tcp_if_include`), sin Swarm | No iniciado | Ashley (R3) | 24/11 |
-| T29 | Registrar decisión interna de CUDA tras revisar E1–E5 | En curso | Lita (R4) | 27/10 (vencida) |
+| T25 | Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, `btl_tcp_if_include`), sin Swarm | Completado | Ashley (R3) | 24/11 |
+| T29 | Registrar decisión interna de CUDA tras revisar E1–E5 | Completado | Lita (R4) | 27/10 |
 | T43 | Integrar solo extensiones que superen sus pruebas | En curso | Lita (R4) | 17/11 (vencida) |
 | T44 | Etiquetar código final y documentar reproducción | En curso | Ashley (R3) | 17/11 (vencida) |
 | T49 | Publicar informe técnico final en `reports/` | No iniciado | Rhamses (R6) | 24/11 |
 | T52 | Preparar paquete final de informe, repositorio y presentación | No iniciado | Rhamses (R6) | 01/12 |
-| T53 | Exponer el proyecto y registrar preguntas y respuestas | No iniciado | Rhamses (R6) | 01/12 |
 
-#### T25 — Clúster MPI de 2–3 PC con WSL2 nativo (red mirrored, sshd en 2222, firewall Hyper-V, btl_tcp_if_include), sin Swarm
+#### T25 — Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, btl_tcp_if_include), sin Swarm
 
-Estado: **No iniciado** (0 %) · semanas S10–S14
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Activar `networkingMode=mirrored` en `.wslconfig`.
-2. Levantar `sshd` en el puerto 2222 y abrir la regla del firewall de Hyper-V.
-3. Copiar claves.
-4. Fijar `btl_tcp_if_include` a la interfaz de la LAN.
-5. Ejecutar `hostname` y el híbrido con igual N y semilla.
-6. Recoger logs y verificar la suma de escenarios.
-
-- **Qué entregar:** `docs/cluster-mpi.md`; `results/bench/cluster.csv`; log de `mpirun` en `results/bench/`. Formato: Guía MD de configuración; log de `mpirun` multinodo y CSV de ejecución.
-- **Entradas y dependencias:** 2–3 PC con Windows 11 + WSL2 en red mirrored; Open MPI de la imagen T05; híbrido T24; ssh entre nodos en el puerto 2222.
-- **Evidencia:** Log con dos o tres hostnames distintos, comando `mpirun` y `results/bench/cluster.csv` sin escenarios perdidos.
-- **Criterio de aceptación:** `mpirun` con `hostfile` de 2–3 PC distintas ejecuta el híbrido; log con el `hostname` de cada rango y el mismo N completado sin pérdida de escenarios.
-- **Revisor:** Ashley (R3)
-- **Fecha límite:** 24/11 (martes 23:59 de S14)
+- **Evidencia:** Clúster de tres PC del laboratorio (03/12, commit `55838b0`): el híbrido corre con un rango por PC, cada rango registra su nodo (`master`, `nodo1`, `nodo2`) y `suma_n` = N. Guía en [cluster-mpi.md](cluster-mpi.md); datos y logs en `results/bench/laboratorio/` (`cluster_hibrido.csv`, `cluster_hibrido.log`, `hibrido_cluster.csv`). Se reemplazó la red *mirrored* con `sshd` en 2222 por Open MPI sobre TCP en la LAN.
 
 #### T29 — Registrar decisión interna de CUDA tras revisar E1–E5
 
-Estado: **En curso** (50 %) · semana S10
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Comparar GPU disponible, tiempo restante, coste de implementación y pruebas.
-2. Decidir activar o no EXT1 y EXT2.
-3. Registrar justificación y responsables sin solicitar ayuda externa.
-
-- **Qué entregar:** `docs/decision-cuda.md`. Formato: Acta de decisión CUDA en MD con criterio go/no-go y evidencias.
-- **Entradas y dependencias:** Inventario T23; resultados E1–E5; criterios de tiempo y disponibilidad CUDA.
-- **Evidencia:** `docs/decision-cuda.md` con fecha, evidencia, go/no-go y tareas T38–T41 activadas o descartadas.
-- **Criterio de aceptación:** `docs/decision-cuda.md` indica go/no-go, la evidencia de E1–E5 que lo sustenta, la GPU disponible y las tareas EXT activadas, con fecha y enlaces.
-- **Revisor:** Lita (R4)
-- **Fecha límite:** 27/10 (martes 23:59 de S10), vencida
+- **Evidencia:** [decision-cuda.md](decision-cuda.md) registra el go del 05/11, la GPU disponible y las tareas activadas (T38–T41 y luego T54–T58); el §9 enlaza la evidencia de cada una.
 
 #### T43 — Integrar solo extensiones que superen sus pruebas
 
-Estado: **En curso** (50 %) · semana S13
+Estado: **En curso** (80 %) · semana S13
+
+**Avance (07/12):** `README.md` y `docs/decision-cuda.md` ya registran EXT1–EXT3 como implementadas y validadas. `dev` se fusionó en `master` el 07/12 (PR #17); falta confirmar el CI verde de `master`.
 
 **Qué hacer:**
 
@@ -154,23 +132,6 @@ Estado: **No iniciado** (0 %) · semana S15
 - **Revisor:** Rhamses (R6)
 - **Fecha límite:** 01/12 (martes 23:59 de S15)
 
-#### T53 — Exponer el proyecto y registrar preguntas y respuestas
-
-Estado: **No iniciado** (0 %) · semana S15
-
-**Qué hacer:**
-
-1. Registrar quién presentó cada sección, si demo corrió y con qué configuración.
-2. Anotar preguntas y respuestas textuales breves.
-3. Enlazar versión mostrada.
-
-- **Qué entregar:** `docs/acta-exposicion-final.md`. Formato: Acta MD de exposición: fecha, participantes, demo y preguntas.
-- **Entradas y dependencias:** Guion T50; demo T51; asistentes y fecha de exposición.
-- **Evidencia:** `docs/acta-exposicion-final.md` con fecha, seis participantes, demo, preguntas y commit/tag.
-- **Criterio de aceptación:** Acta interna con fecha, participantes, demostración realizada y preguntas recibidas.
-- **Revisor:** Rhamses (R6)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
-
 ### Angela (R2) — datos, riesgo y campañas X3, X6 y X8
 
 Avance técnico posterior al corte del 20/11: [auditoría y preparación de T34, T56 y T61 (26/11)](avance-angela.md).
@@ -186,7 +147,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 | T34 | Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados | En curso | Lita (R4) | 10/11 (vencida) |
 | T35 | Calcular riesgo, IC Wilson, banda bootstrap y curva riesgo–capacidad | Completado | Rhamses (R6) | 10/11 |
 | T42 | Ejecutar X7 para U=30/50/80 mm y normal/El Niño | Completado | Rhamses (R6) | 17/11 |
-| T56 | Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC | No iniciado | Rhamses (R6) | 01/12 |
+| T56 | Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC | Completado | Rhamses (R6) | 01/12 |
 | T61 | Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸/10⁹ y 8 recursos en la PC de referencia | No iniciado | Lita (R4) | 01/12 |
 
 - **T31 (completada):** X2 y X3 medidos el 26/10 en la misma sesión (X3 solo con 10⁶, 5×10⁶ y 2×10⁷); cifras provisionales; la nueva medición es T60 (X2) y T61 (X3).
@@ -194,6 +155,20 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 #### T34 — Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados
 
 Estado: **En curso** (80 %) · semana S12
+
+**Propuesta para cerrar la meta (07/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. El bootstrap vigente (H5) cubre 4 de esas 13 capacidades (10, 15, 20 y 30), así que faltan 9 × 1000 × 10⁶ = 9×10⁹ escenarios. Con ellos, el bootstrap de las 13 capacidades oficiales suma exactamente 1,3×10¹⁰. El script es reanudable y en el `--dry-run` informa 9000 puntos pendientes de 14 000. En una PC de 10 núcleos tarda unas 2 h:
+
+```bash
+python3 scripts/run/analizar-riesgo.py bootstrap --k 100 --n 1e6 --hilos 10 \
+  --capacidades 5,10,15,20,25,30,35,40,45,50,55,60,65 \
+  --salida results/cientifico/bootstrap_h5.csv --manifiesto results/cientifico/bootstrap_h5_manifiesto.json \
+  --logs results/cientifico/logs_h5
+python3 scripts/run/analizar-riesgo.py analizar --x6 results/cientifico/x6_h5.csv \
+  --bootstrap-csv results/cientifico/bootstrap_h5.csv --tablas results/cientifico/tablas_h5 --figuras results/figures/h5
+python3 scripts/run/auditar_campana.py --actualizar-manifiestos
+```
+
+Después: copiar `results/cientifico/` a una segunda PC y verificar con `auditar_campana.py --respaldo`.
 
 **Qué hacer:**
 
@@ -211,20 +186,9 @@ Estado: **En curso** (80 %) · semana S12
 
 #### T56 — Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC
 
-Estado: **No iniciado** (0 %) · semanas S14–S15
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Extender `medir_cpu_gpu.py` con (1) MPI solo, (2) MPI+OpenMP, (3) MPI+OpenMP+GPU y (4) las tres en una sola PC.
-2. Barrer N de 10⁷ a 10⁸ con igual semilla, calentamiento y cinco repeticiones.
-3. Registrar los bloques procesados por rango y por PC.
-
-- **Qué entregar:** `scripts/bench/medir_cpu_gpu.py`. Formato: Python; `results/bench/x8.csv` y figura SVG/PNG de fracción de bloques.
-- **Entradas y dependencias:** Clúster T25; ejecutable de tres niveles T54–T55; ejecutor de barridos T26; T1 de T59 como referencia secuencial.
-- **Evidencia:** `results/bench/x8.csv` y `results/figures/x8_fraccion_bloques.svg/.png` con commit, hardware y cinco tiempos por punto.
-- **Criterio de aceptación:** CSV con las cuatro configuraciones, N de 10⁷ a 10⁸ y cinco repeticiones; figura de fracción de bloques por rango y por PC.
-- **Revisor:** Rhamses (R6)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
+- **Evidencia:** X8 medido el 03/12 en las tres PC del laboratorio (i9-14900K + T1000) con `medir_cpu_gpu.py --experimento x8`: tres variantes en el clúster y en una sola PC, N = 10⁷ a 10⁸ y cinco repeticiones. Datos en `results/bench/laboratorio/x8.csv` y `x8_rangos.csv`; figura `results/figures/laboratorio/x8_fraccion_bloques.{png,svg}`; resumen en [decision-cuda.md §9](decision-cuda.md#9-estado-del-repositorio).
 
 #### T61 — Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸/10⁹ y 8 recursos en la PC de referencia
 
@@ -258,55 +222,31 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 | T14 | Medir T1 secuencial y actualizar escalones de carga | Completado | Lita (R4) | 06/10 |
 | T15 | Implementar backend OpenMP con reducción de k, n e histograma | Completado | Lita (R4) | 13/10 |
 | T21 | Ejecutar V1/V3/V4 y barrido MPI E1/E2 con 2/4/8/16 procesos | Completado | David (R1) | 20/10 |
-| T22 | Preparar Compose para MPI E1/E2 y exportación de resultados | En curso | David (R1) | 20/10 (vencida) |
+| T22 | Preparar Compose para MPI E1/E2 y exportación de resultados | Completado | David (R1) | 20/10 |
 | T37 | Documentar procesos MPI, hilos OpenMP, reducción y afinidad | Completado | David (R1) | 10/11 |
 | T48 | Preparar anexo de reproducibilidad y esquemas de datos | Completado | David (R1) | 24/11 |
-| T54 | Lado CPU del ejecutable de tres niveles `pp_mpi_omp_cuda`: trabajador E2 con OpenMP por bloque | No iniciado | Lita (R4) | 24/11 |
-| T59 | Medir de nuevo T1 secuencial con el binario actual de master en la PC de referencia | No iniciado | David (R1) | 24/11 |
+| T54 | Lado CPU del ejecutable de tres niveles `pp_mpi_omp_cuda`: trabajador E2 con OpenMP por bloque | Completado | Lita (R4) | 24/11 |
+| T59 | Medir de nuevo T1 secuencial con el binario actual de master en la PC de referencia | En curso | David (R1) | 24/11 |
 
 - **T14 (completada):** T1 medido y versionado el 15/10 (`results/bench/secuencial_t1.csv`, `results/evidencia/t14_medir_secuencial.log`); la nueva medición con el binario actual es T59.
 
 #### T22 — Preparar Compose para MPI E1/E2 y exportación de resultados
 
-Estado: **En curso** (80 %) · semana S09
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Definir servicios y red.
-2. Montar carpeta de salida.
-3. Documentar un comando para lanzar E1 y E2.
-4. Comprobar salida CSV y código de retorno.
-5. Guardar logs de contenedor.
-6. Copiar los logs y CSV de `results/compose/` (excluido por `.gitignore` desde 3dcafa3) a `results/evidencia/` y versionarlos.
-
-- **Qué entregar:** `docker/compose.yaml`. Formato: YAML Compose; logs y CSV de E1/E2 exportados desde contenedores.
-- **Entradas y dependencias:** Imagen T05; ejecutables E1/E2; `docker/compose.yaml`.
-- **Evidencia:** `docker/compose.yaml`, comando de ejecución, logs E1/E2 y CSV exportados en `results/evidencia/`. Pendiente: los logs y CSV no están versionados porque `results/compose/` está en `.gitignore` (3dcafa3).
-- **Criterio de aceptación:** Un comando levanta contenedores, corre ambos esquemas y guarda CSV y logs; los logs y CSV de E1/E2 quedan versionados en `results/evidencia/`.
-- **Revisor:** David (R1)
-- **Fecha límite:** 20/10 (martes 23:59 de S09), vencida
+- **Evidencia:** corrida de `docker/compose.yaml` del 07/12 en Docker Desktop (commit `38890309c54e`, N = 2×10⁶, 2 y 3 procesos, cinco repeticiones): `results/evidencia/t22_compose.log`, `t22_e1_estatico.{csv,log}`, `t22_e2_dinamico.{csv,log}` y `t22_e1_e2_comparacion_resumen.{csv,md}`. Las 24 corridas terminan con k = 212 206 y `estado=OK`; código de salida 0.
 
 #### T54 — Lado CPU del ejecutable de tres niveles pp_mpi_omp_cuda: trabajador E2 con OpenMP por bloque
 
-Estado: **No iniciado** (0 %) · semana S14
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Procesar cada bloque WORK con `ejecutar_openmp` y `--hilos`.
-2. Exigir `MPI_THREAD_FUNNELED` en `comun.cpp`.
-3. Compilar sin CUDA con un motor vacío que siempre usa CPU.
-4. Añadir CTest `ext3_*` que comparen k e `hist512` con el secuencial, sumen `n_local` y cuenten un `STOP` por trabajador.
-
-- **Qué entregar:** `src/backends/cuda/` (`pp_mpi_omp_cuda`); `src/backends/mpi/comun.cpp`; `CMakeLists.txt`. Formato: C++/MPI/OpenMP; CTest `ext3_*` y log de V1 frente al secuencial.
-- **Entradas y dependencias:** E2 T20; híbrido FUNNELED T24; `ejecutar_openmp` T15; trabajador GPU T41.
-- **Evidencia:** Salida de `ctest -R ext3_` en verde y log V1 con commit, N, procesos e hilos.
-- **Criterio de aceptación:** CTest `ext3_*` en verde: V1 con k e `hist512` idénticos al secuencial, suma de `n_local` = N y un `STOP` por trabajador; compila y corre sin CUDA.
-- **Revisor:** Lita (R4)
-- **Fecha límite:** 24/11 (martes 23:59 de S14)
+- **Evidencia:** `pp_mpi_omp_cuda` en `src/backends/tres_niveles/` (commits `515aab7` y `db1e981`): trabajador E2 con OpenMP por bloque, CTest `ext3_*` con V1, suma de `n_local` = N y un STOP por trabajador; compila sin CUDA (`motor_gpu_vacio.cpp`).
 
 #### T59 — Medir de nuevo T1 secuencial con el binario actual de master en la PC de referencia
 
-Estado: **No iniciado** (0 %) · semana S14
+Estado: **En curso** (50 %) · semana S14
+
+**Avance (03/12):** T1 = 41,51 s (N = 2×10⁷, desviación 0,19 s, k idéntico en seis corridas) con el binario `55838b0` en la PC `master` del laboratorio (`results/bench/laboratorio/secuencial_t1_master.csv`). Sirve como T1 de las mediciones del clúster, pero no reemplaza la medición en la PC de referencia con el binario de `master`.
 
 **Qué hacer:**
 
@@ -341,15 +281,17 @@ Estado: **No iniciado** (0 %) · semana S14
 | T39 | Implementar reducción CUDA y ejecutar V2/V8 | Completado | Ashley (R3) | 10/11 |
 | T40 | Medir CUDA con 2/4/8/16 bloques y 128/256/512 hilos por bloque | Completado | Rhamses (R6) | 10/11 |
 | T41 | Integrar GPU como trabajador MPI y comparar CPU frente a CPU+GPU | Completado | David (R1) | 17/11 |
-| T55 | Lado GPU de `pp_mpi_omp_cuda`: GPU para el primer rango local de cada PC con GPU y vuelta a CPU sin GPU | No iniciado | Ashley (R3) | 24/11 |
-| T58 | Corregir `kernel.cu` (liberación ante fallo de `cudaMalloc` y errores de versión) y regenerar la evidencia CUDA final | No iniciado | Ashley (R3) | 24/11 |
+| T55 | Lado GPU de `pp_mpi_omp_cuda`: GPU para el primer rango local de cada PC con GPU y vuelta a CPU sin GPU | Completado | Ashley (R3) | 24/11 |
+| T58 | Corregir `kernel.cu` (liberación ante fallo de `cudaMalloc` y errores de versión) y regenerar la evidencia CUDA final | Completado | Ashley (R3) | 24/11 |
 | T60 | Medir de nuevo X1 fuerte y X2 débil con el binario actual en la PC de referencia | No iniciado | Ashley (R3) | 01/12 |
 
 - **T30 (completada):** X1 medido el 26/10 (5 backends, 1–16 recursos, 5 repeticiones, N = 2×10⁷); la sesión se declaró no válida como referencia por carga ajena ([guion de la semana 11](guion-exposicion-semana-11.md)) y la nueva medición es T60.
 
 #### T32 — Comparar MPI E1/E2 en CPU heterogéneas con 2/4/8/16 procesos
 
-Estado: **En curso** (50 %) · semana S11
+Estado: **En curso** (80 %) · semana S11
+
+**Avance (03/12):** `comparar_mpi_heterogeneo.py` ya registra tiempo de cómputo, espera, mensajes y nodo por rango (`55838b0`). Se midió E1/E2 con 2/4/8/16 procesos en tres PC **iguales** (`results/bench/laboratorio/mpi_homogeneo_p*`): E1 gana en todos los puntos (E2/E1 de 2,03 a 1,08). Falta la corrida en CPU heterogéneas, con las PC de Angela, Miguel y Ashley ([cluster-mpi.md §6](cluster-mpi.md#6-clúster-heterogéneo-para-t32-pc-de-angela-miguel-y-ashley)).
 
 **Qué hacer:**
 
@@ -367,39 +309,15 @@ Estado: **En curso** (50 %) · semana S11
 
 #### T55 — Lado GPU de pp_mpi_omp_cuda: GPU para el primer rango local de cada PC con GPU y vuelta a CPU sin GPU
 
-Estado: **No iniciado** (0 %) · semana S14
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Leer `OMPI_COMM_WORLD_LOCAL_RANK`.
-2. Con `cudaGetDeviceCount` usar `cudaSetDevice(local % ndev)` solo en el primer rango local de cada PC con GPU.
-3. Volver a CPU si no hay dispositivo.
-4. Fijar las arquitecturas CUDA 89;120.
-5. Ejecutar V2 en ambas GPU.
-
-- **Qué entregar:** `src/backends/cuda/trabajador_mpi.cpp`; `src/backends/cuda/CMakeLists.txt`. Formato: C++/MPI/CUDA; log V2 por GPU y asignación rango → dispositivo.
-- **Entradas y dependencias:** Kernel T38–T39; lado CPU T54; GPU inventariadas en T23 (RTX 4060 y RTX 5090).
-- **Evidencia:** `results/validacion/t55_v2_tres_niveles.txt` con V2 ≤ 1e-6 en RTX 4060 y RTX 5090 y el dispositivo asignado a cada rango.
-- **Criterio de aceptación:** V2 con tolerancia 1e-6 frente a CPU en RTX 4060 y RTX 5090; los rangos sin GPU usan CPU; compila para las arquitecturas 89;120.
-- **Revisor:** Ashley (R3)
-- **Fecha límite:** 24/11 (martes 23:59 de S14)
+- **Evidencia:** V2 con igualdad exacta y asignación rango → dispositivo en la RTX 4060 y la RTX 5060, que reemplaza a la RTX 5090: `results/validacion/t55_v2_tres_niveles.txt` (commits `a2dd3a5` y `e1f7e09`).
 
 #### T58 — Corregir kernel.cu (liberación ante fallo de cudaMalloc y errores de versión) y regenerar la evidencia CUDA final
 
-Estado: **No iniciado** (0 %) · semana S14
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Liberar los buffers ya reservados si falla un `cudaMalloc` intermedio (líneas ~196-200).
-2. Comprobar el código de retorno de `cudaRuntimeGetVersion` y `cudaDriverGetVersion` (~95-96).
-3. Recompilar y regenerar V2 y V8 sobre el commit final.
-
-- **Qué entregar:** `src/backends/cuda/kernel.cu`; `results/validacion/t38_v2_cuda.txt`; `results/validacion/t39_v8_cuda.txt`. Formato: CUDA C++; logs V2/V8 con el commit final.
-- **Entradas y dependencias:** Kernel T38; reducción T39; observaciones de la revisión de CUDA.
-- **Evidencia:** `t38_v2_cuda.txt` y `t39_v8_cuda.txt` con el commit final, la GPU usada y el resultado de V2/V8.
-- **Criterio de aceptación:** `kernel.cu` libera la memoria ya reservada si falla un `cudaMalloc` intermedio y comprueba `cudaRuntimeGetVersion/cudaDriverGetVersion`; V2 y V8 regenerados sobre el commit final.
-- **Revisor:** Ashley (R3)
-- **Fecha límite:** 24/11 (martes 23:59 de S14)
+- **Evidencia:** `kernel.cu` corregido en `5356116` (liberación con RAII ante un `cudaMalloc` fallido y comprobación de versiones); V2 y V8 regenerados sobre ese commit (`results/validacion/t38_v2_cuda.txt`, `t39_v8_cuda.txt`).
 
 #### T60 — Medir de nuevo X1 fuerte y X2 débil con el binario actual en la PC de referencia
 
@@ -454,12 +372,12 @@ Estado: **No iniciado** (0 %) · semana S15
 
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
-| T01 | Cerrar la definición única y registrar aprobación interna del equipo | En curso | David (R1) | 29/09 (vencida) |
-| T07 | Registrar las 61 tareas y responsables en el tablero del equipo | En curso | David (R1) | 29/09 (vencida) |
+| T01 | Cerrar la definición única y registrar aprobación interna del equipo | Completado | David (R1) | 29/09 |
+| T07 | Registrar las 60 tareas y responsables en el tablero del equipo | Completado | David (R1) | 29/09 |
 | T18 | Publicar tabla y gráficos OpenMP de tiempo, speedup y eficiencia | Completado | David (R1) | 13/10 |
 | T28 | Redactar secciones 1–4 del informe con alcance y método vigentes | Completado | Angela (R2) | 27/10 |
 | T33 | Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4 | En curso | Angela (R2) | 03/11 (vencida) |
-| T36 | Redactar resultados científicos a partir de tablas X6 | En curso | Angela (R2) | 10/11 (vencida) |
+| T36 | Redactar resultados científicos a partir de tablas X6 | Completado | Angela (R2) | 10/11 |
 | T45 | Generar figuras finales de rendimiento, riesgo y sensibilidad | En curso | Angela (R2) | 17/11 (vencida) |
 | T46 | Integrar informe IEEE con problema, modelo, método y resultados | En curso | David (R1) | 24/11 |
 | T47 | Vincular cada referencia IEEE con una decisión de diseño | Completado | Angela (R2) | 24/11 |
@@ -467,39 +385,15 @@ Estado: **No iniciado** (0 %) · semana S15
 
 #### T01 — Cerrar la definición única y registrar aprobación interna del equipo
 
-Estado: **En curso** (50 %) · semana S06
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
+- **Evidencia:** [acta-revision-definicion.md](acta-revision-definicion.md) con la aprobación de los seis integrantes del 07/12 y los cambios aprobados después de la definición.
 
-1. Releer alcance, modelo, variables, entregables y semanas.
-2. Consolidar una sola definición.
-3. Comprobar cada enlace del README.
-4. Registrar revisión individual con fecha.
+#### T07 — Registrar las 60 tareas y responsables en el tablero del equipo
 
-- **Qué entregar:** `docs/acta-revision-definicion.md`. Formato: DOCX de definición y acta de revisión en MD.
-- **Entradas y dependencias:** `docs/definicion-proyecto.docx`; `README.md`; comentarios de los seis integrantes
-- **Evidencia:** `docs/acta-revision-definicion.md` con seis nombres, observaciones resueltas y commit del DOCX.
-- **Criterio de aceptación:** Documento en `docs/` y registro de revisión de seis integrantes; enlaces del README válidos.
-- **Revisor:** David (R1)
-- **Fecha límite:** 29/09 (martes 23:59 de S06), vencida
+Estado: **Completado** (100 %) · revisado el 07/12
 
-#### T07 — Registrar las 61 tareas y responsables en el tablero del equipo
-
-Estado: **En curso** (50 %) · semana S06
-
-**Qué hacer:**
-
-1. Registrar cada ID una sola vez.
-2. Asignar propietario único, revisor distinto, semana, fecha límite, archivo y criterio.
-3. Actualizar estados con la evidencia versionada.
-4. Ejecutar `scripts/validar_cronograma.py` y versionar su log.
-
-- **Qué entregar:** `cronograma/cronograma-interno.xlsx`; `scripts/validar_cronograma.py`. Formato: Cronograma interno XLSX: 61 tareas con propietario, revisor, fecha, estado y criterio; log del validador.
-- **Entradas y dependencias:** Lista T01–T61; seis integrantes; fechas y criterios del cronograma.
-- **Evidencia:** `cronograma/cronograma-interno.xlsx` con 61 IDs únicos y `results/evidencia/t07_validar_cronograma.log` en verde.
-- **Criterio de aceptación:** Tablero con ID, responsable, revisor distinto, fecha, estado y criterio de terminado de cada tarea, al día hasta S15; `scripts/validar_cronograma.py` termina en verde.
-- **Revisor:** David (R1)
-- **Fecha límite:** 29/09 (martes 23:59 de S06), vencida
+- **Evidencia:** Cronograma interno con 60 IDs (T01–T61 sin T53) y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
 
 #### T33 — Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4
 
@@ -520,20 +414,9 @@ Estado: **En curso** (50 %) · semana S11
 
 #### T36 — Redactar resultados científicos a partir de tablas X6
 
-Estado: **En curso** (50 %) · semana S12
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Redactar resultados por zona/régimen/capacidad con N, k, IC y banda.
-2. Interpretar sin extrapolar fuera de datos.
-3. Incluir limitaciones y rutas a CSV.
-
-- **Qué entregar:** `reports/informe/secciones/08-resultados-cientificos.tex`; `reports/informe/secciones/09-sensibilidad.tex`. Formato: Secciones LaTeX de resultados científicos del informe, con fuente CSV.
-- **Entradas y dependencias:** Resultados T34–T35; metodología T28; tablas/figuras trazables.
-- **Evidencia:** Secciones 08 y 09 con tablas y pies de figura que citan el CSV de origen en `results/cientifico/`.
-- **Criterio de aceptación:** Secciones 08 y 09 con N, parámetros, IC, banda epistémica, figuras y limitaciones; incluyen H5/κ y la limitación de V6.
-- **Revisor:** Angela (R2)
-- **Fecha límite:** 10/11 (martes 23:59 de S12), vencida
+- **Evidencia:** `reports/informe/secciones/08-resultados-cientificos.tex` y `09-sensibilidad.tex` redactadas desde `results/cientifico/tablas_h5/`: tabla de p̂ con IC de Wilson y banda bootstrap, curva riesgo–capacidad y capacidad mínima C*, excedencia de Amax, El Niño frente a normal, efecto de H5 y sensibilidad a U = 30/50/80 mm, con sus limitaciones.
 
 #### T45 — Generar figuras finales de rendimiento, riesgo y sensibilidad
 
@@ -554,7 +437,9 @@ Estado: **En curso** (50 %) · semana S13
 
 #### T46 — Integrar informe IEEE con problema, modelo, método y resultados
 
-Estado: **En curso** (50 %) · semana S14
+Estado: **En curso** (70 %) · semana S14
+
+**Avance (07/12):** redactadas las secciones 04 (V6 con H5), 05 (equipos y topología del clúster), 06 (sin Swarm), 07 (clúster del laboratorio: híbrido, E1/E2 y X8), 08 y 09. Faltan X1–X3 de T60–T61, la comparación heterogénea de T32, las conclusiones (sección 10) y el resumen.
 
 **Qué hacer:**
 
@@ -633,8 +518,8 @@ T25 (David) ──┘          └─> T51 demo (equipo)
 | OpenMP | 2/4/8/16 hilos | Equivalen a núcleos físicos solo si hay suficientes núcleos y afinidad estable. |
 | MPI E1 y E2 | 2/4/8/16 procesos | Registrar distribución por nodo y núcleos asignados a cada proceso. |
 | MPI + OpenMP | 2/4/8/16 núcleos CPU totales | Elegir pares `procesos × hilos` cuyo producto sea el presupuesto; comparar más de una factorización cuando sea posible. |
-| CUDA (en desarrollo) | 2/4/8/16 bloques y 128/256/512 hilos por bloque | Un bloque no es un núcleo físico GPU. Registrar SM y ocupación observada; no atribuir a «16 núcleos CUDA» una configuración de 16 bloques. |
-| CPU + GPU (en desarrollo) | CPU sola frente a CPU + GPU | Mantener carga fija y declarar por separado recursos CPU y GPU. |
+| CUDA (EXT1, X5) | 2/4/8/16 bloques y 128/256/512 hilos por bloque | Un bloque no es un núcleo físico GPU. Registrar SM y ocupación observada; no atribuir a «16 núcleos CUDA» una configuración de 16 bloques. |
+| CPU + GPU (EXT2, X8) | CPU sola frente a CPU + GPU | Mantener carga fija y declarar por separado recursos CPU y GPU. |
 
 Una configuración que exceda los núcleos físicos disponibles se etiqueta como sobresuscrita y se analiza aparte. Todos los puntos comparables usan igual `N`, parámetros y semilla, una corrida de calentamiento y cinco medidas. Antes de calcular speedup se comprueba equivalencia de resultados. Los CSV guardan commit, hardware, afinidad, procesos, hilos, bloques, tiempos y conteos.
 

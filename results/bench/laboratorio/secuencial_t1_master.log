@@ -1,0 +1,7 @@
+repetición 1: 41.7551 s  k=2122915
+repetición 2: 41.6692 s  k=2122915
+repetición 3: 41.4094 s  k=2122915
+repetición 4: 41.3367 s  k=2122915
+repetición 5: 41.3791 s  k=2122915
+T1 = 41.5099 s (sd 0.1889 s), 2.075 µs/temporada, k=2122915 idéntico en 6 corridas
+escrito results/bench/laboratorio/secuencial_t1_master.csv

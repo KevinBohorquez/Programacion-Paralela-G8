@@ -79,14 +79,68 @@ La fracción serial de Karp--Flatt no es monótona: crece hasta 8 hilos ($e_8 \a
 
 Como contraste, el equipo~2 (6 núcleos físicos, 12 lógicos) midió $T_1 = \qty{71.01}{\second}$ (desviación \qty{0.57}{\second}) con la misma carga y obtuvo el mismo $k$. Con \codigo{static} logró speedups de 1,87, 3,39, 5,68 y 6,67 para 2, 4, 8 y 16 hilos, y con \codigo{dynamic:64}, de 1,89, 3,44, 5,96 y 7,32. Los puntos de 8 y 16 hilos están sobresuscritos ---16 hilos superan incluso los 12 lógicos---, por lo que la ganancia por encima de 6 hilos proviene de la ejecución simultánea en núcleos lógicos y no de núcleos adicionales; esos puntos no se usan para calcular eficiencia.
 
-\subsection{MPI, híbrido y experimentos X1--X3}
+\subsection{Clúster de tres PC del laboratorio}
+
+El 03/12 se midió en un clúster de tres PC iguales del laboratorio (Intel Core i9-14900K y NVIDIA T1000 en cada una; Sección~\ref{sec:entorno}), con Open MPI~4.1.6 sobre TCP entre las instancias WSL2, sobre el commit \codigo{55838b0}. Todos los puntos usan la configuración sintética, la semilla \num{20261015}, un calentamiento y cinco repeticiones; en todas las corridas $k = \num{2122915}$ con $N = 2\times10^{7}$, igual que el secuencial (V1), y la suma de escenarios por rango es $N$ (V3). La referencia es el secuencial en la PC que lanza: $T_1 = \qty{41.51}{\second}$ (desviación \qty{0.19}{\second}), es decir, \qty{2.08}{\micro\second} por temporada. Los speedups de esta subsección no se mezclan con los del equipo de referencia, porque el hardware es distinto. Fuente: \nolinkurl{results/bench/laboratorio/}.
+
+\textbf{Híbrido MPI + OpenMP.} Con un rango por PC y $h$ hilos por rango, el tiempo es \qty{14.09}{\second} con $h = 1$, \qty{7.14}{\second} con $h = 2$, \qty{3.70}{\second} con $h = 4$ y \qty{1.04}{\second} con $h = 24$. Los speedups son 2,95, 5,81, 11,2 y 39,8; con 3, 6 y 12 núcleos la eficiencia es 0,98, 0,97 y 0,94. El único intercambio entre rangos es el \codigo{MPI\_Reduce} final, de \qty{4112}{\byte} por rango, despreciable frente a un segundo de cómputo.
+
+\textbf{MPI E1 frente a E2 con PC iguales.} La Tabla~\ref{tab:e1e2-lab} compara los dos esquemas con 2, 4, 8 y 16 procesos repartidos entre las tres PC. E1 escala casi linealmente ($E_{16} = 0{,}90$). E2 es más lento en todos los puntos, porque el rango 0 solo reparte y no calcula: con 2 procesos hay un único trabajador y el tiempo se duplica. La diferencia baja a un 8\,\% con 16 procesos. Con recursos iguales la carga ya está balanceada, así que el reparto dinámico solo agrega un trabajador ocioso y los mensajes REQ/WORK (unos 650 por corrida).
+
+\begin{table}[!t]
+\centering
+\caption{MPI E1 y E2 en tres PC iguales, $N = 2\times10^{7}$, $T_1 = \qty{41.51}{\second}$}
+\label{tab:e1e2-lab}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $T_p^{E1}$ (s) & $T_p^{E2}$ (s) & $S_p^{E1}$ & $E_p^{E1}$ & E2/E1 \\
+\midrule
+2  & 21,11 & 42,94 & 1,97  & 0,98 & 2,03 \\
+4  & 10,77 & 14,45 & 3,85  & 0,96 & 1,34 \\
+8  & 5,50  & 6,38  & 7,55  & 0,94 & 1,16 \\
+16 & 2,90  & 3,13  & 14,33 & 0,90 & 1,08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{X8: MPI, MPI + OpenMP y MPI + OpenMP + GPU.} X8 compara los tres niveles con el mismo hardware en cada PC: un proceso por núcleo (MPI), un trabajador OpenMP por PC con todos los núcleos (MPI + OpenMP), y un trabajador GPU más uno OpenMP con los núcleos restantes (MPI + OpenMP + GPU), siempre con la cola E2 de \codigo{pp\_mpi\_omp\_cuda}. Cada variante se mide en las tres PC y en una sola (Tabla~\ref{tab:x8}). Con las tres PC, MPI y MPI + OpenMP rinden casi igual, y agregar las GPU reduce el tiempo un 16--20\,\%: con $N = 2\times10^{7}$, el speedup frente a $T_1$ sube de 28,4 a 34,9. Pasar de una PC a tres divide el tiempo por 2,9--3,1 en las tres variantes. La cola E2 entrega a cada T1000 cerca del 23\,\% de los escenarios sin ninguna configuración manual (Fig.~\ref{fig:x8}): es el caso en que el reparto dinámico sí aporta, porque los trabajadores tienen velocidades distintas.
+
+\begin{table}[!t]
+\centering
+\caption{X8 en el laboratorio: tiempo medio (s) y throughput ($10^{6}$ escenarios/s)}
+\label{tab:x8}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$N$ & Ámbito & MPI & MPI+OMP & MPI+OMP+GPU \\
+\midrule
+\multirow{2}{*}{$2\times10^{7}$} & 3 PC & 1,46 (13,7) & 1,43 (14,0) & 1,19 (16,8) \\
+ & 1 PC & 4,29 (4,7) & 4,21 (4,7) & 3,42 (5,8) \\
+\multirow{2}{*}{$10^{8}$} & 3 PC & 6,78 (14,7) & 7,12 (14,0) & 5,72 (17,5) \\
+ & 1 PC & 20,89 (4,8) & 21,06 (4,7) & 17,29 (5,8) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Cinco repeticiones por punto; coeficiente de variación $\le 2{,}4$\,\%. Fuente: \nolinkurl{results/bench/laboratorio/x8.csv}.
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{laboratorio/x8_fraccion_bloques.png}
+\caption{X8: fracción de bloques WORK procesados por cada rango (arriba) y por cada PC (abajo), por carga, ámbito y variante. En la variante con GPU, cada T1000 procesa cerca del 23\,\% de los bloques de su PC.}
+\label{fig:x8}
+\end{figure*}
+
+\subsection{Experimentos X1--X3 y E1/E2 en CPU heterogéneas}
 
 % TODO-T33: insertar aquí, desde results/bench/mpi.csv, results/bench/hibrido.csv y los CSV de X1--X3:
 %   (a) Tabla MPI E1 y E2 con 2/4/8/16 procesos: T_p ± desv., S_p, E_p, e_p, nodos y distribución por nodo.
 %   (b) Tabla híbrido 2/4/8/16 núcleos totales con al menos dos factorizaciones P×T por presupuesto.
-%   (c) X1 escalabilidad fuerte (N = 2×10^8) OpenMP vs. MPI vs. híbrido en el Swarm de tres equipos; figura de speedup y de Karp–Flatt.
+%   (c) X1 escalabilidad fuerte (N = 2×10^8) OpenMP vs. MPI vs. híbrido en la PC de referencia (T60); figura de speedup y de Karp–Flatt.
 %   (d) X2 escalabilidad débil (carga proporcional a p) con eficiencia de Gustafson.
 %   (e) X3 barrido N = 10^6…10^9: tiempo y throughput frente a N; peso del costo fijo.
-%   (f) X4 / T32: E1 frente a E2 con los mismos procesos en nodos heterogéneos (hipótesis H2).
+%   (f) T32: E1 frente a E2 con los mismos procesos en las PC de Angela, Miguel y Ashley (hipótesis H2).
 %   Figuras esperadas: results/figures/mpi_*.png, hibrido_*.png, x1_*.png, x2_*.png, x3_*.png.
-\textit{[Pendiente: resultados de MPI E1/E2, híbrido y experimentos X1--X4 en el clúster de tres equipos.]}
+\textit{[Pendiente: X1--X3 en la PC de referencia (T59--T61) y E1/E2 en CPU heterogéneas (T32).]}
