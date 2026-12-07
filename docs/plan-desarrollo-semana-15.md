@@ -26,7 +26,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 2 | T22, T59 |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
-| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 5 | T33, T36, T45, T46, T50 |
+| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 4 | T33, T45, T46, T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
@@ -377,7 +377,7 @@ Estado: **No iniciado** (0 %) · semana S15
 | T18 | Publicar tabla y gráficos OpenMP de tiempo, speedup y eficiencia | Completado | David (R1) | 13/10 |
 | T28 | Redactar secciones 1–4 del informe con alcance y método vigentes | Completado | Angela (R2) | 27/10 |
 | T33 | Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4 | En curso | Angela (R2) | 03/11 (vencida) |
-| T36 | Redactar resultados científicos a partir de tablas X6 | En curso | Angela (R2) | 10/11 (vencida) |
+| T36 | Redactar resultados científicos a partir de tablas X6 | Completado | Angela (R2) | 10/11 |
 | T45 | Generar figuras finales de rendimiento, riesgo y sensibilidad | En curso | Angela (R2) | 17/11 (vencida) |
 | T46 | Integrar informe IEEE con problema, modelo, método y resultados | En curso | David (R1) | 24/11 |
 | T47 | Vincular cada referencia IEEE con una decisión de diseño | Completado | Angela (R2) | 24/11 |
@@ -414,20 +414,9 @@ Estado: **En curso** (50 %) · semana S11
 
 #### T36 — Redactar resultados científicos a partir de tablas X6
 
-Estado: **En curso** (50 %) · semana S12
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Qué hacer:**
-
-1. Redactar resultados por zona/régimen/capacidad con N, k, IC y banda.
-2. Interpretar sin extrapolar fuera de datos.
-3. Incluir limitaciones y rutas a CSV.
-
-- **Qué entregar:** `reports/informe/secciones/08-resultados-cientificos.tex`; `reports/informe/secciones/09-sensibilidad.tex`. Formato: Secciones LaTeX de resultados científicos del informe, con fuente CSV.
-- **Entradas y dependencias:** Resultados T34–T35; metodología T28; tablas/figuras trazables.
-- **Evidencia:** Secciones 08 y 09 con tablas y pies de figura que citan el CSV de origen en `results/cientifico/`.
-- **Criterio de aceptación:** Secciones 08 y 09 con N, parámetros, IC, banda epistémica, figuras y limitaciones; incluyen H5/κ y la limitación de V6.
-- **Revisor:** Angela (R2)
-- **Fecha límite:** 10/11 (martes 23:59 de S12), vencida
+- **Evidencia:** `reports/informe/secciones/08-resultados-cientificos.tex` y `09-sensibilidad.tex` redactadas desde `results/cientifico/tablas_h5/`: tabla de p̂ con IC de Wilson y banda bootstrap, curva riesgo–capacidad y capacidad mínima C*, excedencia de Amax, El Niño frente a normal, efecto de H5 y sensibilidad a U = 30/50/80 mm, con sus limitaciones.
 
 #### T45 — Generar figuras finales de rendimiento, riesgo y sensibilidad
 

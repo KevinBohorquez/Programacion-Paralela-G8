@@ -1,13 +1,37 @@
 \section{Análisis de sensibilidad}
 \label{sec:sensibilidad}
 
-El experimento X7 evalúa cuánto dependen las conclusiones de los supuestos de diseño que no provienen de mediciones de campo: el umbral crítico $U$ y el régimen climático. Se repite la estimación de la Sección~\ref{sec:resultados} con $U = 30$, 50 y \qty{80}{\milli\metre}, manteniendo la semilla y los conjuntos bootstrap, de modo que las diferencias entre umbrales no se confunden con ruido de muestreo.
+El experimento X7 evalúa cuánto dependen las conclusiones de los supuestos de diseño que no provienen de mediciones de campo: el umbral crítico $U$ y el régimen climático. Se repite la estimación de la Sección~\ref{sec:resultados} con $U = 30$, 50 y \qty{80}{\milli\metre}, con la capacidad de referencia de cada configuración ($C = \qty{6}{\milli\metre\per\day}$), $N = 10^{7}$ temporadas por punto y la misma semilla, de modo que las diferencias entre umbrales no se confunden con ruido de muestreo. La Tabla~\ref{tab:sensibilidad} resume el resultado con H5.
 
-% TODO-T42: desde los CSV de scripts/run/sensibilidad.py:
-%   (a) figura de p_hat frente a C para U = 30 / 50 / 80 mm, por estación y régimen;
-%   (b) tabla del desplazamiento de la capacidad mínima C* al cambiar U;
-%   (c) efecto del régimen (normal / El Niño) para cada U.
-\textit{[Pendiente: sensibilidad al umbral $U$ y al régimen, T42.]}
+\begin{table}[!t]
+\centering
+\caption{Sensibilidad de $\phat$ al umbral $U$ con $C = \qty{6}{\milli\metre\per\day}$ (H5)}
+\label{tab:sensibilidad}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llcccc}
+\toprule
+Estación & Régimen & $U = 30$ & $U = 50$ & $U = 80$ & $\phat_{30}/\phat_{80}$ \\
+\midrule
+\multirow{2}{*}{Lima-Chosica} & Normal & $4{,}4\times10^{-5}$ & $5\times10^{-7}$ & 0 & --- \\
+ & El Niño & 0,041 & 0,015 & 0,004 & 9,9 \\
+\multirow{2}{*}{Piura-Bernal} & Normal & 0,016 & 0,003 & 0,0005 & 33 \\
+ & El Niño & 0,360 & 0,227 & 0,126 & 2,9 \\
+\multirow{2}{*}{Piura-Miraflores} & Normal & 0,080 & 0,032 & 0,010 & 7,7 \\
+ & El Niño & 0,715 & 0,497 & 0,283 & 2,5 \\
+\multirow{2}{*}{Tumbes-El Tigre} & Normal & 0,488 & 0,304 & 0,164 & 3,0 \\
+ & El Niño & 0,744 & 0,603 & 0,461 & 1,6 \\
+\multirow{2}{*}{Tumbes-P. Pizarro} & Normal & 0,335 & 0,197 & 0,101 & 3,3 \\
+ & El Niño & 0,807 & 0,662 & 0,497 & 1,6 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize $U$ en mm; $N = 10^{7}$ por punto. Fuente: \nolinkurl{results/cientifico/tablas_h5/sensibilidad.csv}.
+\end{table}
 
-La sensibilidad se interpreta con la misma salvedad de V6 que la Sección~\ref{sec:resultados}: un generador que subestima la cola tiende a subestimar el riesgo, y el sesgo crece con $U$, porque un umbral mayor solo se supera con eventos más extremos.
-% TODO-V6: revisar este párrafo cuando la Ola D cierre el diagnóstico de V6.
+\textbf{Efecto del umbral.} El riesgo es mucho más sensible a $U$ donde es bajo. Entre $U = 30$ y \qty{80}{\milli\metre}, $\phat$ cae 33 veces en Piura-Bernal en año normal y unas 10 veces en Lima-Chosica en año El Niño, pero solo 1,6 veces en Tumbes en año El Niño. Donde el riesgo es bajo, solo las temporadas más extremas superan el umbral y la cola de $\Amax$ cae rápido; en Tumbes durante El Niño, en cambio, una fracción grande de temporadas acumula mucho más que \qty{80}{\milli\metre} (Fig.~\ref{fig:excedencia}). En consecuencia, la elección de $U$ cambia el orden de magnitud del riesgo en las zonas de riesgo bajo, pero no cambia la clasificación de las zonas: con cualquier umbral, Tumbes queda primero, Piura después y Lima-Chosica al final.
+
+\textbf{Efecto del régimen.} El Niño aumenta el riesgo con los tres umbrales. El aumento relativo crece con $U$: en Piura-Miraflores el cociente El Niño / normal es 9 con $U = \qty{30}{\milli\metre}$, 16 con \qty{50}{\milli\metre} y 27 con \qty{80}{\milli\metre}; en Tumbes-El Tigre pasa de 1,5 a 2,0 y a 2,8. Es decir, El Niño pesa más en la cola: aumenta más la probabilidad de las acumulaciones extremas que la de las moderadas.
+
+\textbf{Efecto de H5.} Sin H5 el riesgo es mucho más sensible al umbral, sobre todo en años normales: $\phat_{30}/\phat_{80}$ vale 61 en Tumbes-Puerto Pizarro y 15 en El Tigre, frente a 3,3 y 3,0 con H5. Sin escala por temporada, el generador casi no produce temporadas extremas, así que la probabilidad cae muy rápido al subir $U$ (\nolinkurl{results/cientifico/tablas_h5/comparacion_h5_x7.md}). La figura \nolinkurl{results/figures/h5/sensibilidad_resumen.png} resume las 10 configuraciones.
+
+\textbf{Límites del análisis.} X7 se corrió solo con la capacidad de referencia, así que no da el desplazamiento de la capacidad mínima $C^{*}$ de la Tabla~\ref{tab:cstar} al cambiar $U$; para obtenerlo habría que repetir la grilla de capacidades con cada umbral. La sensibilidad hereda las limitaciones del modelo descritas en la Sección~\ref{sec:resultados}.
