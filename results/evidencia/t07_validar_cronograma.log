@@ -1,8 +1,8 @@
 # Entorno: python3 3.13.18 fuera de pp-g8 (el validador solo usa la biblioteca estándar)
 # Comando: python3 scripts/validar_cronograma.py
-# Fecha (UTC): 2026-12-07T17:14:20Z
-# Base: rama docs/estado-07-12 sobre dev 55838b0 (cronograma con los estados del 07/12, aún sin commit)
+# Fecha (UTC): 2026-12-07T18:34:32Z
+# Commit: 1a2527e (rama docs/cierre-tareas-07-12)
 # Código de salida: 0
 
-T07 correcto: T01–T61 únicos, con responsable, revisor distinto, semanas, fecha, estado y criterio.
-Distribución: David 12, Angela 10, Ashley 12, Lita 15, Miguel 1, Rhamses 10, Todos 1
+T07 correcto: T01–T61 únicos (sin las retiradas T53), con responsable, revisor distinto, semanas, fecha, estado y criterio.
+Distribución: David 11, Angela 10, Ashley 12, Lita 15, Miguel 1, Rhamses 10, Todos 1
