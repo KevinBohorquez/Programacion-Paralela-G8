@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha_utc": "2026-12-08T13:15:36+00:00",
+  "fecha_utc": "2026-12-08T14:00:20+00:00",
   "alcance": "Auditoría de archivos existentes; no constituye una nueva corrida ni aprobación de la meta",
   "campanas": {
     "sin_h5": {
@@ -113,8 +113,8 @@
     },
     {
       "ruta": "results/cientifico/tablas/comparacion_enso.md",
-      "bytes": 6589,
-      "sha256": "fcf5e0a556d0ee160faba0566f4207957e0e8a64ebd344a27953852c65cd5a21"
+      "bytes": 6498,
+      "sha256": "fbd1a61d96620324c9d3492fb072eaf462f3d4b5c61e686fad20f85635eb3efc"
     },
     {
       "ruta": "results/cientifico/tablas/riesgo.csv",
@@ -123,8 +123,8 @@
     },
     {
       "ruta": "results/cientifico/tablas/riesgo.md",
-      "bytes": 22632,
-      "sha256": "682856b31442b6185bededd0039acf50573bf7b82fb20b423ea109013697a0d0"
+      "bytes": 22455,
+      "sha256": "9c6724536b75d3dbf13ded4b3ef1643c4df096ab40eb58e5c661634c693e2a33"
     },
     {
       "ruta": "results/cientifico/tablas/sensibilidad.csv",
@@ -133,8 +133,8 @@
     },
     {
       "ruta": "results/cientifico/tablas/sensibilidad.md",
-      "bytes": 3336,
-      "sha256": "c1d0db612e425bdbe134cb0663c4a2c425978426f9e01ad38c20537b41c0c0cd"
+      "bytes": 3299,
+      "sha256": "8c41778116494456fc8584f669d8ec2bd7141bb4f9ec29158607663fe106da8f"
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_enso.csv",
@@ -148,8 +148,8 @@
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_h5_enso.md",
-      "bytes": 510,
-      "sha256": "d6ca1a68fbc612dd07e102c320f0df2e9c327ab7020bead927fb62e17ee4ec32"
+      "bytes": 499,
+      "sha256": "37185a4b47010d3ab0e08e5fb9a5876edf53ae7394e340abd833bebbc9fbf20a"
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_h5_x6.csv",
@@ -158,8 +158,8 @@
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_h5_x6.md",
-      "bytes": 1571,
-      "sha256": "efbd4b234eb5201a5981b4ab35bf80acc7dc0cf7a8080d25ba7276ffcaf3f838"
+      "bytes": 1554,
+      "sha256": "df90c893edbdfb92b9f70e52cd5e599506137b7483ec71d8a5c1104cdd80a3f3"
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_h5_x7.csv",
@@ -168,8 +168,8 @@
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_h5_x7.md",
-      "bytes": 2454,
-      "sha256": "ddc169100bc3b1fe6ed144e6c5005f0e7c5cd514da2f1ca43ce19fa710e50e90"
+      "bytes": 2418,
+      "sha256": "f9b0838f9e580ac3c14d1ff132119f7104c4f9366961baa98a36bfc888163d37"
     },
     {
       "ruta": "results/cientifico/tablas_h5/riesgo.csv",
@@ -188,8 +188,8 @@
     },
     {
       "ruta": "results/cientifico/tablas_h5/sensibilidad.md",
-      "bytes": 3342,
-      "sha256": "9ae2a049c5b889fba42076b41163ca6dfef55b0ae88d90a8873883ec29edbdae"
+      "bytes": 3305,
+      "sha256": "946d146221ca01c0d8bbc8215991632c6a60cd3f8061233a7e2e5780d03b4e6e"
     },
     {
       "ruta": "results/cientifico/x6.csv",
