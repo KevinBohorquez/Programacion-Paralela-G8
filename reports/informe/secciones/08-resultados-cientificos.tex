@@ -1,7 +1,7 @@
 \section{Resultados científicos}
 \label{sec:resultados}
 
-Esta sección presenta los resultados de la campaña X6 sobre las 5 estaciones de trabajo y los 2 regímenes, con el umbral oficial $U = \qty{50}{\milli\metre}$. Cada estación y régimen se simula en 17 capacidades de drenaje ($C = 2$ a \qty{65}{\milli\metre\per\day}) con $N = 10^{7}$ temporadas por punto, es decir, $1{,}7\times10^{9}$ temporadas. La incertidumbre de los parámetros se estima con $K = 100$ réplicas bootstrap por estación y régimen, en 8 capacidades ($C = 2$ a \qty{30}{\milli\metre\per\day}) y con $N = 10^{6}$, es decir, $8\times10^{9}$ temporadas más. Las dos campañas suman $9{,}7\times10^{9}$ de las $1{,}3\times10^{10}$ previstas en la Tabla~\ref{tab:dimensionamiento}; el resto se completa en T34. Las tablas salen de \nolinkurl{results/cientifico/tablas_h5/} y las figuras de \nolinkurl{results/figures/h5/}.
+Esta sección presenta los resultados de la campaña X6 sobre las 5 estaciones de trabajo y los 2 regímenes, con el umbral oficial $U = \qty{50}{\milli\metre}$. Cada estación y régimen se simula en 17 capacidades de drenaje ($C = 2$ a \qty{65}{\milli\metre\per\day}) con $N = 10^{7}$ temporadas por punto, es decir, $1{,}7\times10^{9}$ temporadas. La incertidumbre de los parámetros se estima con $K = 100$ réplicas bootstrap por estación y régimen, en las mismas 17 capacidades y con $N = 10^{6}$, es decir, $1{,}7\times10^{10}$ temporadas más. Solo las 13 capacidades oficiales (5 a \qty{65}{\milli\metre\per\day}) del bootstrap suman las $1{,}3\times10^{10}$ previstas en la Tabla~\ref{tab:dimensionamiento}; con X6, la campaña H5 llega a $1{,}87\times10^{10}$ temporadas. Las tablas salen de \nolinkurl{results/cientifico/tablas_h5/} y las figuras de \nolinkurl{results/figures/h5/}.
 
 \textbf{Modelo vigente.} Los resultados usan el modelo con escala aleatoria por temporada (H5): cada temporada multiplica los montos gamma por un factor aleatorio de media 1, cuyo parámetro de dispersión $\kappa$ se calibra por estación y régimen. Con $\kappa = \infty$ el modelo coincide bit a bit con el de la Sección~\ref{sec:modelo}. H5 representa la diferencia entre temporadas extraordinarias y moderadas dentro de un mismo régimen. Con H5, V6 frente a las series observadas pasa en los 16 grupos, tanto en los siete estadísticos como en la prueba de Kolmogorov--Smirnov. Ese resultado está en parte dentro de muestra, porque $\kappa$ se ajusta al coeficiente de variación observado; el P99 y el KS son la evidencia informativa (\nolinkurl{docs/validacion-v6.md}). Las probabilidades deben leerse como riesgo condicionado al modelo, que no simula topografía, escorrentía ni red de drenaje.
 
@@ -42,7 +42,7 @@ La Fig.~\ref{fig:riesgo-capacidad} muestra la curva de Tumbes-El Tigre, la estac
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{h5/riesgo_tumbes_eltigre.png}
-\caption{Curva riesgo--capacidad de Tumbes-El Tigre con H5: $\phat$ e IC de Wilson (puntos) y banda bootstrap del 95\,\% (sombreado, hasta $C = \qty{30}{\milli\metre\per\day}$). La nota al pie de la figura proviene de la versión sin H5 y se corrige en T45.}
+\caption{Curva riesgo--capacidad de Tumbes-El Tigre con H5: $\phat$ e IC de Wilson (puntos) y banda bootstrap del 95\,\% (sombreado). La nota al pie de la figura proviene de la versión sin H5 y se corrige en T45.}
 \label{fig:riesgo-capacidad}
 \end{figure}
 

@@ -21,7 +21,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
-| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 4 | T43, T44, T49, T52 |
+| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 3 | T44, T49, T52 |
 | [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 2 | T34, T61 |
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 1 | T59 |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
@@ -42,7 +42,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | T24 | Integrar MPI + OpenMP con `MPI_THREAD_FUNNELED` y afinidad | Completado | Ashley (R3) | 27/10 |
 | T25 | Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, `btl_tcp_if_include`), sin Swarm | Completado | Ashley (R3) | 24/11 |
 | T29 | Registrar decisión interna de CUDA tras revisar E1–E5 | Completado | Lita (R4) | 27/10 |
-| T43 | Integrar solo extensiones que superen sus pruebas | En curso | Lita (R4) | 17/11 (vencida) |
+| T43 | Integrar solo extensiones que superen sus pruebas | Completado | Lita (R4) | 17/11 |
 | T44 | Etiquetar código final y documentar reproducción | En curso | Ashley (R3) | 17/11 (vencida) |
 | T49 | Publicar informe técnico final en `reports/` | No iniciado | Rhamses (R6) | 24/11 |
 | T52 | Preparar paquete final de informe, repositorio y presentación | No iniciado | Rhamses (R6) | 01/12 |
@@ -61,24 +61,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T43 — Integrar solo extensiones que superen sus pruebas
 
-Estado: **En curso** (80 %) · semana S13
+Estado: **Completado** (100 %) · revisado el 07/12
 
-**Avance (07/12):** `README.md` y `docs/decision-cuda.md` ya registran EXT1–EXT3 como implementadas y validadas. `dev` se fusionó en `master` el 07/12 (PR #17); falta confirmar el CI verde de `master`.
-
-**Qué hacer:**
-
-1. Revisar V2/V8 y V3.
-2. Integrar solo las extensiones que pasan sus pruebas.
-3. Resolver conflictos de CMake e interfaz.
-4. Ejecutar compilación y CTest en master.
-5. Registrar la decisión final en `docs/decision-cuda.md` y corregir `README.md:3`.
-
-- **Qué entregar:** `docs/decision-cuda.md`; `README.md`. Formato: Pull request de integración y log CI; no duplicar archivos de otros módulos.
-- **Entradas y dependencias:** Decisión T29; pruebas T39/T41; tres niveles T54–T55; correcciones T58.
-- **Evidencia:** PR de integración, enlace a CI verde, `docs/decision-cuda.md` con el estado de EXT1–EXT3 y `README.md:3` actualizado.
-- **Criterio de aceptación:** Registro de integración de EXT1–EXT3 con V2/V8 en `docs/decision-cuda.md`; master pasa CI; `README.md:3` deja de afirmar que no hay kernels implementados.
-- **Revisor:** Lita (R4)
-- **Fecha límite:** 17/11 (martes 23:59 de S13), vencida
+- **Evidencia:** `dev` fusionada en `master` con el PR #17; el CI de `master` pasó en verde después de la fusión (run #32 del workflow `ci`). `docs/decision-cuda.md` registra EXT1–EXT3 y `README.md:3` ya no dice que falten kernels (PR #18).
 
 #### T44 — Etiquetar código final y documentar reproducción
 
@@ -154,21 +139,15 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 
 #### T34 — Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados
 
-Estado: **En curso** (80 %) · semana S12
+Estado: **En curso** (90 %) · semana S12
 
-**Propuesta para cerrar la meta (07/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. El bootstrap vigente (H5) cubre 4 de esas 13 capacidades (10, 15, 20 y 30), así que faltan 9 × 1000 × 10⁶ = 9×10⁹ escenarios. Con ellos, el bootstrap de las 13 capacidades oficiales suma exactamente 1,3×10¹⁰. El script es reanudable y en el `--dry-run` informa 9000 puntos pendientes de 14 000. En una PC de 10 núcleos tarda unas 2 h:
+**Bootstrap H5 completo (08/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. La corrida del 07/12 (Docker en la PC de Kevin, 8360 puntos, 0 errores) completó las 9 capacidades que faltaban. `bootstrap_h5.csv` tiene ahora 17 000 filas (las 13 oficiales más C = 2, 4, 6 y 8), y la campaña H5 suma 1,87×10¹⁰ escenarios con X6. `auditar_campana.py --verificar` da 0 errores en 38 archivos. Una sesión previa se cortó después de escribir una fila y antes de registrarla en el manifiesto; ese punto se repuso desde su log (marcado `reconstruido`).
+
+**Falta:** copiar `results/cientifico/` a una segunda PC y verificar:
 
 ```bash
-python3 scripts/run/analizar-riesgo.py bootstrap --k 100 --n 1e6 --hilos 10 \
-  --capacidades 5,10,15,20,25,30,35,40,45,50,55,60,65 \
-  --salida results/cientifico/bootstrap_h5.csv --manifiesto results/cientifico/bootstrap_h5_manifiesto.json \
-  --logs results/cientifico/logs_h5
-python3 scripts/run/analizar-riesgo.py analizar --x6 results/cientifico/x6_h5.csv \
-  --bootstrap-csv results/cientifico/bootstrap_h5.csv --tablas results/cientifico/tablas_h5 --figuras results/figures/h5
-python3 scripts/run/auditar_campana.py --actualizar-manifiestos
+python3 scripts/run/auditar_campana.py --respaldo "PC-<nombre>=<ruta de la copia>"
 ```
-
-Después: copiar `results/cientifico/` a una segunda PC y verificar con `auditar_campana.py --respaldo`.
 
 **Qué hacer:**
 
@@ -179,7 +158,7 @@ Después: copiar `results/cientifico/` a una segunda PC y verificar con `auditar
 
 - **Qué entregar:** `scripts/run/corrida-oficial.py`; `results/cientifico/x6.csv`; `results/cientifico/x6_manifiesto.json`. Formato: CSV X6 con 1,3×10¹⁰ escenarios, logs y respaldo íntegro.
 - **Entradas y dependencias:** Parámetros T10; backend CPU validado; `scripts/run/corrida-oficial.py`; espacio de almacenamiento.
-- **Evidencia:** `results/cientifico/x6.csv`, manifiesto de lotes y logs con N total, SHA-256 y dos ubicaciones de respaldo. Pendiente: el manifiesto suma 170 × 10⁷ = 1,7×10⁹ (X6) y 8000 × 10⁶ = 8×10⁹ (bootstrap), unos 9,7×10⁹ escenarios frente a 1,3×10¹⁰ (igual en los manifiestos `_h5`); no hay SHA-256 ni evidencia de respaldo en dos equipos; la ruta `results/official/x6.csv` del plan no existe.
+- **Evidencia:** `results/cientifico/bootstrap_h5.csv`, `bootstrap_h5_manifiesto.json`, logs en `logs_h5/` y `t34_integridad.json` con SHA-256 (1,87×10¹⁰ escenarios H5; meta cumplida). Pendiente: respaldo verificado en dos equipos. La ruta `results/official/x6.csv` del plan no existe; la evidencia está en `results/cientifico/`.
 - **Criterio de aceptación:** CSV contabiliza N por configuración y total; logs y copia íntegra en dos equipos.
 - **Revisor:** Lita (R4)
 - **Fecha límite:** 10/11 (martes 23:59 de S12), vencida

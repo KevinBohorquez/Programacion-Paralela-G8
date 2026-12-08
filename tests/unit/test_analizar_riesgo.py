@@ -158,5 +158,17 @@ class AnalizarRiesgoTests(unittest.TestCase):
         self.assertEqual(fila["ic_solapan"], 0)
 
 
+
+class ContarFilasTests(unittest.TestCase):
+    def test_cuenta_igual_que_leer_resultados(self):
+        with tempfile.TemporaryDirectory() as d:
+            ruta = Path(d) / "r.csv"
+            self.assertEqual(comun.contar_filas(ruta), 0)
+            ruta.write_text("a,b\n", encoding="utf-8")
+            self.assertEqual(comun.contar_filas(ruta), 0)
+            ruta.write_text("a,b\n1,2\n3,4\n", encoding="utf-8")
+            self.assertEqual(comun.contar_filas(ruta), len(comun.leer_resultados(ruta)))
+
+
 if __name__ == "__main__":
     unittest.main()
