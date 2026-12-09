@@ -464,7 +464,7 @@ Trabajo de los seis integrantes; la columna «Responsable» del Excel dice «Tod
 
 Estado: **En curso** (70 %) · semana S15
 
-**Avance (09/12):** ensayo técnico en el clúster heterogéneo (E1, E2 y tres niveles con la RTX 3050), con log fechado en `results/bench/heterogeneo/demo_ensayo_2026-12-09.log`. Falta el ensayo con los seis integrantes y su duración, y `results/demo/respaldo.csv`.
+**Avance (09/12):** tres ensayos de la demo en el clúster heterogéneo, todos los bloques en código 0. El de 15:38 recorre la demo completa con N = 2×10⁷ (`results/bench/heterogeneo/demo_2026-12-09.log`); el de 16:34 a 16:44 la repite con N = 10⁸ y suma la parte de riesgo y convergencia de la sala de control (`demo_ensayo_2026-12-09.log`, que también guarda el primer ensayo técnico de las 15:11). Falta el ensayo con los seis integrantes y su duración, y `results/demo/respaldo.csv`.
 
 **Qué hacer:**
 

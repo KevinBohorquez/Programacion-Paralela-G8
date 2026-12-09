@@ -51,3 +51,687 @@ tiempo_s=5.4496648189999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=
 | procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 16 | 20000000 | 7.7176 | 4.6377 | 0.601 | E2 | 1.000 | 1.406 | 1.594 | 1.036 | 0.000 | 0.079 | 670 | master=7500000;nodo1=7500000;achliii-HP-ProBook-440-G6=5000000 | master=5750000;nodo1=11250000;achliii-HP-ProBook-440-G6=3000000 | master=29.007;nodo1=17.243;achliii-HP-ProBook-440-G6=30.518 | master=22.193;nodo1=25.533;achliii-HP-ProBook-440-G6=18.167 | ok |
+
+== 2026-12-09 16:34:17 · Comprobar el clúster
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --host master:1,nodo1:1,nodo2:1 -np 3 --map-by node hostname
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+master
+nodo1
+achliii-HP-ProBook-440-G6
+[codigo_salida] 0 · 0.41 s de pared
+
+== 2026-12-09 16:34:23 · MPI E1 · reparto estático
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --host master:3,nodo1:3,nodo2:2 --map-by slot -np 8 build/lab/src/backends/mpi/pp_mpi_estatico --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=master t_computo=43.014135 t_esquema=43.014137 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=master t_computo=42.968398 t_esquema=42.968401 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=master t_computo=43.025259 t_esquema=43.025262 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=nodo1 t_computo=29.333064 t_esquema=29.333067 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=nodo1 t_computo=29.257158 t_esquema=29.257160 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=nodo1 t_computo=29.302842 t_esquema=29.302845 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=achliii-HP-ProBook-440-G6 t_computo=52.207831 t_esquema=52.207832 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=achliii-HP-ProBook-440-G6 t_computo=51.650552 t_esquema=51.650553 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=52.2226
+backend=mpi_estatico hilos=1 semilla=20261015 config_id=0
+n=100000000 k=10612438 p_hat=0.10612438 wilson=[0.10606402887674629, 0.10618476138439206]
+tiempo_s=52.222589585999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] 808 líneas [prog] de --progreso leídas para el relato (no se guardan)
+[codigo_salida] 0 · 52.98 s de pared
+
+== 2026-12-09 16:35:22 · MPI E2 · reparto dinámico
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --host master:3,nodo1:3,nodo2:2 --map-by slot -np 8 build/lab/src/backends/mpi/pp_mpi_dinamico --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=master t_computo=0.000000 t_esquema=44.015976 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=205 n_local=12812500 nodo=master t_computo=43.865075 t_esquema=43.869863 msg_env=206 msg_rec=206 bytes_env=1648 bytes_rec=3296
+[verif] rango=2 bloques=205 n_local=12812500 nodo=master t_computo=43.815251 t_esquema=43.819481 msg_env=206 msg_rec=206 bytes_env=1648 bytes_rec=3296
+[verif] rango=3 bloques=290 n_local=18125000 nodo=nodo1 t_computo=42.486404 t_esquema=42.835701 msg_env=291 msg_rec=291 bytes_env=2328 bytes_rec=4656
+[verif] rango=4 bloques=291 n_local=18187500 nodo=nodo1 t_computo=42.653651 t_esquema=42.992915 msg_env=292 msg_rec=292 bytes_env=2336 bytes_rec=4672
+[verif] rango=5 bloques=291 n_local=18187500 nodo=nodo1 t_computo=42.551491 t_esquema=42.890989 msg_env=292 msg_rec=292 bytes_env=2336 bytes_rec=4672
+[verif] rango=6 bloques=159 n_local=9937500 nodo=achliii-HP-ProBook-440-G6 t_computo=43.885939 t_esquema=44.002322 msg_env=160 msg_rec=160 bytes_env=1280 bytes_rec=2560
+[verif] rango=7 bloques=159 n_local=9937500 nodo=achliii-HP-ProBook-440-G6 t_computo=43.741455 t_esquema=43.861227 msg_env=160 msg_rec=160 bytes_env=1280 bytes_rec=2560
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=44.0167
+backend=mpi_dinamico hilos=1 semilla=20261015 config_id=0
+n=100000000 k=10612438 p_hat=0.10612438 wilson=[0.10606402887674629, 0.10618476138439206]
+tiempo_s=44.016738646999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] 1600 líneas [prog] de --progreso leídas para el relato (no se guardan)
+[codigo_salida] 0 · 44.95 s de pared
+
+== 2026-12-09 16:36:13 · MPI E1 · reparto estático
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --host master:3,nodo1:3,nodo2:2 --map-by slot -np 8 build/lab/src/backends/mpi/pp_mpi_estatico --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=master t_computo=42.894656 t_esquema=42.894658 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=master t_computo=42.791507 t_esquema=42.791509 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=master t_computo=42.911250 t_esquema=42.911253 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=nodo1 t_computo=27.248035 t_esquema=27.248037 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=nodo1 t_computo=27.205945 t_esquema=27.205948 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=nodo1 t_computo=27.265894 t_esquema=27.265897 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=achliii-HP-ProBook-440-G6 t_computo=55.927730 t_esquema=55.927731 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=achliii-HP-ProBook-440-G6 t_computo=55.383461 t_esquema=55.383463 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=55.9307
+backend=mpi_estatico hilos=1 semilla=20261015 config_id=0
+n=100000000 k=10612438 p_hat=0.10612438 wilson=[0.10606402887674629, 0.10618476138439206]
+tiempo_s=55.930732788999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] 808 líneas [prog] de --progreso leídas para el relato (no se guardan)
+[codigo_salida] 0 · 56.72 s de pared
+
+== 2026-12-09 16:37:10 · MPI E2 · reparto dinámico
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --host master:3,nodo1:3,nodo2:2 --map-by slot -np 8 build/lab/src/backends/mpi/pp_mpi_dinamico --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=master t_computo=0.000000 t_esquema=43.748970 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=204 n_local=12750000 nodo=master t_computo=43.641270 t_esquema=43.646051 msg_env=205 msg_rec=205 bytes_env=1640 bytes_rec=3280
+[verif] rango=2 bloques=205 n_local=12812500 nodo=master t_computo=43.626735 t_esquema=43.630707 msg_env=206 msg_rec=206 bytes_env=1648 bytes_rec=3296
+[verif] rango=3 bloques=295 n_local=18437500 nodo=nodo1 t_computo=39.868913 t_esquema=40.202018 msg_env=296 msg_rec=296 bytes_env=2368 bytes_rec=4736
+[verif] rango=4 bloques=295 n_local=18437500 nodo=nodo1 t_computo=39.926635 t_esquema=40.257661 msg_env=296 msg_rec=296 bytes_env=2368 bytes_rec=4736
+[verif] rango=5 bloques=295 n_local=18437500 nodo=nodo1 t_computo=39.916032 t_esquema=40.256823 msg_env=296 msg_rec=296 bytes_env=2368 bytes_rec=4736
+[verif] rango=6 bloques=154 n_local=9625000 nodo=achliii-HP-ProBook-440-G6 t_computo=43.628088 t_esquema=43.746816 msg_env=155 msg_rec=155 bytes_env=1240 bytes_rec=2480
+[verif] rango=7 bloques=152 n_local=9500000 nodo=achliii-HP-ProBook-440-G6 t_computo=43.425294 t_esquema=43.544596 msg_env=153 msg_rec=153 bytes_env=1224 bytes_rec=2448
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=43.7498
+backend=mpi_dinamico hilos=1 semilla=20261015 config_id=0
+n=100000000 k=10612438 p_hat=0.10612438 wilson=[0.10606402887674629, 0.10618476138439206]
+tiempo_s=43.749780929000003 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] 1600 líneas [prog] de --progreso leídas para el relato (no se guardan)
+[codigo_salida] 0 · 44.70 s de pared
+
+== 2026-12-09 16:38:07 · Tres niveles · MPI + OpenMP + GPU
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --bind-to none --map-by slot -np 3 --host master:3 build/lab-gpu/src/backends/tres_niveles/pp_mpi_omp_cuda --hilos 6 --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso : -np 1 --host nodo1:1 build/lab-gpu/src/backends/tres_niveles/pp_mpi_omp_cuda --hilos 24 --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso : -np 1 --host nodo2:1 build/lab-gpu/src/backends/tres_niveles/pp_mpi_omp_cuda --hilos 4 --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[ext3] rango=0 nodo=master local=0 rol=maestro
+[ext3] rango=1 nodo=master local=1 rol=gpu dispositivo=0 gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU;cc=8.6;sm=20;cuda_rt=13.0;driver=13.0
+[ext3] rango=2 nodo=master local=2 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] rango=3 nodo=nodo1 local=0 rol=cpu motivo=cudaGetDeviceCount: CUDA driver version is insufficient for CUDA runtime version
+[ext3] rango=4 nodo=achliii-HP-ProBook-440-G6 local=0 rol=cpu motivo=cudaGetDeviceCount: CUDA driver version is insufficient for CUDA runtime version
+[ext3] procesos=5 nodos=3 trabajadores_gpu=1 trabajadores_cpu=3 cuda_compilado=1
+[gpu] rango=1 dispositivo=0 bloques_cola=373 n_local=23312500 grilla=40x256 lanzamientos=373 gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU;cc=8.6;sm=20;cuda_rt=13.0;driver=13.0
+[ext3] trabajadores=4 stop_recibidos=4 bloques_maestro=1600 bloques_trabajadores=1600 stop_por_trabajador=OK
+[verif] backend=mpi_omp_cuda procesos=5 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] tres_niveles procesos=5 trabajadores_gpu=1 hilos_por_trabajador_cpu=24 schedule=dynamic:1 OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 bloques=1600 hilos=1 n_local=0 nodo=master t_computo=0.000000 t_esquema=12.324089 msg_env=1604 msg_rec=1604 bytes_env=25664 bytes_rec=12832
+[verif] rango=1 bloques=373 hilos=1 n_local=23312500 nodo=master t_computo=12.291509 t_esquema=12.302557 msg_env=374 msg_rec=374 bytes_env=2992 bytes_rec=5984
+[verif] rango=2 bloques=252 hilos=6 n_local=15750000 nodo=master t_computo=12.318170 t_esquema=12.324088 msg_env=253 msg_rec=253 bytes_env=2024 bytes_rec=4048
+[verif] rango=3 bloques=815 hilos=24 n_local=50937500 nodo=nodo1 t_computo=10.936958 t_esquema=11.844129 msg_env=816 msg_rec=816 bytes_env=6528 bytes_rec=13056
+[verif] rango=4 bloques=160 hilos=4 n_local=10000000 nodo=achliii-HP-ProBook-440-G6 t_computo=12.211209 t_esquema=12.315653 msg_env=161 msg_rec=161 bytes_env=1288 bytes_rec=2576
+[verif] comunicacion msg_esquema=3208 bytes_esquema=38496 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=12.3241
+backend=mpi_omp_cuda hilos=24 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000000 k=10612438 p_hat=0.10612438 wilson=[0.10606402887674629, 0.10618476138439206]
+tiempo_s=12.324111323 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] 12364 líneas [prog] de --progreso leídas para el relato (no se guardan)
+[codigo_salida] 0 · 13.38 s de pared
+
+== 2026-12-09 16:38:47 · Híbrido · MPI + OpenMP
+$ mpirun -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT --bind-to none -np 1 --host master:1 build/lab/src/backends/hybrid/pp_hibrido --hilos 8 --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso : -np 1 --host nodo1:1 build/lab/src/backends/hybrid/pp_hibrido --hilos 24 --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso : -np 1 --host nodo2:1 build/lab/src/backends/hybrid/pp_hibrido --hilos 4 --n 100000000 --config config/sintetico.yaml --semilla 20261015 --progreso
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=hibrido procesos=3 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=8 nucleos_totales=24 schedule=dynamic:1 OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=33333334 hilos=8 n_local=33333334 nodo=master t_computo=19.267249 t_esquema=19.267259 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=33333334 fin=66666667 hilos=24 n_local=33333333 nodo=nodo1 t_computo=5.241158 t_esquema=5.242729 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=66666667 fin=100000000 hilos=4 n_local=33333333 nodo=achliii-HP-ProBook-440-G6 t_computo=43.865230 t_esquema=43.865237 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=43.8692
+backend=hibrido hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000000 k=10612438 p_hat=0.10612438 wilson=[0.10606402887674629, 0.10618476138439206]
+tiempo_s=43.869239121 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] 303 líneas [prog] de --progreso leídas para el relato (no se guardan)
+[codigo_salida] 0 · 44.77 s de pared
+
+== 2026-12-09 16:39:55 · Carrera en master · mismo N, uno tras otro · Serial
+$ build/lab/src/backends/serial/pp_serial --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida /tmp/pp_panel_618agtyb/Serial_0.csv
+backend=serial hilos=1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=31.541279754000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=31.5413
+[codigo_salida] 0 · 31.54 s de pared
+
+== 2026-12-09 16:40:26 · Carrera en master · mismo N, uno tras otro · OpenMP
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida /tmp/pp_panel_618agtyb/OpenMP_0.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=5.8388153459999996 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=5.8388
+[codigo_salida] 0 · 5.84 s de pared
+
+== 2026-12-09 16:40:32 · Carrera en master · mismo N, uno tras otro · MPI E1 estático
+$ OMP_NUM_THREADS=1 mpirun --oversubscribe --bind-to none -x OMP_NUM_THREADS -x PP_COMMIT -np 8 build/lab/src/backends/mpi/pp_mpi_estatico --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida '/tmp/pp_panel_618agtyb/MPI_E1_estático_0.csv'
+[verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=5.762305 t_esquema=5.762308 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=5.787310 t_esquema=5.787312 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=6.006763 t_esquema=6.006765 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=5.689007 t_esquema=5.689008 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=5.708259 t_esquema=5.708261 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=5.665778 t_esquema=5.665780 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=master t_computo=5.923611 t_esquema=5.923613 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=master t_computo=5.702350 t_esquema=5.702352 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=6.00695
+backend=mpi_estatico hilos=1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=6.0069470889999996 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=6.0069
+[codigo_salida] 0 · 6.60 s de pared
+
+== 2026-12-09 16:40:39 · Carrera en master · mismo N, uno tras otro · MPI E2 dinámico
+$ OMP_NUM_THREADS=1 mpirun --oversubscribe --bind-to none -x OMP_NUM_THREADS -x PP_COMMIT -np 8 build/lab/src/backends/mpi/pp_mpi_dinamico --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida '/tmp/pp_panel_618agtyb/MPI_E2_dinámico_0.csv'
+[verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=master t_computo=0.000000 t_esquema=6.811958 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=23 n_local=1437500 nodo=master t_computo=6.690835 t_esquema=6.691403 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=2 bloques=22 n_local=1375000 nodo=master t_computo=6.661645 t_esquema=6.662308 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=3 bloques=23 n_local=1437500 nodo=master t_computo=6.811115 t_esquema=6.811935 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=master t_computo=6.547795 t_esquema=6.548431 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=23 n_local=1437500 nodo=master t_computo=6.680883 t_esquema=6.682051 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=6 bloques=23 n_local=1437500 nodo=master t_computo=6.565736 t_esquema=6.566347 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=23 n_local=1437500 nodo=master t_computo=6.619512 t_esquema=6.620087 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=6.81206
+backend=mpi_dinamico hilos=1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=6.8120604370000004 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=6.8121
+[codigo_salida] 0 · 7.39 s de pared
+
+== 2026-12-09 16:40:46 · Carrera en master · mismo N, uno tras otro · Híbrido
+$ OMP_PROC_BIND=false OMP_PLACES=cores mpirun --oversubscribe --bind-to none -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT -np 4 build/lab/src/backends/hybrid/pp_hibrido --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida '/tmp/pp_panel_618agtyb/Híbrido_0.csv' --hilos 2
+[verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=dynamic:1 OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=master t_computo=5.901920 t_esquema=5.901927 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=master t_computo=5.983761 t_esquema=5.983765 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=master t_computo=5.981327 t_esquema=5.981332 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=master t_computo=5.848312 t_esquema=5.848317 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=5.98384
+backend=hibrido hilos=2 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=5.9838436379999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=5.9838
+[codigo_salida] 0 · 6.44 s de pared
+
+== 2026-12-09 16:41:15 · Afinidad del híbrido · 4 procesos × 2 hilos · close · el error
+$ OMP_PROC_BIND=close OMP_PLACES=cores mpirun --oversubscribe --bind-to none -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT -np 4 build/lab/src/backends/hybrid/pp_hibrido --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida /tmp/pp_panel_618agtyb/close_el_error_5.csv --hilos 2
+[verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=dynamic:1 OMP_PROC_BIND=close OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=master t_computo=9.106688 t_esquema=9.106694 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=master t_computo=9.085762 t_esquema=9.085768 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=master t_computo=8.907839 t_esquema=8.915904 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=master t_computo=9.267994 t_esquema=9.268012 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=9.28791
+backend=hibrido hilos=2 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=9.2879133019999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=9.2879
+[codigo_salida] 0 · 9.76 s de pared
+
+== 2026-12-09 16:41:25 · Afinidad del híbrido · 4 procesos × 2 hilos · false · corregido
+$ OMP_PROC_BIND=false OMP_PLACES=cores mpirun --oversubscribe --bind-to none -x OMP_PROC_BIND -x OMP_PLACES -x PP_COMMIT -np 4 build/lab/src/backends/hybrid/pp_hibrido --config config/sintetico.yaml --n 10000000 --semilla 20261015 --salida /tmp/pp_panel_618agtyb/false_corregido_5.csv --hilos 2
+[verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=dynamic:1 OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=master t_computo=5.786675 t_esquema=5.786680 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=master t_computo=5.943527 t_esquema=5.943534 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=master t_computo=5.694924 t_esquema=5.694930 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=master t_computo=5.655128 t_esquema=5.655137 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=5.94363
+backend=hibrido hilos=2 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=1060442 p_hat=0.10604420000000001 wilson=[0.10585352002826773, 0.1062351826446126]
+tiempo_s=5.9436334469999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+[panel] k=1060442 p=0.106044 huella=fe909405fb53 tiempo_s=5.9436
+[codigo_salida] 0 · 6.39 s de pared
+
+== 2026-12-09 16:42:10 · Riesgo · piura_bernal_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_7.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=8
+n=1000000 k=228323 p_hat=0.228323 wilson=[0.22750134606024347, 0.2291467412037545]
+tiempo_s=0.36359503399999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=228323 p=0.228323 huella=eccdaed4bc1f tiempo_s=0.3636
+[codigo_salida] 0 · 0.37 s de pared
+
+== 2026-12-09 16:42:53 · Riesgo · lima_chosica_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/lima_chosica_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_8.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=3
+n=1000000 k=0 p_hat=0 wilson=[0, 3.8414440639449419e-06]
+tiempo_s=0.29633035299999999 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=0 p=0.000000 huella=8cb6605cee82 tiempo_s=0.2963
+[codigo_salida] 0 · 0.30 s de pared
+
+== 2026-12-09 16:42:57 · Riesgo · piura_bernal_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_9.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=8
+n=1000000 k=228323 p_hat=0.228323 wilson=[0.22750134606024347, 0.2291467412037545]
+tiempo_s=0.36212782300000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=228323 p=0.228323 huella=eccdaed4bc1f tiempo_s=0.3621
+[codigo_salida] 0 · 0.37 s de pared
+
+== 2026-12-09 16:43:00 · Riesgo · piura_bernal_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_10.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=9
+n=1000000 k=3323 p_hat=0.003323 wilson=[0.0032120968739698581, 0.0034377190398568384]
+tiempo_s=0.28826349499999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=3323 p=0.003323 huella=c4358f92c54f tiempo_s=0.2883
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:43:04 · Riesgo · piura_bernal_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_11.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=8
+n=1000000 k=228323 p_hat=0.228323 wilson=[0.22750134606024347, 0.2291467412037545]
+tiempo_s=0.36019464299999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=228323 p=0.228323 huella=eccdaed4bc1f tiempo_s=0.3602
+[codigo_salida] 0 · 0.36 s de pared
+
+== 2026-12-09 16:43:06 · Convergencia · C = 6 · U = 50 mm · N 1k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1k_12.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000 k=230 p_hat=0.23000000000000001 wilson=[0.20497969372023053, 0.25708675586196927]
+tiempo_s=0.00075920000000000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=230 p=0.230000 huella=7b20b6e6b844 tiempo_s=0.0008
+[codigo_salida] 0 · 0.00 s de pared
+
+== 2026-12-09 16:43:06 · Convergencia · C = 6 · U = 50 mm · N 10k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 10000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10k_12.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000 k=2299 p_hat=0.22989999999999999 wilson=[0.22175774141920396, 0.23824969450063549]
+tiempo_s=0.0042086390000000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=2299 p=0.229900 huella=eb3532082c77 tiempo_s=0.0042
+[codigo_salida] 0 · 0.01 s de pared
+
+== 2026-12-09 16:43:06 · Convergencia · C = 6 · U = 50 mm · N 100k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 100000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_100k_12.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000 k=22892 p_hat=0.22892000000000001 wilson=[0.22632645002043442, 0.23153437603268365]
+tiempo_s=0.035499026000000003 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=22892 p=0.228920 huella=2e1a00f09c65 tiempo_s=0.0355
+[codigo_salida] 0 · 0.04 s de pared
+
+== 2026-12-09 16:43:06 · Convergencia · C = 6 · U = 50 mm · N 1M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1M_12.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=227702 p_hat=0.22770199999999999 wilson=[0.22688113749026745, 0.22852495454480404]
+tiempo_s=0.36224698100000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=227702 p=0.227702 huella=a68154ffb843 tiempo_s=0.3622
+[codigo_salida] 0 · 0.36 s de pared
+
+== 2026-12-09 16:43:07 · Convergencia · C = 6 · U = 50 mm · N 10M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 10000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10M_12.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=2275242 p_hat=0.22752420000000001 wilson=[0.22726446570267517, 0.22778414363815752]
+tiempo_s=3.653327999 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=2275242 p=0.227524 huella=2dfd60d9b09c tiempo_s=3.6533
+[codigo_salida] 0 · 3.66 s de pared
+
+== 2026-12-09 16:43:29 · Riesgo · piura_bernal_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_17.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=9
+n=1000000 k=3323 p_hat=0.003323 wilson=[0.0032120968739698581, 0.0034377190398568384]
+tiempo_s=0.28581930500000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=3323 p=0.003323 huella=c4358f92c54f tiempo_s=0.2858
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:43:31 · Convergencia · C = 6 · U = 50 mm · N 1k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 1000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1k_18.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000 k=4 p_hat=0.0040000000000000001 wilson=[0.0015565881404084308, 0.010239556277262253]
+tiempo_s=0.00091999900000000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=4 p=0.004000 huella=9a97ffec352f tiempo_s=0.0009
+[codigo_salida] 0 · 0.00 s de pared
+
+== 2026-12-09 16:43:31 · Convergencia · C = 6 · U = 50 mm · N 10k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 10000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10k_18.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000 k=40 p_hat=0.0040000000000000001 wilson=[0.0029390137377315441, 0.0054419126459796388]
+tiempo_s=0.002899862 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=40 p=0.004000 huella=c963f3a0e1cc tiempo_s=0.0029
+[codigo_salida] 0 · 0.00 s de pared
+
+== 2026-12-09 16:43:31 · Convergencia · C = 6 · U = 50 mm · N 100k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 100000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_100k_18.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000 k=345 p_hat=0.0034499999999999999 wilson=[0.0031051621667238698, 0.0038329858953823469]
+tiempo_s=0.029086565000000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=345 p=0.003450 huella=1cdba2f13309 tiempo_s=0.0291
+[codigo_salida] 0 · 0.03 s de pared
+
+== 2026-12-09 16:43:31 · Convergencia · C = 6 · U = 50 mm · N 1M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 1000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1M_18.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=3292 p_hat=0.0032919999999999998 wilson=[0.0031816225298710228, 0.0034061936221252052]
+tiempo_s=0.28842581099999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=3292 p=0.003292 huella=51ff34d53642 tiempo_s=0.2884
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:43:32 · Convergencia · C = 6 · U = 50 mm · N 10M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 10000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10M_18.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=33010 p_hat=0.0033010000000000001 wilson=[0.0032656392142151628, 0.0033367423953891999]
+tiempo_s=2.8526573270000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=33010 p=0.003301 huella=68005aa301ef tiempo_s=2.8527
+[codigo_salida] 0 · 2.86 s de pared
+
+== 2026-12-09 16:43:40 · Riesgo · piura_bernal_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_23.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=8
+n=1000000 k=228323 p_hat=0.228323 wilson=[0.22750134606024347, 0.2291467412037545]
+tiempo_s=0.35945326100000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=228323 p=0.228323 huella=eccdaed4bc1f tiempo_s=0.3595
+[codigo_salida] 0 · 0.36 s de pared
+
+== 2026-12-09 16:43:41 · Riesgo · lima_chosica_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/lima_chosica_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_24.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=3
+n=1000000 k=0 p_hat=0 wilson=[0, 3.8414440639449419e-06]
+tiempo_s=0.294038998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=0 p=0.000000 huella=8cb6605cee82 tiempo_s=0.2940
+[codigo_salida] 0 · 0.30 s de pared
+
+== 2026-12-09 16:43:43 · Riesgo · piura_bernal_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_25.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=8
+n=1000000 k=228323 p_hat=0.228323 wilson=[0.22750134606024347, 0.2291467412037545]
+tiempo_s=0.36233461500000003 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=228323 p=0.228323 huella=eccdaed4bc1f tiempo_s=0.3623
+[codigo_salida] 0 · 0.36 s de pared
+
+== 2026-12-09 16:43:45 · Riesgo · piura_bernal_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_bernal_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_26.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=9
+n=1000000 k=3323 p_hat=0.003323 wilson=[0.0032120968739698581, 0.0034377190398568384]
+tiempo_s=0.28822594099999999 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=3323 p=0.003323 huella=c4358f92c54f tiempo_s=0.2882
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:43:45 · Riesgo · piura_miraflores_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_27.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=496282 p_hat=0.496282 wilson=[0.49530206126632148, 0.49726196729865668]
+tiempo_s=0.45515371700000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=496282 p=0.496282 huella=a7effb29832a tiempo_s=0.4552
+[codigo_salida] 0 · 0.46 s de pared
+
+== 2026-12-09 16:43:48 · Convergencia · C = 6 · U = 50 mm · N 1k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 1000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1k_28.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000 k=515 p_hat=0.51500000000000001 wilson=[0.48402606751640331, 0.54585912972903017]
+tiempo_s=0.003498138 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=515 p=0.515000 huella=cab692d3d413 tiempo_s=0.0035
+[codigo_salida] 0 · 0.01 s de pared
+
+== 2026-12-09 16:43:48 · Convergencia · C = 6 · U = 50 mm · N 10k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 10000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10k_28.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000 k=5009 p_hat=0.50090000000000001 wilson=[0.49110173208344887, 0.51069757671948401]
+tiempo_s=0.0070849019999999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=5009 p=0.500900 huella=0d647721a07f tiempo_s=0.0071
+[codigo_salida] 0 · 0.01 s de pared
+
+== 2026-12-09 16:43:48 · Convergencia · C = 6 · U = 50 mm · N 100k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 100000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_100k_28.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000 k=49390 p_hat=0.49390000000000001 wilson=[0.49080154930070097, 0.49699891933927265]
+tiempo_s=0.044723433 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=49390 p=0.493900 huella=3bd4fadc07d8 tiempo_s=0.0447
+[codigo_salida] 0 · 0.05 s de pared
+
+== 2026-12-09 16:43:48 · Convergencia · C = 6 · U = 50 mm · N 1M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 1000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1M_28.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=496282 p_hat=0.496282 wilson=[0.49530206126632148, 0.49726196729865668]
+tiempo_s=0.46268563699999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=496282 p=0.496282 huella=a7effb29832a tiempo_s=0.4627
+[codigo_salida] 0 · 0.46 s de pared
+
+== 2026-12-09 16:43:49 · Convergencia · C = 6 · U = 50 mm · N 10M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 10000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10M_28.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=4971881 p_hat=0.49718810000000002 wilson=[0.49687820852416997, 0.49749799363618896]
+tiempo_s=4.5627374070000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=4971881 p=0.497188 huella=932f8bbc7d5e tiempo_s=4.5627
+[codigo_salida] 0 · 4.57 s de pared
+
+== 2026-12-09 16:43:55 · Riesgo · piura_miraflores_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_33.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=1
+n=1000000 k=32075 p_hat=0.032074999999999999 wilson=[0.031731449205091612, 0.032422145810335638]
+tiempo_s=0.287204352 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=32075 p=0.032075 huella=c175542cea00 tiempo_s=0.2872
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:43:58 · Convergencia · C = 6 · U = 50 mm · N 1k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 1000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1k_34.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000 k=34 p_hat=0.034000000000000002 wilson=[0.024431348663226313, 0.04713519024531107]
+tiempo_s=0.0037368660000000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=34 p=0.034000 huella=fedcc5dcd7d9 tiempo_s=0.0037
+[codigo_salida] 0 · 0.01 s de pared
+
+== 2026-12-09 16:43:58 · Convergencia · C = 6 · U = 50 mm · N 10k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 10000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10k_34.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000 k=318 p_hat=0.031800000000000002 wilson=[0.02853665611788668, 0.035422919956414875]
+tiempo_s=0.0033086639999999998 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=318 p=0.031800 huella=f9ed16cf837c tiempo_s=0.0033
+[codigo_salida] 0 · 0.00 s de pared
+
+== 2026-12-09 16:43:58 · Convergencia · C = 6 · U = 50 mm · N 100k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 100000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_100k_34.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000 k=3218 p_hat=0.03218 wilson=[0.03110404258738059, 0.033291898257276617]
+tiempo_s=0.028114113 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=3218 p=0.032180 huella=c87c5cbacc89 tiempo_s=0.0281
+[codigo_salida] 0 · 0.03 s de pared
+
+== 2026-12-09 16:43:58 · Convergencia · C = 6 · U = 50 mm · N 1M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 1000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1M_34.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=32137 p_hat=0.032136999999999999 wilson=[0.031793126435573804, 0.03248446810351438]
+tiempo_s=0.28771743500000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=32137 p=0.032137 huella=65ce5b18472e tiempo_s=0.2877
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:43:58 · Convergencia · C = 6 · U = 50 mm · N 10M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 10000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10M_34.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=319320 p_hat=0.031932000000000002 wilson=[0.031823207889217484, 0.032041151723433831]
+tiempo_s=2.8757422539999999 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=319320 p=0.031932 huella=7f22a84ca0aa tiempo_s=2.8757
+[codigo_salida] 0 · 2.88 s de pared
+
+== 2026-12-09 16:44:06 · Riesgo · piura_miraflores_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_39.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=496282 p_hat=0.496282 wilson=[0.49530206126632148, 0.49726196729865668]
+tiempo_s=0.45870206200000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=496282 p=0.496282 huella=a7effb29832a tiempo_s=0.4587
+[codigo_salida] 0 · 0.46 s de pared
+
+== 2026-12-09 16:44:08 · Riesgo · piura_miraflores_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/piura_miraflores_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_40.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=1
+n=1000000 k=32075 p_hat=0.032074999999999999 wilson=[0.031731449205091612, 0.032422145810335638]
+tiempo_s=0.29286356499999999 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=32075 p=0.032075 huella=c175542cea00 tiempo_s=0.2929
+[codigo_salida] 0 · 0.29 s de pared
+
+== 2026-12-09 16:44:08 · Riesgo · sintetico · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/sintetico.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_41.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=106165 p_hat=0.106165 wilson=[0.10556274782980264, 0.10677027796044321]
+tiempo_s=0.57483702599999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=106165 p=0.106165 huella=ed0306fa0368 tiempo_s=0.5748
+[codigo_salida] 0 · 0.58 s de pared
+
+== 2026-12-09 16:44:09 · Riesgo · tumbes_eltigre_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_42.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=6
+n=1000000 k=602500 p_hat=0.60250000000000004 wilson=[0.60154043890510034, 0.60345877359886668]
+tiempo_s=0.85652983000000005 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=602500 p=0.602500 huella=aee3f13f7ff0 tiempo_s=0.8565
+[codigo_salida] 0 · 0.86 s de pared
+
+== 2026-12-09 16:44:11 · Riesgo · tumbes_eltigre_normal · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_normal.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_43.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=7
+n=1000000 k=304574 p_hat=0.30457400000000001 wilson=[0.30367272424704717, 0.3054767771890482]
+tiempo_s=0.65037790100000004 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=304574 p=0.304574 huella=d1049d184cba tiempo_s=0.6504
+[codigo_salida] 0 · 0.65 s de pared
+
+== 2026-12-09 16:44:12 · Riesgo · tumbes_eltigre_el_nino · C = 6 · riesgo
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 1000000 --capacidad 6.0 --salida /tmp/pp_panel_618agtyb/riesgo_44.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=6
+n=1000000 k=602500 p_hat=0.60250000000000004 wilson=[0.60154043890510034, 0.60345877359886668]
+tiempo_s=0.856970805 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=602500 p=0.602500 huella=aee3f13f7ff0 tiempo_s=0.8570
+[codigo_salida] 0 · 0.86 s de pared
+
+== 2026-12-09 16:44:15 · Convergencia · C = 6 · U = 50 mm · N 1k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 1000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1k_45.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000 k=595 p_hat=0.59499999999999997 wilson=[0.56426730766133681, 0.62500560822640761]
+tiempo_s=0.0024085930000000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=595 p=0.595000 huella=e83425cd0107 tiempo_s=0.0024
+[codigo_salida] 0 · 0.00 s de pared
+
+== 2026-12-09 16:44:15 · Convergencia · C = 6 · U = 50 mm · N 10k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 10000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10k_45.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000 k=6017 p_hat=0.60170000000000001 wilson=[0.59206774847954813, 0.61125414625185626]
+tiempo_s=0.0087204629999999995 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=6017 p=0.601700 huella=d2b27ea29ccd tiempo_s=0.0087
+[codigo_salida] 0 · 0.01 s de pared
+
+== 2026-12-09 16:44:15 · Convergencia · C = 6 · U = 50 mm · N 100k
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 100000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_100k_45.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=100000 k=60176 p_hat=0.60175999999999996 wilson=[0.59872203078307262, 0.60479015138025438]
+tiempo_s=0.087106199999999995 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=60176 p=0.601760 huella=59fbf97f3dde tiempo_s=0.0871
+[codigo_salida] 0 · 0.09 s de pared
+
+== 2026-12-09 16:44:16 · Convergencia · C = 6 · U = 50 mm · N 1M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 1000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_1M_45.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=1000000 k=602457 p_hat=0.60245700000000002 wilson=[0.60149742142227491, 0.60341579141205626]
+tiempo_s=0.84839984000000002 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=602457 p=0.602457 huella=a202e3d92d6a tiempo_s=0.8484
+[codigo_salida] 0 · 0.85 s de pared
+
+== 2026-12-09 16:44:16 · Convergencia · C = 6 · U = 50 mm · N 10M
+$ OMP_PROC_BIND=close OMP_PLACES=cores build/lab/src/backends/openmp/pp_openmp --config config/tumbes_eltigre_el_nino.yaml --n 10000000 --config-id 0 --capacidad 6.0 --umbral 50.0 --salida /tmp/pp_panel_618agtyb/N_10M_45.csv --hilos 8
+backend=openmp hilos=8 schedule=dynamic:1 semilla=20261015 config_id=0
+n=10000000 k=6032660 p_hat=0.60326599999999997 wilson=[0.60296274430835495, 0.60356917635325824]
+tiempo_s=8.5586672440000005 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=close;OMP_PLACES=cores
+[panel] k=6032660 p=0.603266 huella=e012d1d4494b tiempo_s=8.5587
+[codigo_salida] 0 · 8.56 s de pared
