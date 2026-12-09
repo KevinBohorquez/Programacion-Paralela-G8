@@ -81,10 +81,10 @@ class Monitor(threading.Thread):
 
     def run(self):
         while self.vivo:
-            cmd = (["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", self.alias, MONITOR] if self.remoto
+            cmd = (["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", self.alias, MONITOR] if self.remoto
                    else ["bash", "-c", MONITOR])
             try:
-                self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
             except OSError as e:
                 self.ok, self.error = False, str(e)
                 time.sleep(3)
@@ -163,7 +163,7 @@ class MonitorGPU(threading.Thread):
         try:
             self.proc = subprocess.Popen([self.exe, "--query-gpu=name,utilization.gpu,memory.used,memory.total",
                                           "--format=csv,noheader,nounits", "-lms", "500"],
-                                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                                         stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         except OSError:
             self.exe = None
             return
@@ -199,7 +199,7 @@ class Corrida:
         with open(self.log, "a", encoding="utf-8") as f:
             f.write(f"\n== {datetime.datetime.now():%F %T} · {self.titulo}\n$ {texto}\n")
             try:
-                self.proc = subprocess.Popen(self.cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                self.proc = subprocess.Popen(self.cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                              env=self.env, cwd=RAIZ)
                 for linea in self.proc.stdout:
                     self.lineas.append(linea.rstrip("\n"))
@@ -274,7 +274,7 @@ class Serie:
                 f.write(f"\n== {datetime.datetime.now():%F %T} · {self.titulo} · {p['etiqueta']}\n"
                         f"$ {entorno}{shlex.join(p['cmd'])}\n")
                 try:
-                    self.proc = subprocess.Popen(p["cmd"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                    self.proc = subprocess.Popen(p["cmd"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                                  env=p["env"], cwd=RAIZ)
                     for linea in self.proc.stdout:
                         self.lineas.append(linea.rstrip("\n"))
@@ -1443,7 +1443,7 @@ def leer_resumenes(carpeta):
 
 def git_commit():
     try:
-        return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=RAIZ, capture_output=True, text=True,
+        return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=RAIZ, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                               timeout=5).stdout.strip() or "desconocido"
     except (OSError, subprocess.TimeoutExpired):
         return "desconocido"
