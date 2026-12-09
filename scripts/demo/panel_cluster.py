@@ -18,7 +18,7 @@ Prueba en una sola máquina (sin SSH ni --host; los tres recuadros leen la CPU l
     python3 scripts/demo/panel_cluster.py --local --b build/docker/src/backends --g build/docker/src/backends
 
 Teclas: ↑/↓ y Enter, o el número de cada opción · + / − cambia N · p cambia los procesos ·
-k detiene la corrida · l muestra la salida completa · q sale. En «Riesgo»: Tab elige el campo,
+r repite la corrida 1/3/5/10 veces · k detiene la corrida · l muestra la salida completa · q sale. En «Riesgo»: Tab elige el campo,
 ←/→ lo cambia y c corre la convergencia.
 """
 from __future__ import annotations
@@ -50,7 +50,9 @@ N_AFINIDAD = 10_000_000
 N_RIESGO = 1_000_000
 NS_CONV = [1_000, 10_000, 100_000, 1_000_000, 10_000_000]
 CAPS = [2, 4, 5, 6, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]  # mm/día (X6)
-NS = [5_000_000, 10_000_000, 20_000_000, 50_000_000, 100_000_000]
+NS = [5_000_000, 10_000_000, 20_000_000, 50_000_000, 100_000_000, 200_000_000, 500_000_000]
+REPS = [1, 3, 5, 10]  # repeticiones seguidas de una corrida del clúster (tecla r)
+PAUSA_REP = 8  # segundos con el resultado en pantalla antes de la repetición siguiente
 PROCESOS = [4, 8, 16]
 REPARTO_3PC = {2: (1, 0, 1), 4: (2, 1, 1), 8: (3, 3, 2), 16: (6, 6, 4)}  # el de la guía (bloque E)
 SPIN = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
@@ -561,6 +563,7 @@ class Panel:
         self.corrida, self.historial = None, {}
         self.vista = "inicio"  # inicio | corrida | medidos | salida
         self.cola = []
+        self.reps, self.rep, self.rep_clave, self.pausa_hasta = 1, (0, 0), None, 0.0
         self.log = Path(a.log)
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self.t1 = leer_t1(a.t1_csv)
@@ -702,9 +705,11 @@ class Panel:
     TITULOS = {"hostname": "Comprobar el clúster", "e1": "MPI E1 · reparto estático", "e2": "MPI E2 · reparto dinámico",
                "tres": "Tres niveles · MPI + OpenMP + GPU", "hibrido": "Híbrido · MPI + OpenMP"}
 
-    def ejecutar(self, clave):
+    def ejecutar(self, clave, desde_cola=False):
         if self.corrida and self.corrida.activa:
             return
+        if not desde_cola:
+            self.cola, self.pausa_hasta, self.rep, self.rep_clave = [], 0.0, (0, 0), None
         if clave == "medidos":
             self.vista = "medidos"
             return
@@ -720,9 +725,16 @@ class Panel:
             else:
                 self.vista = "corrida"
             return
-        if clave == "e1e2":
-            self.cola = ["e2"]
+        if desde_cola:
+            if clave == self.rep_clave:
+                self.rep = (self.rep[0] + 1, self.rep[1])
+        elif clave == "e1e2":
+            self.cola = ["e2"] + ["e1", "e2"] * (self.reps - 1)
             clave = "e1"
+            self.rep, self.rep_clave = (1, self.reps), "e1"
+        elif clave != "hostname" and self.reps > 1:
+            self.cola = [clave] * (self.reps - 1)
+            self.rep, self.rep_clave = (1, self.reps), clave
         cmd, ocupa = self.construir(clave)
         self.corrida = Corrida(clave, self.TITULOS[clave], cmd, self._env(), self.log, ocupa)
         self.vista = "corrida"
@@ -748,10 +760,13 @@ class Panel:
             if c.rc == 0 and c.res and c.res["tiempo"]:
                 self.historial[c.clave] = c
             if self.cola and c.rc == 0:
-                siguiente = self.cola.pop(0)
-                self.ejecutar(siguiente)
+                if not self.pausa_hasta:  # con 1 repetición, E2 sigue a E1 sin pausa (como antes)
+                    self.pausa_hasta = time.time() + (PAUSA_REP if self.rep[1] > 1 else 0.01)
             else:
-                self.cola = []
+                self.cola, self.pausa_hasta = [], 0.0
+        if self.cola and self.pausa_hasta and time.time() >= self.pausa_hasta and not (c and c.activa):
+            self.pausa_hasta = 0.0
+            self.ejecutar(self.cola.pop(0), desde_cola=True)
 
     # --- dibujo principal
     def dibujar(self, scr, C):
@@ -776,8 +791,15 @@ class Panel:
     def _cabecera(self, L, C):
         L.put(0, 0, " " * L.w, C.sel)
         t = " PP-G8 · Monte Carlo de inundación urbana · clúster heterogéneo "
-        L.put(0, 1, t, C.sel)
-        der = f" N = {corto(self.n)} · {self.p} procesos · commit {self.commit[:7]} · {datetime.datetime.now():%H:%M:%S} "
+        rep = ""
+        if self.rep[1] > 1 and ((self.corrida and self.corrida.activa) or self.cola):
+            rep = f"repetición {self.rep[0]}/{self.rep[1]} · "
+            if self.pausa_hasta:
+                rep += f"sigue en {max(0, int(self.pausa_hasta - time.time()) + 1)} s (k cancela) · "
+        der = f" {rep}N = {corto(self.n)} · {self.p} procesos · commit {self.commit[:7]} · {datetime.datetime.now():%H:%M:%S} "
+        if len(t) + len(der) + 2 > L.w:  # terminal angosta: sin commit ni hora
+            der = f" {rep}N = {corto(self.n)} · {self.p} procesos "
+        L.put(0, 1, t[: max(0, L.w - len(der) - 2)], C.sel)
         L.put(0, L.w - len(der) - 1, der, C.sel)
 
     def _pcs(self, L, C, y, h):
@@ -838,7 +860,7 @@ class Panel:
     def _menu(self, L, C, y, x, h, w):
         caja(L, C, y, x, h, w, "menú")
         activa = self.corrida is not None and self.corrida.activa
-        libre = h - 7
+        libre = h - 8
         nsec = len(self.SECCIONES)
         paso = 2 if libre >= len(self.MENU) * 2 + nsec * 2 else 1  # compacto en terminales bajas
         secciones = libre >= len(self.MENU) * paso + nsec * 2
@@ -857,11 +879,11 @@ class Panel:
             yy += paso
         pista = self.PISTAS.get(self.MENU[self.sel][2], "")
         ytop = yy + 1
-        if pista and ytop + 3 < y + h - 6:
+        if pista and ytop + 3 < y + h - 7:
             L.put(ytop, x + 2, "Qué mirar", C.aviso)
-            for i, linea in enumerate(envolver(pista, w - 5)[: y + h - 7 - ytop]):
+            for i, linea in enumerate(envolver(pista, w - 5)[: y + h - 8 - ytop]):
                 L.put(ytop + 1 + i, x + 3, linea, C.texto)
-        yy = y + h - 6
+        yy = y + h - 7
         L.put(yy, x + 2, "─" * (w - 4), C.borde)
         L.put(yy + 1, x + 2, "N", C.titulo)
         L.put(yy + 1, x + 5, f"{corto(self.n):>5}", C.acento)
@@ -873,6 +895,9 @@ class Panel:
         L.put(yy + 3, x + 2, "v", C.titulo)
         L.put(yy + 3, x + 5, f"{'sí' if self.verificar else 'no':>5}", C.acento)
         L.put(yy + 3, x + 12, "V1 en serie al final  (v)", C.tenue)
+        L.put(yy + 4, x + 2, "r", C.titulo)
+        L.put(yy + 4, x + 5, f"{self.reps:>5}", C.acento)
+        L.put(yy + 4, x + 12, "repeticiones  (r)"[: w - 14], C.tenue)
 
     def _derecha(self, L, C, y, x, h, w):
         if self.vista == "medidos":
@@ -1325,8 +1350,12 @@ class Panel:
         if self.vista == "riesgo" and self._tecla_riesgo(k, activa):
             return True
         if k == ord("k") and activa:
-            self.cola = []
+            self.cola, self.pausa_hasta = [], 0.0
             self.corrida.detener()
+        elif k == ord("k") and self.cola:  # en la pausa entre repeticiones
+            self.cola, self.pausa_hasta = [], 0.0
+        elif k == ord("r") and not activa and not self.cola:
+            self.reps = REPS[(REPS.index(self.reps) + 1) % len(REPS)] if self.reps in REPS else REPS[0]
         elif k == ord("l") and self.corrida:
             self.vista = "corrida" if self.vista == "salida" else "salida"
         elif k in (curses.KEY_UP, ord("w")):
