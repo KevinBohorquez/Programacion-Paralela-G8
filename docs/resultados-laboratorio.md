@@ -111,7 +111,7 @@ Lectura:
 - **E1 reparte con balance casi perfecto.** El desbalance de tiempo de E1 es como máximo de 1,019. Con PC iguales
   no hay heterogeneidad que E2 pueda compensar.
 - La pregunta de T32 sigue abierta: si E2 gana cuando las PC son distintas, se responde con la mitad heterogénea
-  (Tailscale). Este resultado es su punto de comparación.
+  (laptops de Angela, Miguel y Ashley; [cluster-mpi.md §6](cluster-mpi.md)). Este resultado es su punto de comparación.
 
 ## 5. T25 · híbrido MPI + OpenMP entre PC
 
@@ -185,4 +185,4 @@ CTest de CUDA terminó en 83,8 s, pero el archivo no guarda la línea «tests pa
   rechaza la corrida si un trabajador GPU cae a CPU.
 - **No hay log del ensayo de la demo** (`demo_*.log`, T51).
 - **Fuera del laboratorio, como estaba previsto:** el T1 y X1–X3 oficiales (PC de Miguel) y la mitad heterogénea de
-  T32 (Tailscale).
+  T32 (laptops de Angela, Miguel y Ashley).

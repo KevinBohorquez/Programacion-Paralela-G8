@@ -152,7 +152,7 @@ todos. El proyecto implementa varias formas de repartirlas, todas sobre el mismo
 **¿Por qué dos esquemas MPI?**
 - **E1** es simple y casi no se comunica, pero si una PC es más lenta, todas la esperan al final.
 - **E2** se adapta: la PC rápida pide más bloques. A cambio, un proceso (el maestro) no simula y hay más mensajes.
-- La tarea **T32** compara ambos en PC iguales (laboratorio) y en PC distintas (Tailscale).
+- La tarea **T32** compara ambos en PC iguales (laboratorio) y en PC distintas (laptops de Angela, Miguel y Ashley).
 
 ## 6. Validaciones: cómo sabemos que el programa está bien
 
@@ -179,7 +179,7 @@ todos. El proyecto implementa varias formas de repartirlas, todas sobre el mismo
 | **X3** · carga | ¿Cómo crece el tiempo al aumentar N? Se ajusta una recta t = a + b·N: `a` es el costo fijo (arranque, comunicación) y `b` el costo por temporada. | PC de referencia |
 | **X5** · GPU | ¿Cómo escala el kernel CUDA según los bloques e hilos de la GPU? | RTX 4060 |
 | **X8** · CPU frente a GPU | Con el mismo hardware, ¿cuánto aporta la GPU frente a solo CPU, en 1 PC y en 3 PC? | Laboratorio |
-| **T32** · E1 frente a E2 | ¿Cuál reparte mejor con PC iguales y con PC distintas? | Laboratorio (iguales) y Tailscale (distintas) |
+| **T32** · E1 frente a E2 | ¿Cuál reparte mejor con PC iguales y con PC distintas? | Laboratorio (iguales) y laptops de Angela, Miguel y Ashley (distintas) |
 | **T25** · híbrido en clúster | ¿Funciona MPI + OpenMP en PC reales conectadas por red? | Laboratorio |
 
 **Regla importante:** todos los tiempos de una misma comparación deben medirse en la **misma máquina** y con la
@@ -234,8 +234,8 @@ de 8 y 16 hilos por PC. Ver [resultados-laboratorio.md](resultados-laboratorio.m
 | --- | --- |
 | **Imagen Docker `pp-g8`** | Entorno oficial para compilar y probar; trae CMake, g++, Open MPI y Python con sus librerías. Las instrucciones están en [README](../README.md) y [AGENTS.md](../AGENTS.md). |
 | **PC de referencia** (Intel Core Ultra 9 275HX) | T1, X1, X2 y X3 oficiales ([guia-reproduccion.md](guia-reproduccion.md)). |
-| **Clúster del laboratorio** (3 × i9-14900K + NVIDIA T1000, WSL2) | T25, T32 con PC iguales, X8, V2 en la T1000 y la demo. |
-| **Clúster Tailscale** (PC del equipo, distintas entre sí) | T32 con PC distintas. |
+| **Clúster del laboratorio** (3 × i9-14900K + NVIDIA T1000, WSL2) | T25, T32 con PC iguales, X8 y V2 en la T1000. |
+| **Clúster heterogéneo** (laptops de Angela, Miguel y Ashley, distintas entre sí; [cluster-mpi.md §6](cluster-mpi.md)) | T32 con PC distintas y la demo. |
 | **PC con RTX 4060 / RTX 5060** | Desarrollo y validación de CUDA (V2, V8, X5). |
 
 ## 10. Mapa del repositorio

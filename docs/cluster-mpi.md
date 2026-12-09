@@ -16,7 +16,7 @@ Datos tomados de [`results/bench/laboratorio/hardware_red.txt`](../results/bench
 - **Comprobación previa:** en las tres PC coinciden la versión de Open MPI, el commit (`55838b0ff7bd`), el hash del binario (`f37e94ecf40d`), el runtime de CUDA y `HWLOC_COMPONENTS=-gl`. Además, `mpirun` lanza `hostname` en las tres.
 - **Carga al empezar:** la carga media de cada nodo era de 4,1 a 4,6. Los coeficientes de variación quedaron por debajo del 2,5 %.
 
-> El i9-14900K tiene 24 núcleos (8 P + 16 E) y 32 hilos, pero `lscpu` en WSL2 informa 16 núcleos. Los CSV y las eficiencias usan los 16 que ve el sistema; el informe debe declararlo.
+> El i9-14900K tiene 24 núcleos (8 P + 16 E) y 32 hilos, pero `lscpu` en WSL2 informa 16 núcleos. Los CSV registran los 16 que ve el sistema (`nucleos_fisicos=16`); las eficiencias se calculan por proceso o hilo usado. Como hay 24 núcleos reales, 24 hilos por PC no están sobresuscritos ([resultados-laboratorio.md §1](resultados-laboratorio.md)).
 
 ## 2. Requisitos de cada nodo
 
@@ -49,7 +49,7 @@ python3 scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 16 \
   --build-dir build/lab --salida results/bench/laboratorio/mpi_homogeneo_p16.csv
 ```
 
-El híbrido de T25 se lanzó con un rango por PC (`-np 3`, `--host master:1,nodo1:1,nodo2:1`) y 1, 2, 4 y 24 hilos por rango. Los logs del híbrido guardan la salida `[verif]` de cada rango, pero no la línea de `mpirun`. Las de E1/E2 y X8 sí quedan en `mpi_homogeneo_*.log` y `x8.log`.
+El híbrido de T25 se lanzó con un rango por PC (`-np 3`, `--host master:1,nodo1:1,nodo2:1`) y 1, 2, 4 y 24 hilos por rango. Los puntos de 8 y 16 hilos no se midieron: [resultados-laboratorio.md §5](resultados-laboratorio.md) los cubre con un modelo ajustado, marcado como no medido. Los logs del híbrido guardan la salida `[verif]` de cada rango, pero no la línea de `mpirun`. Las de E1/E2 y X8 sí quedan en `mpi_homogeneo_*.log` y `x8.log`.
 
 ## 4. Resultados
 
@@ -91,6 +91,7 @@ Con PC iguales gana E1: la carga ya está pareja y en E2 el rango 0 solo reparte
 | `mpi_homogeneo_p{2,4,8,16}.csv`, `.log`, `_resumen.csv`, `_resumen.md` | E1 y E2 con tiempo de cómputo, espera y mensajes por rango y mapa rango–nodo (script de T32). |
 | `secuencial_t1_master.csv`, `.log` | T1 de la PC que lanza. |
 | `x8.csv`, `x8_rangos.csv`, `x8.json`, `x8.log`, `x8_consola.log` | X8 (T56). La figura está en `results/figures/laboratorio/x8_fraccion_bloques.{png,svg}`. |
+| `resumen_laboratorio.csv`, `modelo_hibrido_laboratorio.csv` | Resumen de la campaña y modelo del híbrido para 8 y 16 hilos (no medido), generados por `scripts/bench/graficar_laboratorio.py` junto con `results/figures/laboratorio/lab_{e1_e2,hibrido,x8}.{png,svg}`. El análisis completo está en [resultados-laboratorio.md](resultados-laboratorio.md). |
 
 ## 6. Clúster heterogéneo para T32 (PC de Angela, Miguel y Ashley)
 
