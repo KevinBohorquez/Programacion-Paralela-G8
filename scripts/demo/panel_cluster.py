@@ -187,14 +187,81 @@ class MonitorGPU(threading.Thread):
 
 # ----------------------------------------------------------------------------- corridas
 class Corrida:
-    def __init__(self, clave, titulo, cmd, env, log, ocupa=None):
+    def __init__(self, clave, titulo, cmd, env, log, ocupa=None, mapa=None, n=0):
         self.clave, self.titulo, self.cmd, self.env, self.log = clave, titulo, cmd, env, log
         self.ocupa = ocupa or {}  # alias -> texto de lo que corre allí
         self.lineas, self.rc, self.fin = [], None, None
         self.inicio = time.time()
         self.proc = None
         self.res = None
+        # Relato en vivo (líneas [prog] de --progreso, que no cambian k ni hist512): PC de cada rango,
+        # bloques que recibió cada rango (E2, tres niveles) y avance de cada tramo (E1, híbrido).
+        self.mapa, self.n = list(mapa or []), n
+        self.bloques, self.tam_bloque, self.avance = collections.Counter(), 0, {}
+        self.eventos = collections.deque(maxlen=60)  # (segundos desde el inicio, texto)
+        self.listas, self.n_prog, self._resumen = set(), 0, 0.0
         threading.Thread(target=self._correr, daemon=True).start()
+
+    def pc(self, r):
+        return self.mapa[r] if 0 <= r < len(self.mapa) else f"rango {r}"
+
+    def _evento(self, texto):
+        self.eventos.append((time.time() - self.inicio, texto))
+
+    def bloques_por_pc(self):
+        acc = {}
+        for r, v in sorted(self.bloques.items()):
+            acc[self.pc(r)] = acc.get(self.pc(r), 0) + v
+        return acc
+
+    def _progreso(self, linea):
+        d = dict(re.findall(r"(\w+)=(\S+)", linea))
+        try:
+            r = int(d.get("rango", "-1"))
+            self.n_prog += 1
+            t = time.time() - self.inicio
+            if "bloque" in d:
+                i0, i1 = (int(v) for v in d["bloque"].split(","))
+                if not self.bloques:
+                    self.tam_bloque = i1 - i0
+                    total = -(-self.n // self.tam_bloque) if self.n and self.tam_bloque else 0
+                    self._evento(f"Master empieza a repartir {total} bloques de {corto(self.tam_bloque)} escenarios: "
+                                 "le da uno a cada rango y otro a quien termina.")
+                self.bloques[r] += 1
+                if self.n and i1 >= self.n:
+                    self._evento(f"Master entregó el último bloque ({sum(self.bloques.values())}); "
+                                 "cada PC termina el que tiene en la mano.")
+                elif t - self._resumen >= 2.0:
+                    self._resumen = t
+                    acc = sorted(self.bloques_por_pc().items(), key=lambda kv: -kv[1])
+                    self._evento(f"Van {sum(self.bloques.values())} bloques entregados: "
+                                 + ", ".join(f"{pc} {v}" for pc, v in acc) + ".")
+            elif "hecho" in d and self.clave in ("e1", "hibrido"):
+                if not self.avance:
+                    cuenta = collections.Counter(self.mapa)
+                    if self.clave == "e1":
+                        self._evento(f"Master partió los {corto(self.n)} escenarios en {len(self.mapa)} tramos fijos de "
+                                     f"{corto(self.n // max(1, len(self.mapa)))}: "
+                                     + ", ".join(f"{pc} {k}" for pc, k in cuenta.items()) + ". Nadie pide más.")
+                    else:
+                        self._evento(f"Cada PC recibió un tramo fijo de {corto(self.n // max(1, len(self.mapa)))} "
+                                     "escenarios y lo reparte entre sus hilos OpenMP.")
+                self.avance[r] = (int(d["hecho"]), int(d["total"]))
+                pc = self.pc(r)
+                mios = [i for i, a in enumerate(self.mapa) if a == pc]
+                if pc in self.listas or not mios or not all(
+                        i in self.avance and self.avance[i][0] >= self.avance[i][1] for i in mios):
+                    return
+                self.listas.add(pc)
+                hecho = sum(self.avance[i][1] for i in mios)
+                faltan = [a for a in dict.fromkeys(self.mapa) if a not in self.listas]
+                if faltan:
+                    self._evento(f"{pc} terminó su parte ({corto(hecho)} escenarios) y se queda esperando, "
+                                 f"sin trabajo, a {' y '.join(faltan)}.")
+                else:
+                    self._evento(f"{pc} terminó al último: recién ahora MPI junta los resultados de todos.")
+        except (ValueError, IndexError):
+            pass
 
     def _correr(self):
         texto = shlex.join(self.cmd)
@@ -204,6 +271,9 @@ class Corrida:
                 self.proc = subprocess.Popen(self.cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                              env=self.env, cwd=RAIZ)
                 for linea in self.proc.stdout:
+                    if linea.startswith("[prog] "):  # avance para el relato; no va al log
+                        self._progreso(linea)
+                        continue
                     self.lineas.append(linea.rstrip("\n"))
                     f.write(linea)
                     f.flush()
@@ -211,6 +281,8 @@ class Corrida:
             except OSError as e:
                 self.lineas.append(f"ERROR: {e}")
                 self.rc = 127
+            if self.n_prog:
+                f.write(f"[panel] {self.n_prog} líneas [prog] de --progreso leídas para el relato (no se guardan)\n")
             f.write(f"[codigo_salida] {self.rc} · {time.time() - self.inicio:.2f} s de pared\n")
         self.res = analizar(self.lineas)
         self.fin = time.time()
@@ -563,7 +635,8 @@ class Panel:
         self.corrida, self.historial = None, {}
         self.vista = "inicio"  # inicio | corrida | medidos | salida
         self.cola = []
-        self.reps, self.rep, self.rep_clave, self.pausa_hasta = 1, (0, 0), None, 0.0
+        self.reps, self.rep, self.rep_clave, self.pausa_hasta = a.repeticiones, (0, 0), None, 0.0
+        self.relato = not a.sin_relato
         self.log = Path(a.log)
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self.t1 = leer_t1(a.t1_csv)
@@ -607,6 +680,8 @@ class Panel:
     def construir(self, clave):
         b, g, cfg = self.a.b, self.a.g, self.a.config
         comun = ["--config", cfg, "--semilla", str(self.a.semilla)] + (["--verificar"] if self.verificar else [])
+        if self.relato:
+            comun.append("--progreso")  # solo agrega líneas [prog] en stderr; k e hist512 no cambian
         mpi = self._mpirun()
         if clave == "hostname":
             if self.a.local:
@@ -736,8 +811,22 @@ class Panel:
             self.cola = [clave] * (self.reps - 1)
             self.rep, self.rep_clave = (1, self.reps), clave
         cmd, ocupa = self.construir(clave)
-        self.corrida = Corrida(clave, self.TITULOS[clave], cmd, self._env(), self.log, ocupa)
+        n = int(cmd[cmd.index("--n") + 1]) if "--n" in cmd else 0
+        self.corrida = Corrida(clave, self.TITULOS[clave], cmd, self._env(), self.log, ocupa, self._mapa(clave), n)
         self.vista = "corrida"
+
+    def _mapa(self, clave):
+        """PC de cada rango, en el orden en que mpirun los coloca (--host h:k --map-by slot).
+
+        En --local todo corre en esta PC; el relato usa igual el reparto de las 3 PC para poder ensayar."""
+        a0 = self.alias[0]
+        if clave in ("e1", "e2"):
+            return [h for h, k in zip(self.alias, self._reparto(self.p)) for _ in range(k)]
+        if clave == "tres":
+            return [a0] * 3 if self.a.local else [a0, f"la GPU de {a0}", a0] + self.alias[1:]
+        if clave == "hibrido":
+            return list(self.alias)
+        return []
 
     def tick(self):
         c = self.corrida
@@ -1154,21 +1243,59 @@ class Panel:
         t = time.time() - c.inicio
         L.put(y + 2, x + 3, f"{SPIN[int(t * 10) % len(SPIN)]}  calculando…  {t:6.1f} s", C.aviso)
         cmd = shlex.join(c.cmd)
-        fila = y + 4
-        for trozo in [cmd[i:i + w - 8] for i in range(0, len(cmd), w - 8)][:4]:
-            L.put(fila, x + 3, trozo, C.tenue)
-            fila += 1
-        fila += 1
-        L.put(fila, x + 3, "Mira arriba cómo se llenan los núcleos de cada PC:", C.texto)
-        for i, m in enumerate(self.monitores):
-            fila += 1
-            L.put(fila, x + 5, f"{m.alias:<8}", C.pc[i % 4])
-            barra(L, fila, x + 14, max(10, w - 30), m.total, C.nivel(m.total), C.tenue)
-            L.put(fila, x + 14 + max(10, w - 30) + 1, f"{m.total * 100:4.0f}%", C.nivel(m.total))
+        L.put(y + 3, x + 3, cmd if len(cmd) <= w - 6 else cmd[: w - 7] + "…", C.tenue)
+        fila = y + 5
+        ancho = max(10, w - 46)
+        if c.bloques or c.avance:
+            L.put(fila, x + 3, "Trabajo de cada PC, en vivo" + (" (simulado en esta PC)" if self.a.local else ""),
+                  C.texto)
+            for pc, frac, texto in self._vivo(c):
+                fila += 1
+                k = self.alias.index(pc) if pc in self.alias else (0 if "GPU" in pc else -1)
+                col = C.pc[k % 4] if k >= 0 else C.texto
+                L.put(fila, x + 5, f"{pc[:14]:<14}", col)
+                barra(L, fila, x + 20, ancho, frac, col, C.tenue)
+                L.put(fila, x + 21 + ancho, texto[: w - ancho - 25], C.texto)
+        else:
+            L.put(fila, x + 3, "Mira arriba cómo se llenan los núcleos de cada PC:", C.texto)
+            for i, m in enumerate(self.monitores):
+                fila += 1
+                L.put(fila, x + 5, f"{m.alias:<14}", C.pc[i % 4])
+                barra(L, fila, x + 20, ancho, m.total, C.nivel(m.total), C.tenue)
+                L.put(fila, x + 21 + ancho, f"{m.total * 100:4.0f}%", C.nivel(m.total))
         if self.historial.get("e1") and c.clave == "e2":
             fila += 2
             L.put(fila, x + 3, f"E1 tardó {self.historial['e1'].res['tiempo']:.2f} s: ¿bajará con E2?", C.aviso)
+        pista = envolver("» " + self.PISTAS.get(c.clave, ""), w - 8)[:3]
+        fila += 2
+        tope = y + h - 2 - len(pista)
+        if c.eventos and tope - fila >= 2:
+            L.put(fila, x + 3, "Lo que está pasando", C.titulo)
+            lineas = []
+            for t, texto in c.eventos:
+                partes = envolver(texto, w - 16)
+                lineas += [(f"{t:5.1f} s", partes[0])] + [("", p) for p in partes[1:]]
+            for i, (t, texto) in enumerate(lineas[-(tope - fila - 1):]):
+                L.put(fila + 1 + i, x + 3, f"{t:>7}", C.tenue)
+                L.put(fila + 1 + i, x + 12, texto, C.texto)
         self._pista(L, C, y, x, h, w, c.clave)
+
+    def _vivo(self, c):
+        """(PC, fracción de la barra, texto) por PC: bloques recibidos (E2, tres) o avance del tramo (E1, híbrido)."""
+        orden = list(dict.fromkeys(c.mapa))
+        if c.bloques:
+            acc = c.bloques_por_pc()
+            total = sum(acc.values()) or 1
+            mx = max(acc.values()) or 1
+            return [(pc, acc.get(pc, 0) / mx, f"{acc.get(pc, 0):>4} bloques  {pct(acc.get(pc, 0) / total, 0):>5}")
+                    for pc in orden if pc in acc or not pc.startswith("la GPU")]
+        filas = []
+        for pc in orden:
+            mios = [c.avance[i] for i, a in enumerate(c.mapa) if a == pc and i in c.avance]
+            hecho, total = sum(h for h, _ in mios), sum(t for _, t in mios)
+            frac = hecho / total if total else 0.0
+            filas.append((pc, frac, "terminó, espera" if pc in c.listas else f"{pct(frac, 0)} de su parte"))
+        return filas
 
     def _resultado(self, L, C, y, x, h, w, c):
         r = c.res
@@ -1216,7 +1343,7 @@ class Panel:
         L.put(fila, x + 41 + bw, "█ cálculo", C.ok)
         L.put(fila, x + 51 + bw, "░ mensajes", C.tenue)
         L.put(fila, x + 62 + bw, "· ocioso", C.tenue)
-        filas_max = h - 9 - (4 if c.clave in ("e1", "e2") else 0)
+        filas_max = h - 9 - (4 if c.clave in ("e1", "e2") else 0) - 3  # 3 filas para el relato
         rangos = r["rangos"]
         if len(rangos) > filas_max:
             rangos = rangos[:filas_max - 1]
@@ -1263,7 +1390,91 @@ class Panel:
             xx += n
         if c.clave in ("e1", "e2"):
             self._comparacion(L, C, fila + 2, x, w)
-        self._pista(L, C, y, x, h, w, c.clave)
+            fila += 4
+        self._relato(L, C, fila + 2, x, y, h, w, c)
+
+    def relato_final(self, c):
+        """Lo que pasó en la corrida, en frases, a partir de las líneas [verif] de cada rango."""
+        r = c.res
+        if not r or not r["rangos"] or c.clave not in ("e1", "e2", "tres", "hibrido"):
+            return []
+        grupos = {}
+        for q in r["rangos"]:
+            rr = int(q.get("rango", -1))
+            rol = r["roles"].get(q.get("rango"), ("", ""))[0]
+            nl = float(q.get("n_local", 0))
+            if rol == "maestro" or (c.clave == "e2" and rr == 0 and nl == 0):
+                continue
+            if self.a.local and c.mapa:
+                nombre = c.pc(rr)
+            else:
+                k = self.indice_pc(q.get("nodo"))
+                nombre = self.monitores[k].alias if k >= 0 else q.get("nodo", "?")
+            if rol == "gpu":
+                nombre = f"la GPU de {nombre}"
+            g = grupos.setdefault(nombre, dict(rangos=0, n=0.0, bloques=0, t=0.0, hilos=q.get("hilos", "")))
+            g["rangos"] += 1
+            g["n"] += nl
+            g["bloques"] += int(float(q.get("bloques", 0) or 0))
+            g["t"] = max(g["t"], float(q.get("t_computo", 0)))
+        if not grupos:
+            return []
+        N = sum(g["n"] for g in grupos.values()) or 1
+        t = r["tiempo"] or 0
+        orden = sorted(grupos.items(), key=lambda kv: kv[1]["t"])
+        (rapida, gr), (lenta, gl) = orden[0], orden[-1]
+        por_trabajo = sorted(grupos.items(), key=lambda kv: -kv[1]["n"])
+        terminaron = ", ".join(f"{pc} a los {g['t']:.2f} s" for pc, g in orden)
+        f = []
+        if c.clave == "e1":
+            p = sum(g["rangos"] for g in grupos.values())
+            f.append(f"Master partió los {corto(int(N))} escenarios en {p} tramos iguales de {corto(int(N // p))}, "
+                     "sin mirar qué PC es más rápida: "
+                     + ", ".join(f"{pc} recibió {g['rangos']} ({pct(g['n'] / N, 0)})" for pc, g in grupos.items()) + ".")
+            f.append(f"Terminaron de calcular: {terminaron}.")
+            if len(grupos) > 1:
+                f.append(f"{rapida} estuvo {gl['t'] - gr['t']:.2f} s sin trabajo esperando a {lenta}: por eso el "
+                         f"tiempo de E1 ({t:.2f} s) lo marca la PC más lenta.")
+        elif c.clave == "e2":
+            nb = sum(g["bloques"] for g in grupos.values())
+            tam = c.tam_bloque or (int(N // nb) if nb else 0)
+            f.append(f"El rango 0, en master, no calculó: repartió {nb} bloques de {corto(tam)} "
+                     "escenarios, uno a cada rango que pedía otro.")
+            f.append("Se los llevaron así: " + ", ".join(
+                f"{pc} {g['bloques']} bloques ({pct(g['n'] / N, 0)})" for pc, g in por_trabajo) + ".")
+            f.append(f"La PC más rápida pidió más bloques y así todas terminaron casi juntas, entre {gr['t']:.2f} y "
+                     f"{gl['t']:.2f} s.")
+            e1 = self.historial.get("e1")
+            if e1 and e1.res and e1.res["tiempo"]:
+                t1 = e1.res["tiempo"]
+                f.append(f"Con los mismos procesos y N, E1 tardó {t1:.2f} s y E2 {t:.2f} s"
+                         + (f": E2 fue {t1 / t:.2f}× más rápido." if t < t1 else f": E1 fue {t / t1:.2f}× más rápido."))
+        elif c.clave == "tres":
+            f.append("Master solo coordinó la cola; la GPU y los núcleos de las PC pidieron bloques al mismo tiempo.")
+            f.append("Reparto: " + ", ".join(
+                f"{pc} {g['bloques']} bloques ({pct(g['n'] / N, 0)})" for pc, g in por_trabajo) + ".")
+            gpu = [(pc, g) for pc, g in grupos.items() if pc.startswith("la GPU")]
+            if gpu:
+                pc, g = gpu[0]
+                f.append(f"{pc[0].upper() + pc[1:]} sola hizo el {pct(g['n'] / N, 0)} del trabajo.")
+        else:  # híbrido
+            f.append("Un proceso MPI por PC y, dentro de cada uno, hilos OpenMP: "
+                     + ", ".join(f"{pc} con {g['hilos'] or '?'} hilos" for pc, g in grupos.items()) + ".")
+            f.append(f"Cada PC recibió la misma parte del trabajo. Terminaron: {terminaron}.")
+            if len(grupos) > 1:
+                f.append(f"Como el reparto entre PC es fijo, {lenta} marcó el tiempo total ({t:.2f} s) y {rapida} "
+                         f"esperó {gl['t'] - gr['t']:.2f} s.")
+        return f
+
+    def _relato(self, L, C, fila, x, y, h, w, c):
+        """Dibuja el relato final desde `fila`; si no cabe, deja la pista de siempre."""
+        lineas = [l for frase in self.relato_final(c) for l in envolver(frase, w - 8)]
+        libres = y + h - 2 - fila
+        if not lineas or libres < 3:
+            return self._pista(L, C, y, x, h, w, c.clave)
+        L.put(fila, x + 3, "Qué pasó, en palabras" + (" (simulado en esta PC)" if self.a.local else ""), C.titulo)
+        for i, linea in enumerate(lineas[: libres - 1]):
+            L.put(fila + 1 + i, x + 5, linea, C.texto)
 
     def _pista(self, L, C, y, x, h, w, clave):
         lineas = envolver("» " + self.PISTAS.get(clave, ""), w - 8)[:3]
@@ -1522,8 +1733,13 @@ def main():
     ap.add_argument("--g", default="build/lab-gpu/src/backends", help="binarios con CUDA (tres niveles)")
     ap.add_argument("--config", default="config/sintetico.yaml")
     ap.add_argument("--semilla", type=int, default=20261015)
-    ap.add_argument("--n", type=int, default=20_000_000)
+    ap.add_argument("--n", type=int, default=100_000_000,
+                    help="escenarios de las opciones del clúster (2 a 6); + y − lo cambian")
     ap.add_argument("--procesos", type=int, default=8)
+    ap.add_argument("--repeticiones", type=int, choices=[1, 3, 5, 10], default=1,
+                    help="veces seguidas que corre cada opción del clúster (2 a 6); la tecla r lo cambia")
+    ap.add_argument("--sin-relato", action="store_true",
+                    help="no pasar --progreso a los binarios (sin relato en vivo; el relato final se mantiene)")
     ap.add_argument("--resultados", default=str(RAIZ / "results/bench/heterogeneo"))
     ap.add_argument("--t1-csv", default=str(RAIZ / "results/bench/heterogeneo/secuencial_t1_master.csv"))
     ap.add_argument("--log", default=str(RAIZ / f"results/bench/heterogeneo/demo_panel_{datetime.date.today()}.log"))
