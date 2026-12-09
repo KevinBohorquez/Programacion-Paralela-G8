@@ -18,7 +18,8 @@ PKG_REL = "http://schemas.openxmlformats.org/package/2006/relationships"
 ROLES = {"R1": "David", "R2": "Angela", "R3": "Ashley", "R4": "Lita", "R5": "Miguel", "R6": "Rhamses"}
 TEAM = "Todos"  # tarea del equipo completo: válida, pero no cuenta para ningún rol
 LAST = 61
-EXPECTED = {f"T{number:02d}" for number in range(1, LAST + 1)}
+RETIRED = {"T53"}  # retiradas por decisión del equipo (07/12); su ID no se reutiliza
+EXPECTED = {f"T{number:02d}" for number in range(1, LAST + 1)} - RETIRED
 RANGE = f"T01–T{LAST}"
 STATES = {"No iniciado", "En curso", "En riesgo", "Completado"}  # lista de validación de la columna J
 REQUIRED = {"C": "tarea", "D": "responsable", "F": "semana inicial", "G": "semana final",
@@ -89,7 +90,9 @@ def validate(path: Path) -> tuple[list[str], Counter[str]]:
             errors.append(f"{task_id}: estado no reconocido {cells.get('J')!r}")
     for task_id in sorted(EXPECTED - records.keys()):
         errors.append(f"Falta {task_id}")
-    for task_id in sorted(records.keys() - EXPECTED):
+    for task_id in sorted(records.keys() & RETIRED):
+        errors.append(f"{task_id} está retirada y no debe figurar en el tablero")
+    for task_id in sorted(records.keys() - EXPECTED - RETIRED):
         errors.append(f"ID fuera de {RANGE}: {task_id}")
     for task_id, count in sorted(seen.items()):
         if count != 1:
@@ -114,7 +117,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"T07 correcto: {RANGE} únicos, con responsable, revisor distinto, semanas, fecha, estado y criterio.")
+    print(f"T07 correcto: {RANGE} únicos (sin las retiradas {', '.join(sorted(RETIRED))}), con responsable, revisor distinto, semanas, fecha, estado y criterio.")
     print("Distribución: " + ", ".join(f"{ROLES[role]} {owners[role]}" for role in ROLES)
           + f", {TEAM} {owners[TEAM]}")
     return 0

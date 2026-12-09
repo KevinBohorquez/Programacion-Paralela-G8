@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha_utc": "2026-11-26T18:15:02+00:00",
+  "fecha_utc": "2026-12-08T14:00:20+00:00",
   "alcance": "Auditoría de archivos existentes; no constituye una nueva corrida ni aprobación de la meta",
   "campanas": {
     "sin_h5": {
@@ -29,18 +29,23 @@
         "filas_con_parametros_repetidos": 0
       },
       "bootstrap": {
-        "filas": 8000,
-        "escenarios": 8000000000,
-        "configuraciones_distintas": 7928,
-        "filas_con_parametros_repetidos": 72
+        "filas": 17000,
+        "escenarios": 17000000000,
+        "configuraciones_distintas": 16847,
+        "filas_con_parametros_repetidos": 153
       },
-      "escenarios_total": 9700000000,
+      "escenarios_total": 18700000000,
       "meta_documentada": 13000000000,
-      "faltan_para_meta": 3300000000,
-      "meta_cumplida": false
+      "faltan_para_meta": 0,
+      "meta_cumplida": true
     }
   },
   "archivos": [
+    {
+      "ruta": "results/cientifico/README.md",
+      "bytes": 4576,
+      "sha256": "26da0e71d98d11b2260d99d045972550a55267f12063a65a03275da48280ae81"
+    },
     {
       "ruta": "results/cientifico/bootstrap.csv",
       "bytes": 14002164,
@@ -48,13 +53,13 @@
     },
     {
       "ruta": "results/cientifico/bootstrap_h5.csv",
-      "bytes": 16279775,
-      "sha256": "825f8ebc074cf3dd2e1fcef315ec707009b1b04403fb7395ecd97eb007a0d1df"
+      "bytes": 32652574,
+      "sha256": "ae8a0ed09c5319c4b78e935fef3c50a81849635b4adef7411cd16579aabe8af2"
     },
     {
       "ruta": "results/cientifico/bootstrap_h5_manifiesto.json",
-      "bytes": 3230387,
-      "sha256": "48b8d472e81e53dfc2689af37661437d46e62924b286e57eec804047962f6591"
+      "bytes": 6871124,
+      "sha256": "80f48b3ef8ab8098af8e41230730d3c3140a0c7f146d817004f6e0eeebe91650"
     },
     {
       "ruta": "results/cientifico/bootstrap_manifiesto.json",
@@ -82,6 +87,16 @@
       "sha256": "082d43aef917c94596ac01ffe0e228338d0a5722e54e64c09d64de8f7bcbbae6"
     },
     {
+      "ruta": "results/cientifico/logs_h5/bootstrap_20261208T004505.log",
+      "bytes": 308274,
+      "sha256": "adae38b61f8fea865b1034e9239ea978031a2e16193c3918a14d37958017b096"
+    },
+    {
+      "ruta": "results/cientifico/logs_h5/bootstrap_20261208T012102.log",
+      "bytes": 4312271,
+      "sha256": "f986f5c82c68cf03f069735c016bdaf981f9880d14a6a4ed16fad30e921c5895"
+    },
+    {
       "ruta": "results/cientifico/logs_h5/x6_20261119T102528.log",
       "bytes": 83755,
       "sha256": "c5f6430e67814e3c155ed892a61edf6b6c74d9655d7f32d01d06fbb78ee3fcad"
@@ -90,11 +105,6 @@
       "ruta": "results/cientifico/logs_h5/x7_20261119T104322.log",
       "bytes": 14779,
       "sha256": "ef2ffd9e986d5120f6c0049e2e7a885c057bef2bf5373cd6bdb5eed2b159a31c"
-    },
-    {
-      "ruta": "results/cientifico/README.md",
-      "bytes": 4576,
-      "sha256": "26da0e71d98d11b2260d99d045972550a55267f12063a65a03275da48280ae81"
     },
     {
       "ruta": "results/cientifico/tablas/comparacion_enso.csv",
@@ -128,13 +138,13 @@
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_enso.csv",
-      "bytes": 6174,
-      "sha256": "b9ddbd56f71912417d99bda129fe5cf16eb60407d19bb8112ab2ff5b44669454"
+      "bytes": 6219,
+      "sha256": "463651f2db252ea3bf67e99bdc66aadc4d2ebb2da4d6b623c8859f106b72a69f"
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_enso.md",
-      "bytes": 6655,
-      "sha256": "8ae5fb97fc3ce5eeb4d571073ec5c93ce8d5fcebdaab4f23ad70f37215e38175"
+      "bytes": 6565,
+      "sha256": "e5eb3273b973aa9462f22643a4ca9c64bac96c0f071ffb6ea99bfacf70866519"
     },
     {
       "ruta": "results/cientifico/tablas_h5/comparacion_h5_enso.md",
@@ -163,13 +173,13 @@
     },
     {
       "ruta": "results/cientifico/tablas_h5/riesgo.csv",
-      "bytes": 51584,
-      "sha256": "dd6199e1870d39ab98b83e043cfb1379d934bbed59ef98d701b3db27e4fed754"
+      "bytes": 55399,
+      "sha256": "82282baef0e3d82cc027e5e4018f0d527d8d89d2d24bbf7357dd202b81e7fca2"
     },
     {
       "ruta": "results/cientifico/tablas_h5/riesgo.md",
-      "bytes": 23160,
-      "sha256": "ff90ff0dc5ae9ffa59bf6dfab7dd5ea922a6c30d9f56be70ace9d51d6a8950a1"
+      "bytes": 24320,
+      "sha256": "ec845bdfac44f70090adc550d7d2d22170bdcb0fb9fdc9462b5b64f189452268"
     },
     {
       "ruta": "results/cientifico/tablas_h5/sensibilidad.csv",

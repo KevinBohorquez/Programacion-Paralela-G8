@@ -1,10 +1,10 @@
 # Decisión sobre la extensión CUDA (T29)
 
-**Responsable de la decisión:** equipo, con David (R1) · **Ejecución:** Lita (R4), tareas T38–T41 · **Insumo:** inventario GPU (T23, `docs/inventario-gpu.md`) · **Fecha de revisión:** 05/11/2026 · **Decisión:** CUDA se incluye en el proyecto como extensión en desarrollo.
+**Responsable de la decisión:** equipo, con David (R1) · **Ejecución:** Lita (R4), tareas T38–T41 · **Insumo:** inventario GPU (T23, `docs/inventario-gpu.md`) · **Fecha de revisión:** 05/11/2026 · **Decisión:** CUDA se incluye en el proyecto (go). **Estado al 07/12/2026:** EXT1, EXT2 y EXT3 implementadas y validadas (§9).
 
 ## 1. Decisión
 
-El equipo decidió incluir CUDA en el proyecto. La extensión está diseñada y aprobada, y se encuentra en desarrollo: todavía no hay kernels implementados, compilados ni medidos. Mientras tanto, los backends de CPU (secuencial, OpenMP, MPI estático, MPI dinámico e híbrido) siguen siendo la base de todas las campañas y no dependen de la GPU.
+El equipo decidió incluir CUDA en el proyecto (05/11/2026). La decisión se ejecutó: el kernel (EXT1, T38–T40, T58), la GPU como trabajador MPI (EXT2, T41) y el ejecutable de tres niveles MPI + OpenMP + CUDA (EXT3, T54–T56) están implementados, pasan V2 y V8 y están medidos (§9). Los backends de CPU (secuencial, OpenMP, MPI estático, MPI dinámico e híbrido) siguen siendo la base de las campañas científicas y no dependen de la GPU.
 
 La definición del proyecto (`docs/definicion-proyecto.docx`, «Puerta de extensiones») mantiene CUDA como extensión desacoplada del núcleo MPI + OpenMP: la extensión no modifica el núcleo ni retrasa sus entregables.
 
@@ -50,7 +50,9 @@ No se publican cifras de GPU hasta que V2 y V8 pasen.
 | --- | --- | --- | --- | --- |
 | PC de Lita | RTX 4060, 8 GB, CC 8.9 | WDDM (también muestra el escritorio) | Pendiente de instalar en WSL | Equipo previsto para EXT1 (inventario T23, §1–§2) |
 | [PC de referencia](guia-reproduccion.md#pc-de-referencia) | RTX 5090 Laptop, 24 GB, CC 12.0 (controlador 617.42) | WDDM, con la GPU mostrando el escritorio | No instalado en el anfitrión | Consulta `nvidia-smi` del 26/10/2026 |
-| Imagen `pp-g8` (mediciones actuales) | — | — | No incluida | Las campañas actuales son solo CPU |
+| PC de Lita (segunda) | RTX 5060, 8 GB, CC 12.0 | WDDM | CUDA 13.3 en WSL | Reemplaza a la RTX 5090 en T55 (`results/validacion/t55_v2_tres_niveles.txt`) |
+| 3 PC del laboratorio (03/12) | NVIDIA T1000, 8 GB, CC 7.5 (controlador 596.71) | WDDM | CUDA 13.2 en WSL | V2 en `results/validacion/laboratorio_v2_t1000.txt`; X8 en `results/bench/laboratorio/` |
+| Imagen `pp-g8` | — | — | No incluida | Compila y prueba solo CPU; CUDA se compila en WSL |
 
 ## 7. Restricciones técnicas
 
@@ -83,5 +85,8 @@ No se publican cifras de GPU hasta que V2 y V8 pasen.
 | Límite de hilos por bloque | El kernel usa 94 registros por hilo, así que en CC 8.9 admite como máximo 640 hilos por bloque (94 × 1024 supera los 65 536 registros del SM). Con más, `pp_cuda` termina con código 2 y un mensaje claro. X5 usa 128/256/512, que caben. Con 256 hilos caben 2 bloques por SM (48 en total), lo que se analiza en T40. |
 | T40 barrido X5 | **Hecho (19/11/2026).** `scripts/bench/medir_cuda.py`; datos en `results/bench/lita_i5-12400F/cuda*.csv` y figura `results/figures/cuda_x5.png`. El tiempo depende solo de los SM usados (2/4/8/16 bloques = 2/4/8/16 SM, escalado ≥ 99 %), no de los hilos por bloque; la GPU llena es 10,6× T1 y 2,3× OpenMP con 6 núcleos. SM y ocupación observados con un lanzamiento instrumentado (Nsight Compute sin permiso de contadores). Análisis: `docs/resultados-cuda.md` §1. |
 | T41 EXT2 (GPU como trabajador MPI) | **Hecho (19/11/2026).** `pp_mpi_dinamico_gpu` (`src/backends/cuda/trabajador_mpi.cpp`): E2 sin cambios de protocolo, con el último rango procesando cada bloque en la GPU. V3 pasa y V1 bit a bit (`--verificar`) pasó en CTest `ext2_*` y en las 36 corridas medidas; esa igualdad es empírica, no garantizada (ver V2: el criterio formal de la GPU es la tolerancia 10⁻⁶). Con 6 procesos, 4 CPU + GPU es 3,2× E2 solo CPU y 12,1× T1; la cola dio el 75 % a la GPU (96 % de la suma ideal). Datos: `cuda_ext2*.csv`, figura `cuda_ext2.png`, análisis en `docs/resultados-cuda.md` §2. |
-| T43 registro de integración | Insumos listos para David: PR de `lita-cuda`, `PP_BUILD_CUDA=OFF` por defecto (el CI sin GPU no cambia: `test_cuda.py` se omite), V2/V8 en `results/validacion/`, X5 y EXT2 en `docs/resultados-cuda.md`. |
+| T54 lado CPU de EXT3 | **Hecho (29/11/2026, `515aab7`, `db1e981`).** `pp_mpi_omp_cuda` (`src/backends/tres_niveles/`): la cola E2 reparte bloques y cada trabajador sin GPU los procesa con OpenMP. CTest `ext3_*` con `--verificar` (V1, suma de `n_local` = N y un STOP por trabajador); compila y corre sin CUDA (`motor_gpu_vacio.cpp`). |
+| T55 lado GPU de EXT3 | **Hecho (29/11/2026, `a2dd3a5`, `e1f7e09`).** El primer trabajador de cada PC con GPU usa la GPU (`src/backends/cuda/motor_gpu.cpp`); los demás rangos y las PC sin GPU usan la CPU. V2 con igualdad exacta en la RTX 4060 y la RTX 5060: `results/validacion/t55_v2_tres_niveles.txt`. |
+| T56 X8 tres niveles | **Hecho (03/12/2026, commit `55838b0`).** En 3 PC iguales del laboratorio (i9-14900K + T1000) con N = 10⁷ a 10⁸ y cinco repeticiones: con N = 2·10⁷, MPI 1,46 s, MPI + OpenMP 1,43 s y MPI + OpenMP + GPU 1,19 s (34,9× el T1 de la PC que lanza); en una sola PC, 4,29 s, 4,21 s y 3,42 s. La cola E2 dio ≈ 23 % de los escenarios a las GPU. Datos: `results/bench/laboratorio/x8*.csv`; figura `results/figures/laboratorio/x8_fraccion_bloques.png`. |
+| T43 registro de integración | **Hecho (07/12/2026).** EXT1–EXT3 integradas en `master` con el PR #17 y validadas (V2/V8, `ext2_*`, `ext3_*`); el CI de `master` pasó en verde después de la fusión (run #32 del workflow `ci`). `PP_BUILD_CUDA=OFF` por defecto (el CI sin GPU no cambia: `test_cuda.py` se omite). |
 | Compilación | `PP_BUILD_CUDA` vale `OFF` por defecto. Con `ON` necesita `nvcc`; la imagen Docker no trae CUDA, así que se compila en WSL con `scripts/cuda/compilar_wsl.sh` (`--probar` corre `ctest -L cuda`: V2, V2 de ejecutables y los 8 casos de V8). |

@@ -1,31 +1,113 @@
 \section{Resultados científicos}
 \label{sec:resultados}
 
-Esta sección presenta los productos de la campaña oficial X6 sobre las 5 estaciones de trabajo, los 2 regímenes, las 13 capacidades de drenaje y los $K = 100$ conjuntos bootstrap.
+Esta sección presenta los resultados de la campaña X6 sobre las 5 estaciones de trabajo y los 2 regímenes, con el umbral oficial $U = \qty{50}{\milli\metre}$. Cada estación y régimen se simula en 17 capacidades de drenaje ($C = 2$ a \qty{65}{\milli\metre\per\day}) con $N = 10^{7}$ temporadas por punto, es decir, $1{,}7\times10^{9}$ temporadas. La incertidumbre de los parámetros se estima con $K = 100$ réplicas bootstrap por estación y régimen, en las mismas 17 capacidades y con $N = 10^{6}$, es decir, $1{,}7\times10^{10}$ temporadas más. Solo las 13 capacidades oficiales (5 a \qty{65}{\milli\metre\per\day}) del bootstrap suman las $1{,}3\times10^{10}$ previstas en la Tabla~\ref{tab:dimensionamiento}; con X6, la campaña H5 llega a $1{,}87\times10^{10}$ temporadas. Las tablas salen de \nolinkurl{results/cientifico/tablas_h5/} y las figuras de \nolinkurl{results/figures/h5/}.
 
-\textbf{Advertencia sobre la validez del generador.} La validación V6 frente a las series observadas no se cumple en los estadísticos de cola (Sección~\ref{sec:metodologia}): el generador reproduce la frecuencia de días lluviosos, la media de los montos y la longitud de las rachas, pero subestima la desviación y los percentiles altos de la lluvia diaria. Mientras no se resuelva, las probabilidades de esta sección deben leerse como cotas inferiores del riesgo, sobre todo en las capacidades de drenaje altas, donde la inundación depende de eventos extremos.
-% TODO-V6: actualizar esta advertencia con el resultado final de la Ola D (docs/validacion-v6.md).
+\textbf{Modelo vigente.} Los resultados usan el modelo con escala aleatoria por temporada (H5): cada temporada multiplica los montos gamma por un factor aleatorio de media 1, cuyo parámetro de dispersión $\kappa$ se calibra por estación y régimen. Con $\kappa = \infty$ el modelo coincide bit a bit con el de la Sección~\ref{sec:modelo}. H5 representa la diferencia entre temporadas extraordinarias y moderadas dentro de un mismo régimen. Con H5, V6 frente a las series observadas pasa en los 16 grupos, tanto en los siete estadísticos como en la prueba de Kolmogorov--Smirnov. Ese resultado está en parte dentro de muestra, porque $\kappa$ se ajusta al coeficiente de variación observado; el P99 y el KS son la evidencia informativa (\nolinkurl{docs/validacion-v6.md}). Las probabilidades deben leerse como riesgo condicionado al modelo, que no simula topografía, escorrentía ni red de drenaje.
 
 \subsection{Probabilidad de inundación por zona, capacidad y régimen}
 
-% TODO-T35: tabla desde el CSV de X6 (scripts/run/analizar-riesgo.py): por estación × régimen × C,
-%   p_hat, intervalo de Wilson al 95 % y banda epistémica P5–P95 entre los 100 conjuntos bootstrap.
-%   Si la tabla completa no cabe, mostrar C = 5, 15, 25, 35 y 65 mm/día y llevar el resto a un anexo.
-\textit{[Pendiente: tabla de $\phat$ con IC de Wilson y banda epistémica, T35.]}
+La Tabla~\ref{tab:riesgo} resume $\phat$ en tres capacidades. Con $N = 10^{7}$, el intervalo de Wilson al 95\,\% tiene una semiamplitud de $3{,}1\times10^{-4}$ como máximo, así que el error Monte Carlo es despreciable frente a la banda epistémica, que refleja la incertidumbre de los parámetros calibrados con 7 a 53 temporadas observadas. En Lima-Chosica año normal, $\phat < 10^{-5}$ en todas las capacidades: con $C \ge \qty{10}{\milli\metre\per\day}$ no se observa ninguna inundación en $10^{7}$ temporadas (cota superior de Wilson $3{,}8\times10^{-7}$).
+
+\begin{table*}[!t]
+\centering
+\caption{Probabilidad de inundación $\phat = P(\Amax > \qty{50}{\milli\metre})$ con H5 y banda epistémica bootstrap (percentiles 2,5--97,5) entre corchetes}
+\label{tab:riesgo}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Estación & Régimen & $C = 6$ & $C = 15$ & $C = 30$ \\
+\midrule
+\multirow{2}{*}{Lima-Chosica} & Normal & $5\times10^{-7}$ [0; $3\times10^{-5}$] & 0 [0; $5\times10^{-6}$] & 0 [0; $10^{-6}$] \\
+ & El Niño & 0,015 [0; 0,043] & 0,008 [0; 0,027] & 0,004 [0; 0,015] \\
+\multirow{2}{*}{Piura-Bernal} & Normal & 0,003 [$7\times10^{-5}$; 0,012] & 0,001 [$1\times10^{-5}$; 0,006] & 0,0004 [$5\times10^{-7}$; 0,002] \\
+ & El Niño & 0,227 [0,023; 0,532] & 0,163 [0,010; 0,403] & 0,106 [0,004; 0,279] \\
+\multirow{2}{*}{Piura-Miraflores} & Normal & 0,032 [0,0006; 0,081] & 0,017 [0,0001; 0,052] & 0,008 [$3\times10^{-5}$; 0,028] \\
+ & El Niño & 0,497 [0,045; 0,936] & 0,319 [0,019; 0,744] & 0,179 [0,008; 0,448] \\
+\multirow{2}{*}{Tumbes-El Tigre} & Normal & 0,304 [0,214; 0,405] & 0,169 [0,107; 0,240] & 0,087 [0,048; 0,132] \\
+ & El Niño & 0,603 [0,420; 0,732] & 0,418 [0,261; 0,548] & 0,274 [0,141; 0,392] \\
+\multirow{2}{*}{Tumbes-P. Pizarro} & Normal & 0,197 [0,122; 0,266] & 0,115 [0,061; 0,165] & 0,062 [0,027; 0,096] \\
+ & El Niño & 0,662 [0,287; 0,854] & 0,512 [0,160; 0,721] & 0,369 [0,082; 0,564] \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize $C$ en mm/día; $N = 10^{7}$ por punto y $10^{6}$ por réplica bootstrap. Fuente: \nolinkurl{results/cientifico/tablas_h5/riesgo.csv}.
+\end{table*}
+
+El riesgo se ordena igual en todas las capacidades. Tumbes es la zona más expuesta aun en año normal (El Tigre: 0,30 con $C = 6$), Piura queda en un nivel intermedio y Lima-Chosica tiene un riesgo prácticamente nulo en año normal. En Piura la banda epistémica de El Niño es muy ancha (Miraflores: 0,045 a 0,936 con $C = 6$), porque los parámetros de ese régimen se calibran con pocas temporadas, dominadas por 1983 y 1998. En Tumbes la banda es más estrecha porque hay más temporadas observadas en ambos regímenes.
 
 \subsection{Curva riesgo--capacidad}
 
-% TODO-T35: figura results/figures/riesgo_capacidad_*.png (una curva por estación, paneles normal / El Niño,
-%   banda epistémica sombreada) y tabla de la capacidad mínima C* que cumple p_hat <= 10 %, interpolada.
-\textit{[Pendiente: curvas riesgo--capacidad y capacidad mínima $C^{*}$ para $\phat \le 10$\,\%, T35.]}
+La Fig.~\ref{fig:riesgo-capacidad} muestra la curva de Tumbes-El Tigre, la estación más expuesta; las de las otras cuatro estaciones están en \nolinkurl{results/figures/h5/riesgo_<estacion>.png}. Todas las curvas son monótonas decrecientes, porque cada punto usa la misma semilla (números aleatorios comunes): al aumentar $C$ solo puede bajar el número de temporadas que superan $U$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{h5/riesgo_tumbes_eltigre.png}
+\caption{Curva riesgo--capacidad de Tumbes-El Tigre con H5: $\phat$ e IC de Wilson (puntos) y banda bootstrap del 95\,\% (sombreado). La nota al pie de la figura proviene de la versión sin H5 y se corrige en T45.}
+\label{fig:riesgo-capacidad}
+\end{figure}
+
+La Tabla~\ref{tab:cstar} da la capacidad mínima $C^{*}$ que mantiene $\phat \le 10$\,\%, interpolada en escala logarítmica entre los puntos de la grilla. En Lima-Chosica (ambos regímenes) y en Piura en año normal, cualquier capacidad de la grilla basta. En Tumbes en año El Niño ninguna lo consigue: con $C = \qty{65}{\milli\metre\per\day}$ el riesgo sigue en 0,12 (El Tigre) y 0,18 (Puerto Pizarro).
+
+\begin{table}[!t]
+\centering
+\caption{Capacidad mínima $C^{*}$ (mm/día) para $\phat \le 10$\,\% con $U = \qty{50}{\milli\metre}$ (H5)}
+\label{tab:cstar}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Estación & Normal & El Niño \\
+\midrule
+Lima-Chosica & $\le 2$ & $\le 2$ \\
+Piura-Bernal & $\le 2$ & 32 \\
+Piura-Miraflores & $\le 2$ & 47 \\
+Tumbes-El Tigre & 27 & $> 65$ ($\phat = 0{,}12$) \\
+Tumbes-Puerto Pizarro & 18 & $> 65$ ($\phat = 0{,}18$) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Curva de excedencia del máximo acumulado}
 
-% TODO-T35: curva P(A_max > a) a partir del histograma de 512 clases, por estación y régimen, en escala log.
-\textit{[Pendiente: curvas de excedencia de $\Amax$, T35.]}
+El histograma de 512 clases de \qty{1}{\milli\metre} que acompaña cada punto permite leer $P(\Amax > a)$ para cualquier umbral $a$ sin volver a simular. La Fig.~\ref{fig:excedencia} muestra la distribución y la excedencia de $\Amax$ en Tumbes-El Tigre con $C = \qty{6}{\milli\metre\per\day}$. En año normal la excedencia cae unos dos órdenes de magnitud entre 50 y \qty{500}{\milli\metre}; en año El Niño cae menos de un orden, y cerca del 8\,\% de las temporadas acumula más de \qty{511}{\milli\metre}, la última clase del histograma, que agrupa todos los valores mayores. Leer $P(\Amax > 50)$ del histograma da el mismo valor que el conteo $k/n$ en todos los puntos (columna \codigo{p\_hist}), lo que sirve de control.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{h5/riesgo_hist_tumbes_eltigre.png}
+\caption{Distribución (izquierda) y excedencia (derecha) de $\Amax$ en Tumbes-El Tigre con $C = \qty{6}{\milli\metre\per\day}$ y H5, a partir del histograma de 512 clases. La línea discontinua marca $U = \qty{50}{\milli\metre}$.}
+\label{fig:excedencia}
+\end{figure*}
 
 \subsection{Año normal frente a año El Niño}
 
-% TODO-T35: cociente p_hat(El Niño) / p_hat(normal) por estación y capacidad, con su incertidumbre;
-%   contrastar el mecanismo de cantidad de lluvia (costa norte) con el de capacidad de drenaje (Chosica).
-\textit{[Pendiente: comparación entre regímenes, T35.]}
+El Niño eleva el riesgo en todas las estaciones, pero con dos mecanismos distintos. En la costa norte el aumento lo produce la cantidad de lluvia: con $C = \qty{6}{\milli\metre\per\day}$, el riesgo relativo El Niño / normal es 69 en Piura-Bernal y 16 en Piura-Miraflores, donde el año normal casi no llueve, y 2,0 en El Tigre y 3,4 en Puerto Pizarro, donde el año normal ya tiene riesgo alto. En Lima-Chosica el riesgo absoluto sigue siendo bajo (0,015 en El Niño), pero el cociente es muy alto ($2{,}9\times10^{4}$) porque el año normal es casi nulo; ahí la variable de diseño es la capacidad de drenaje más que la lluvia.
+
+La Tabla~\ref{tab:h5} compara el modelo con y sin H5 en $C = \qty{6}{\milli\metre\per\day}$. Sin H5, el generador repartía la intensidad de las temporadas extraordinarias entre todas las temporadas El Niño y subestimaba los años normales, así que exageraba el contraste: el riesgo relativo de Piura-Bernal era $1{,}3\times10^{5}$ y el de Piura-Miraflores 2129. Con H5, los años normales de Piura y Tumbes suben (Puerto Pizarro de 0,073 a 0,197) y los años El Niño de Tumbes bajan (El Tigre de 0,908 a 0,603), lo que en general acerca el modelo a la frecuencia histórica de temporadas con $\Amax > U$. La excepción es El Tigre en año El Niño, que pasa de 0,908 a 0,603 frente a 0,833 observado (\nolinkurl{docs/validacion-v6.md}).
+
+\begin{table}[!t]
+\centering
+\caption{Efecto de H5 sobre $\phat$ con $C = \qty{6}{\milli\metre\per\day}$ y $U = \qty{50}{\milli\metre}$}
+\label{tab:h5}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Estación & Régimen & Sin H5 & Con H5 & Razón \\
+\midrule
+\multirow{2}{*}{Lima-Chosica} & Normal & 0 & $5\times10^{-7}$ & --- \\
+ & El Niño & $1{,}6\times10^{-6}$ & 0,015 & 9146 \\
+\multirow{2}{*}{Piura-Bernal} & Normal & $1{,}4\times10^{-6}$ & 0,003 & 2358 \\
+ & El Niño & 0,187 & 0,227 & 1,21 \\
+\multirow{2}{*}{Piura-Miraflores} & Normal & 0,0003 & 0,032 & 115 \\
+ & El Niño & 0,593 & 0,497 & 0,84 \\
+\multirow{2}{*}{Tumbes-El Tigre} & Normal & 0,252 & 0,304 & 1,21 \\
+ & El Niño & 0,908 & 0,603 & 0,66 \\
+\multirow{2}{*}{Tumbes-P. Pizarro} & Normal & 0,073 & 0,197 & 2,69 \\
+ & El Niño & 0,920 & 0,662 & 0,72 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Fuente: \nolinkurl{results/cientifico/tablas_h5/comparacion_h5_x6.csv}.
+\end{table}
+
+\subsection{Limitaciones}
+
+Las probabilidades dependen del modelo y no son un pronóstico. La banda bootstrap remuestrea los años observados, pero no cubre el error de la forma del modelo; el KS de los montos diarios pierde potencia con H5. El balance hídrico es de un solo depósito con capacidad constante, sin topografía ni escorrentía, y la capacidad y el umbral son escenarios de diseño, no mediciones de las ciudades. La banda epistémica solo existe hasta $C = \qty{30}{\milli\metre\per\day}$, porque el bootstrap se corrió en 8 capacidades.

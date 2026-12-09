@@ -98,6 +98,15 @@ def leer_resultados(ruta: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def contar_filas(ruta: Path) -> int:
+    """Filas de datos de un CSV sin cargarlas: el CSV de una campaña llega a decenas de MB."""
+    ruta = Path(ruta)
+    if not ruta.exists():
+        return 0
+    with ruta.open("rb") as f:
+        return max(sum(1 for linea in f if linea.strip()) - 1, 0)
+
+
 def escribir_tabla(ruta: Path, filas: list[dict], campos: list[str]) -> Path:
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -394,11 +403,11 @@ def ejecutar_plan(plan: list[Punto], *, salida: Path, logs: Path, manifiesto: Pa
 
     guardar()
     for i, (p, cmd) in enumerate(zip(pend, resumen["comandos"]), 1):
-        antes = len(leer_resultados(salida))
+        antes = contar_filas(salida)
         t0 = time.perf_counter()
         codigo = runner(cmd, log, env)
         dur = time.perf_counter() - t0
-        ok = codigo == 0 and len(leer_resultados(salida)) == antes + 1
+        ok = codigo == 0 and contar_filas(salida) == antes + 1
         resumen["corridos" if ok else "errores"] += 1
         datos["puntos"].append({"etiqueta": p.etiqueta, "estacion": p.estacion, "regimen": p.regimen,
                                 "replica": p.replica, "capacidad": p.capacidad, "umbral": p.umbral,
