@@ -4,9 +4,9 @@ Corridas del 09/12 en tres PC distintas, unidas por una red cableada `10.77.77.0
 
 | Nodo | Equipo | CPU | Núcleos e hilos | RAM | GPU | Sistema |
 | --- | --- | --- | --- | --- | --- | --- |
-| `master` | lanza las corridas | Intel Core i5-12450HX | 12 hilos lógicos | 15 GB | RTX 3050 6 GB Laptop (cc 8.6) | WSL2 |
-| `nodo1` | PC de referencia | Intel Core Ultra 9 275HX | 24 núcleos, sin SMT | 23 GB (WSL) | — (WSL sin CUDA) | WSL2 |
-| `nodo2` | HP ProBook 440 G6 (`achliii-HP-ProBook-440-G6`) | Intel Core i7-8565U | 4 núcleos / 8 hilos | 7 GB | — | Linux nativo |
+| `master` | PC de Angela; lanza las corridas | Intel Core i5-12450HX | 12 hilos lógicos | 15 GB | RTX 3050 6 GB Laptop (cc 8.6) | WSL2 |
+| `nodo1` | PC de Miguel (PC de referencia) | Intel Core Ultra 9 275HX | 24 núcleos, sin SMT | 23 GB (WSL) | — (WSL sin CUDA) | WSL2 |
+| `nodo2` | PC de Ashley, HP ProBook 440 G6 (`achliii-HP-ProBook-440-G6`) | Intel Core i7-8565U | 4 núcleos / 8 hilos | 7 GB | — | Linux nativo |
 
 Detalle en `hardware_red.txt` (lscpu, memoria, interfaces y ping: 2,2 ms a `nodo1` y 3,9 ms a `nodo2`).
 
