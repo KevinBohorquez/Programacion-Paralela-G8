@@ -6,7 +6,10 @@ Muestra en vivo los núcleos, la memoria y la GPU de cada PC del clúster (lee /
 por SSH) y lanza desde un menú cada paso de la demo: comprobar el clúster, MPI E1 estático,
 MPI E2 dinámico, E1 frente a E2, tres niveles (MPI + OpenMP + GPU), híbrido MPI + OpenMP y los
 resultados medidos. Al terminar cada corrida dibuja el trabajo y el tiempo de cada rango, el
-reparto por PC y la comparación E1/E2. Todo lo que se ejecuta queda en un log (T51).
+reparto por PC y la comparación E1/E2. En master, además, lo que mostraba la sala de control: la
+carrera de los 5 backends con su speedup y la prueba V1 (mismo k y misma huella), el error de
+afinidad del híbrido y su corrección, y el explorador de riesgo con la convergencia de Wilson.
+Todo lo que se ejecuta queda en un log (T51).
 
 Solo usa la biblioteca estándar de Python 3 (curses). Uso en master, como mpiuser, en ClusterLab:
     . ~/.pp_lab; cd ~/pp
@@ -15,7 +18,8 @@ Prueba en una sola máquina (sin SSH ni --host; los tres recuadros leen la CPU l
     python3 scripts/demo/panel_cluster.py --local --b build/docker/src/backends --g build/docker/src/backends
 
 Teclas: ↑/↓ y Enter, o el número de cada opción · + / − cambia N · p cambia los procesos ·
-k detiene la corrida · l muestra la salida completa · q sale.
+k detiene la corrida · l muestra la salida completa · q sale. En «Riesgo»: Tab elige el campo,
+←/→ lo cambia y c corre la convergencia.
 """
 from __future__ import annotations
 
@@ -31,11 +35,21 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ / "scripts" / "demo"))
+from sala import riesgo  # noqa: E402  (Wilson, huella y curva: los mismos que la sala de control)
+
+N_CARRERA = 10_000_000  # el serial tarda ≈ 30 s en master
+N_AFINIDAD = 10_000_000
+N_RIESGO = 1_000_000
+NS_CONV = [1_000, 10_000, 100_000, 1_000_000, 10_000_000]
+CAPS = [2, 4, 5, 6, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]  # mm/día (X6)
 NS = [5_000_000, 10_000_000, 20_000_000, 50_000_000, 100_000_000]
 PROCESOS = [4, 8, 16]
 REPARTO_3PC = {2: (1, 0, 1), 4: (2, 1, 1), 8: (3, 3, 2), 16: (6, 6, 4)}  # el de la guía (bloque E)
@@ -230,6 +244,103 @@ def analizar(lineas):
     return r
 
 
+class Serie:
+    """Varias corridas seguidas en master (carrera, afinidad, riesgo); cada una deja su fila CSV."""
+
+    def __init__(self, clave, titulo, pasos, log, ocupa=None):
+        self.clave, self.titulo, self.pasos, self.log = clave, titulo, pasos, log
+        self.ocupa = ocupa or {}
+        self.resultados = [None] * len(pasos)
+        self.muestras = [[] for _ in pasos]
+        self.vectores = [[] for _ in pasos]  # uso de cada CPU de master durante cada paso
+        self.actual, self.lineas, self.rc, self.fin, self.res = 0, [], None, None, None
+        self.inicio = self.t_paso = time.time()
+        self.proc, self.parar = None, False
+        self.cmd = pasos[0]["cmd"] if pasos else []
+        threading.Thread(target=self._correr, daemon=True).start()
+
+    def _correr(self):
+        with open(self.log, "a", encoding="utf-8") as f:
+            for i, p in enumerate(self.pasos):
+                if self.parar:
+                    self.rc = -15
+                    break
+                self.actual, self.t_paso, self.cmd = i, time.time(), p["cmd"]
+                try:
+                    os.remove(p["csv"])
+                except OSError:
+                    pass
+                entorno = "".join(f"{v}={p['env'][v]} " for v in p["vars"])
+                f.write(f"\n== {datetime.datetime.now():%F %T} · {self.titulo} · {p['etiqueta']}\n"
+                        f"$ {entorno}{shlex.join(p['cmd'])}\n")
+                try:
+                    self.proc = subprocess.Popen(p["cmd"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                                 env=p["env"], cwd=RAIZ)
+                    for linea in self.proc.stdout:
+                        self.lineas.append(linea.rstrip("\n"))
+                        f.write(linea)
+                        f.flush()
+                    rc = self.proc.wait()
+                except OSError as e:
+                    self.lineas.append(f"ERROR: {e}")
+                    rc = 127
+                pared = time.time() - self.t_paso
+                fila = leer_fila(p["csv"]) if rc == 0 else None
+                if fila:
+                    f.write(f"[panel] k={fila['k']} p={fila['p']:.6f} huella={fila['huella']} tiempo_s={fila['tiempo']:.4f}\n")
+                f.write(f"[codigo_salida] {rc} · {pared:.2f} s de pared\n")
+                self.resultados[i] = dict(fila or {}, rc=rc, pared=pared)
+                if rc != 0 or fila is None:
+                    self.rc = rc or 1
+                    break
+            if self.rc is None:
+                self.rc = 0
+        self.fin = time.time()
+
+    @property
+    def activa(self):
+        return self.fin is None
+
+    def uso_medio(self, i):
+        v = self.vectores[i]
+        return [sum(x[j] for x in v) / len(v) for j in range(min(len(x) for x in v))] if v else []
+
+    def ocupacion(self, i):
+        m = self.muestras[i]
+        return sum(m) / len(m) if m else None
+
+    def detener(self):
+        self.parar = True
+        if self.proc and self.proc.poll() is None:
+            self.proc.terminate()
+
+
+def leer_fila(ruta):
+    """Última fila del CSV de un backend (contratos.md §5) con su curva y su huella."""
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            filas = list(csv.DictReader(f))
+        x = filas[-1]
+        hist = riesgo.leer_hist(x["hist512"])
+        return {"tiempo": float(x["tiempo_s"]), "k": int(x["k"]), "n": int(x["n"]), "p": float(x["p_hat"]),
+                "lo": float(x["wilson_inf"]), "hi": float(x["wilson_sup"]), "hist": hist,
+                "huella": riesgo.huella(hist)}
+    except (OSError, IndexError, KeyError, ValueError):
+        return None
+
+
+def reparto_hibrido(n):
+    """procesos × hilos = n, con 4 procesos si se puede (como la sala: 8 → 4 × 2)."""
+    for p in (4, 3, 2):
+        if n % p == 0 and n // p >= 1:
+            return p, n // p
+    return 1, n
+
+
+def pct(x, dec=1):
+    return f"{x * 100:.{dec}f} %".replace(".", ",")
+
+
 # ----------------------------------------------------------------------------- dibujo
 class Lienzo:
     """Escribe en curses y guarda una copia en texto (para --captura)."""
@@ -361,6 +472,33 @@ def barras_v(L, C, y, x, w, h, usos):
         L.put(y + h, cx, f"{i:<2d}"[: paso - 1] if paso == 3 else f"{i % 10}", C.tenue)
 
 
+def curva(L, C, y, x, w, h, xs, ys, attr, marca=None):
+    """Línea y = f(x) en braille (2 × 4 puntos por carácter); xs crecientes, ys en [0, 1]."""
+    if len(xs) < 2:
+        return
+    x0, x1 = xs[0], xs[-1]
+    celdas = {}
+    j = 0
+    for px in range(2 * w):
+        u = x0 + (x1 - x0) * px / (2 * w - 1)
+        while j < len(xs) - 2 and xs[j + 1] < u:
+            j += 1
+        a, b = xs[j], xs[j + 1]
+        v = ys[j] + (ys[j + 1] - ys[j]) * ((u - a) / (b - a) if b > a else 0)
+        py = int(round(max(0.0, min(1.0, v)) * (4 * h - 1)))
+        fila, sub = h - 1 - py // 4, py % 4
+        bits = BRAILLE_IZQ if px % 2 == 0 else BRAILLE_DER
+        celdas[(fila, px // 2)] = celdas.get((fila, px // 2), 0) | bits[sub]
+    if marca is not None and x1 > x0:
+        cm = int(round((marca - x0) / (x1 - x0) * (w - 1)))
+        if 0 <= cm < w:
+            for f in range(h):
+                if (f, cm) not in celdas:
+                    L.put(y + f, x + cm, "┆", C.aviso)
+    for (f, cx), bits in celdas.items():
+        L.put(y + f, x + cx, chr(0x2800 | bits), attr)
+
+
 def corto(n):
     for d, s in ((1_000_000_000, "G"), (1_000_000, "M"), (1_000, "k")):
         if n >= d:
@@ -378,8 +516,12 @@ class Panel:
         ("4", "E1 frente a E2", "e1e2", "las dos seguidas y comparadas"),
         ("5", "Tres niveles · MPI+OpenMP+GPU", "tres", "GPU + CPU de las 3 PC"),
         ("6", "Híbrido · MPI+OpenMP", "hibrido", "un rango por PC, hilos dentro"),
-        ("7", "Resultados medidos", "medidos", "5 repeticiones por punto (H2)"),
+        ("7", "Carrera de backends", "carrera", "serial → OpenMP → MPI → híbrido"),
+        ("8", "Afinidad del híbrido", "afinidad", "el error y su corrección"),
+        ("9", "Riesgo y convergencia", "riesgo", "P(Amax > U) y su intervalo"),
+        ("0", "Resultados medidos", "medidos", "5 repeticiones por punto (H2)"),
     ]
+    SECCIONES = {0: "CLÚSTER · LAS 3 PC", 6: "MASTER · EL PROBLEMA"}
     PISTAS = {
         "hostname": "MPI lanza un proceso en cada PC por SSH y se comunica por TCP en la red del cable. "
                     "Deben aparecer los tres nombres.",
@@ -393,6 +535,14 @@ class Panel:
                 "toman otros. Miren la barra GPU de master.",
         "hibrido": "MPI entre PC y OpenMP dentro de cada una: un rango por PC con todos sus núcleos. El reparto entre "
                    "PC es fijo, así que la PC lenta marca el tiempo.",
+        "carrera": "Los 5 backends en master, uno tras otro y con el mismo N. El serial enciende un solo núcleo "
+                   "(mírenlo arriba); los demás, todos. Al final, el speedup y la prueba V1: mismo k y misma huella "
+                   "del histograma en todos.",
+        "afinidad": "El mismo híbrido dos veces. Con OMP_PROC_BIND=close cada proceso pega sus hilos a los primeros "
+                    "núcleos y se amontonan; con false se reparten. Miren cuántos núcleos se encienden en master.",
+        "riesgo": "El resultado del problema: probabilidad de que el agua acumulada supere U mm en la temporada, con su "
+                  "intervalo de Wilson. Tab elige estación, C o U; ←/→ lo cambia; c corre la convergencia: el "
+                  "intervalo se estrecha como 1/√N.",
         "medidos": "Tiempos medios de 5 repeticiones: E1 frente a E2 con 2 a 16 procesos, en estas PC y en el "
                    "laboratorio (PC iguales), para contrastar.",
     }
@@ -417,6 +567,14 @@ class Panel:
         self.commit = os.environ.get("PP_COMMIT") or git_commit()
         self.guion = [t for t in a.guion.split(",") if t] if a.guion else []
         self.espera_hasta = 0.0
+        self.tmp = Path(tempfile.mkdtemp(prefix="pp_panel_"))
+        self.series = {}  # última carrera y última afinidad terminadas
+        self.configs = [c for c in riesgo.listar_configs(RAIZ / "config") if c["id"] != "ejemplo"]
+        ids = [c["id"] for c in self.configs]
+        self.r_cfg = ids.index("piura_bernal_el_nino") if "piura_bernal_el_nino" in ids else 0
+        base = self.configs[self.r_cfg] if self.configs else {"c": 6.0, "u": 50.0}
+        self.r_c, self.r_u, self.r_campo = base["c"] or 6.0, base["u"] or 50.0, 0
+        self.r_res, self.r_fila, self.r_pendiente, self.conv = None, None, False, None
 
     # --- comandos
     def _mpirun(self):
@@ -487,6 +645,60 @@ class Panel:
             return partes, {h: f"{self._hilos(i)} hilos" for i, h in enumerate(self.alias)}
         raise ValueError(clave)
 
+    def _paso(self, etiqueta, backend, n, procesos=1, hilos=1, afin="false", extra=(), config=None):
+        """Una corrida en master sola (como la sala de control), con su CSV propio."""
+        b = self.a.b
+        csvp = self.tmp / (re.sub(r"\W+", "_", f"{etiqueta}_{len(os.listdir(self.tmp))}") + ".csv")
+        comunes = ["--config", config or self.a.config, "--n", str(n), *extra, "--salida", str(csvp)]
+        env, vars_ = self._env(), []
+        mpi = ["mpirun"] + (["--allow-run-as-root"] if os.geteuid() == 0 else []) + ["--oversubscribe",
+                                                                                    "--bind-to", "none"]
+        if backend == "serial":
+            cmd = [f"{b}/serial/pp_serial", *comunes]
+        elif backend == "openmp":
+            env.update(OMP_PROC_BIND="close", OMP_PLACES="cores")
+            vars_ = ["OMP_PROC_BIND", "OMP_PLACES"]
+            cmd = [f"{b}/openmp/pp_openmp", *comunes, "--hilos", str(hilos)]
+        elif backend in ("mpi_estatico", "mpi_dinamico"):
+            env["OMP_NUM_THREADS"] = "1"
+            vars_ = ["OMP_NUM_THREADS"]
+            cmd = mpi + ["-x", "OMP_NUM_THREADS", "-x", "PP_COMMIT", "-np", str(procesos), f"{b}/mpi/pp_{backend}",
+                         *comunes]
+        else:
+            env.update(OMP_PROC_BIND=afin, OMP_PLACES="cores")
+            vars_ = ["OMP_PROC_BIND", "OMP_PLACES"]
+            cmd = mpi + ["-x", "OMP_PROC_BIND", "-x", "OMP_PLACES", "-x", "PP_COMMIT", "-np", str(procesos),
+                         f"{b}/hybrid/pp_hibrido", *comunes, "--hilos", str(hilos)]
+        return {"etiqueta": etiqueta, "backend": backend, "cmd": cmd, "env": env, "vars": vars_, "csv": csvp,
+                "procesos": procesos, "hilos": hilos}
+
+    def serie(self, clave):
+        h = self._hilos(0)
+        semilla = ["--semilla", str(self.a.semilla)]
+        maestro = {self.alias[0]: {"carrera": "carrera", "afinidad": "afinidad"}.get(clave, "riesgo")}
+        if clave == "carrera":
+            n = min(self.n, N_CARRERA)
+            ph, hh = reparto_hibrido(h)
+            pasos = [self._paso("Serial", "serial", n, extra=semilla),
+                     self._paso("OpenMP", "openmp", n, hilos=h, extra=semilla),
+                     self._paso("MPI E1 estático", "mpi_estatico", n, procesos=h, extra=semilla),
+                     self._paso("MPI E2 dinámico", "mpi_dinamico", n, procesos=h, extra=semilla),
+                     self._paso("Híbrido", "hibrido", n, procesos=ph, hilos=hh, extra=semilla)]
+            return Serie(clave, f"Carrera en {self.alias[0]} · mismo N, uno tras otro", pasos, self.log, maestro)
+        if clave == "afinidad":
+            ph, hh = reparto_hibrido(h)
+            pasos = [self._paso("close · el error", "hibrido", N_AFINIDAD, ph, hh, "close", semilla),
+                     self._paso("false · corregido", "hibrido", N_AFINIDAD, ph, hh, "false", semilla)]
+            return Serie(clave, f"Afinidad del híbrido · {ph} procesos × {hh} hilos", pasos, self.log, maestro)
+        cfg = f"config/{self.configs[self.r_cfg]['id']}.yaml"
+        cap = ["--capacidad", repr(float(self.r_c))]
+        if clave == "explorar":
+            pasos = [self._paso("riesgo", "openmp", N_RIESGO, hilos=h, extra=cap, config=cfg)]
+            return Serie(clave, f"Riesgo · {self.configs[self.r_cfg]['id']} · C = {self.r_c:g}", pasos, self.log, maestro)
+        extra = ["--config-id", "0", *cap, "--umbral", repr(float(self.r_u))]  # prefijos entre sí, como la sala
+        pasos = [self._paso(f"N {corto(n)}", "openmp", n, hilos=h, extra=extra, config=cfg) for n in NS_CONV]
+        return Serie(clave, f"Convergencia · C = {self.r_c:g} · U = {self.r_u:g} mm", pasos, self.log, maestro)
+
     TITULOS = {"hostname": "Comprobar el clúster", "e1": "MPI E1 · reparto estático", "e2": "MPI E2 · reparto dinámico",
                "tres": "Tres niveles · MPI + OpenMP + GPU", "hibrido": "Híbrido · MPI + OpenMP"}
 
@@ -495,6 +707,18 @@ class Panel:
             return
         if clave == "medidos":
             self.vista = "medidos"
+            return
+        if clave == "riesgo":
+            self.vista = "riesgo"
+            if self.r_res is None:
+                self.r_pendiente = True
+            return
+        if clave in ("carrera", "afinidad", "convergencia"):
+            self.corrida = self.serie(clave)
+            if clave == "convergencia":
+                self.conv = self.corrida
+            else:
+                self.vista = "corrida"
             return
         if clave == "e1e2":
             self.cola = ["e2"]
@@ -505,6 +729,21 @@ class Panel:
 
     def tick(self):
         c = self.corrida
+        if isinstance(c, Serie):
+            if c.activa:
+                m = self.monitores[0]
+                if m.ok and m.uso and time.time() - c.t_paso > 1.0:  # sin el arranque de mpirun
+                    c.muestras[c.actual].append(sum(m.uso))
+                    c.vectores[c.actual].append(list(m.uso))
+            elif c.clave in ("carrera", "afinidad"):
+                self.series[c.clave] = c
+            elif c.clave == "explorar" and c.resultados[0] and c.resultados[0].get("hist") and self.r_fila is not c:
+                self.r_res = riesgo.curva_riesgo(c.resultados[0]["hist"])
+                self.r_fila = c
+        if self.r_pendiente and not (c and c.activa):
+            self.r_pendiente = False
+            self.corrida = self.serie("explorar")
+            return
         if c and not c.activa and c.clave not in ("hostname",) and self.historial.get(c.clave) is not c:
             if c.rc == 0 and c.res and c.res["tiempo"]:
                 self.historial[c.clave] = c
@@ -599,16 +838,25 @@ class Panel:
     def _menu(self, L, C, y, x, h, w):
         caja(L, C, y, x, h, w, "menú")
         activa = self.corrida is not None and self.corrida.activa
-        paso = 2 if h >= len(self.MENU) * 2 + 9 else 1  # compacto en terminales bajas
+        libre = h - 7
+        nsec = len(self.SECCIONES)
+        paso = 2 if libre >= len(self.MENU) * 2 + nsec * 2 else 1  # compacto en terminales bajas
+        secciones = libre >= len(self.MENU) * paso + nsec * 2
+        yy = y + 1
         for i, (k, nombre, _, desc) in enumerate(self.MENU):
-            yy = y + 1 + i * paso
+            if secciones and i in self.SECCIONES:
+                if i:
+                    yy += 1
+                L.put(yy, x + 2, self.SECCIONES[i][: w - 4], C.titulo)
+                yy += 1
             sel = i == self.sel
             attr = C.sel if sel else (C.tenue if activa else C.texto)
             L.put(yy, x + 2, f" {k} {nombre} ".ljust(w - 4), attr)
             if paso == 2:
                 L.put(yy + 1, x + 4, desc[: w - 6], C.tenue)
+            yy += paso
         pista = self.PISTAS.get(self.MENU[self.sel][2], "")
-        ytop = y + 2 + len(self.MENU) * paso
+        ytop = yy + 1
         if pista and ytop + 3 < y + h - 6:
             L.put(ytop, x + 2, "Qué mirar", C.aviso)
             for i, linea in enumerate(envolver(pista, w - 5)[: y + h - 7 - ytop]):
@@ -629,8 +877,10 @@ class Panel:
     def _derecha(self, L, C, y, x, h, w):
         if self.vista == "medidos":
             return self._medidos(L, C, y, x, h, w)
+        if self.vista == "riesgo":
+            return self._riesgo(L, C, y, x, h, w)
         c = self.corrida
-        if c is None:
+        if c is None or self.vista == "inicio":
             caja(L, C, y, x, h, w, "demo")
             lineas = [
                 ("Monte Carlo de inundación: millones de temporadas de lluvia independientes.", C.texto),
@@ -651,9 +901,228 @@ class Panel:
             for i, t in enumerate(c.lineas[-(h - 2):]):
                 L.put(y + 1 + i, x + 2, t[: w - 4], C.texto)
             return
+        if isinstance(c, Serie) and c.clave not in ("carrera", "afinidad"):
+            return self._riesgo(L, C, y, x, h, w)
+        if isinstance(c, Serie):
+            return self._carrera(L, C, y, x, h, w, c) if c.clave == "carrera" else self._afinidad(L, C, y, x, h, w, c)
         if c.activa:
             return self._en_curso(L, C, y, x, h, w, c)
         return self._resultado(L, C, y, x, h, w, c)
+
+    def _marco_serie(self, L, C, y, x, h, w, c):
+        if c.activa:
+            caja(L, C, y, x, h, w, c.titulo, C.aviso, "k para detener")
+        else:
+            caja(L, C, y, x, h, w, c.titulo, C.ok if c.rc == 0 else C.mal,
+                 f"{c.fin - c.inicio:.1f} s · l: salida" if w < 100 else
+                 f"{c.fin - c.inicio:.1f} s de pared · l: salida completa")
+
+    def _estado_paso(self, L, C, fila, xx, c, i):
+        """Escribe «calculando…» o «en espera» si el paso i no tiene resultado; devuelve el resultado o None."""
+        r = c.resultados[i]
+        if r and "tiempo" in r:
+            return r
+        if r:
+            L.put(fila, xx, f"falló (código {r['rc']}) · l: salida", C.mal)
+        elif c.activa and i == c.actual:
+            t = time.time() - c.t_paso
+            L.put(fila, xx, f"{SPIN[int(t * 10) % len(SPIN)]} calculando… {t:5.1f} s", C.aviso)
+        else:
+            L.put(fila, xx, "en espera" if c.activa else "—", C.tenue)
+        return None
+
+    def _carrera(self, L, C, y, x, h, w, c):
+        self._marco_serie(L, C, y, x, h, w, c)
+        h0 = self._hilos(0)
+        n = c.pasos[0]["cmd"][c.pasos[0]["cmd"].index("--n") + 1]
+        L.put(y + 1, x + 3, f"N = {corto(int(n))} en cada backend · {self.alias[0]} con {h0} núcleos · speedup frente "
+                            f"al serial de esta carrera (ideal {h0}×)"[: w - 6], C.tenue)
+        fila = y + 3
+        ancho = w >= 100  # en terminales angostas se omiten «CPU activas» y la huella
+        tx = x + (51 if ancho else 35)
+        bw = max(6, w - (96 if ancho else 56))
+        L.put(fila, x + 3, "backend          recursos       " + ("CPU activas" if ancho else ""), C.titulo)
+        L.put(fila, tx, "tiempo", C.titulo)
+        L.put(fila, tx + 2 + bw, "        speedup" + ("        k   huella" if ancho else ""), C.titulo)
+        serial = c.resultados[0]["tiempo"] if c.resultados[0] and "tiempo" in c.resultados[0] else None
+        tmax = serial or max((r["tiempo"] for r in c.resultados if r and "tiempo" in r), default=1)
+        colores = [C.tenue, C.pc[0], C.aviso, C.ok, C.acento]
+        for i, pso in enumerate(c.pasos):
+            fila += 1
+            rec = {"serial": "1 núcleo", "openmp": f"{pso['hilos']} hilos"}.get(
+                pso["backend"], f"{pso['procesos']} procesos" if pso["backend"] != "hibrido"
+                else f"{pso['procesos']} × {pso['hilos']} hilos")
+            L.put(fila, x + 3, f"{pso['etiqueta']:<16} {rec:<14}", colores[i % len(colores)] | curses.A_BOLD)
+            occ = c.ocupacion(i)
+            if occ is not None and ancho:
+                L.put(fila, x + 35, f"≈ {occ:4.1f}", C.nivel(occ / max(1, len(self.monitores[0].uso))))
+            r = self._estado_paso(L, C, fila, tx, c, i)
+            if not r:
+                continue
+            barra(L, fila, tx, bw, r["tiempo"] / tmax, colores[i % len(colores)], C.tenue, "█", " ")
+            L.put(fila, tx + 1 + bw, f"{r['tiempo']:6.2f} s", C.texto)
+            if serial:
+                L.put(fila, tx + 12 + bw, f"{serial / r['tiempo']:5.2f}×", C.ok if i else C.tenue)
+            if ancho:
+                L.put(fila, tx + 19 + bw, f"{r['k']:>9}", C.texto)
+                L.put(fila, tx + 29 + bw, r["huella"], C.tenue)
+        fila += 2
+        hechos = [r for r in c.resultados if r and "tiempo" in r]
+        if hechos and not c.activa:
+            ks, hs = {r["k"] for r in hechos}, {r["huella"] for r in hechos}
+            if len(hechos) == len(c.pasos) and len(ks) == 1 and len(hs) == 1:
+                L.put(fila, x + 3, f"✔ V1 · los {len(hechos)} backends dan el mismo k = {hechos[0]['k']} "
+                                   f"(p̂ = {pct(hechos[0]['p'])}) y la misma huella"[: w - 6], C.ok)
+            elif len(ks) > 1 or len(hs) > 1:
+                L.put(fila, x + 3, "✘ V1 · los backends no coinciden: revisar la salida (l)", C.mal)
+        elif c.activa:
+            L.put(fila, x + 3, "Miren arriba el recuadro de master: cuántos núcleos enciende cada backend.", C.texto)
+        if serial and fila + len(c.pasos) + 3 < y + h - 4:
+            fila += 2
+            L.put(fila, x + 3, "Speedup", C.titulo)
+            L.put(fila, x + 12, f"(┆ = ideal {h0}×, un núcleo por unidad)", C.tenue)
+            sw = w - 34
+            for i, pso in enumerate(c.pasos):
+                fila += 1
+                r = c.resultados[i]
+                L.put(fila, x + 3, pso["etiqueta"][:16], colores[i % len(colores)])
+                if r and "tiempo" in r:
+                    s = serial / r["tiempo"]
+                    barra(L, fila, x + 20, sw, s / (h0 * 1.15), colores[i % len(colores)], C.tenue, "█", " ")
+                    L.put(fila, x + 21 + sw, f"{s:5.2f}×", C.texto)
+                L.put(fila, x + 20 + int(round(sw / 1.15)), "┆", C.aviso)
+        self._pista(L, C, y, x, h, w, "carrera")
+
+    def _afinidad(self, L, C, y, x, h, w, c):
+        self._marco_serie(L, C, y, x, h, w, c)
+        ncpu = max(1, len(self.monitores[0].uso))
+        pso = c.pasos[0]
+        L.put(y + 1, x + 3, f"N = {corto(N_AFINIDAD)} · {pso['procesos']} procesos × {pso['hilos']} hilos "
+                            f"en {self.alias[0]} · mpirun --bind-to none"[: w - 6], C.tenue)
+        fila = y + 3
+        bw = max(10, w - 62)
+        L.put(fila, x + 3, "OMP_PROC_BIND", C.titulo)
+        L.put(fila, x + 25, "CPU activas", C.titulo)
+        L.put(fila, x + 28 + bw, "tiempo", C.titulo)
+        for i, p in enumerate(c.pasos):
+            fila += 2
+            L.put(fila, x + 3, p["etiqueta"], (C.mal if i == 0 else C.ok))
+            occ = c.ocupacion(i)
+            if occ is not None:
+                barra(L, fila, x + 25, bw, occ / ncpu, C.nivel(occ / ncpu), C.tenue)
+                L.put(fila + 1, x + 25, f"≈ {occ:.1f} de {ncpu} CPU", C.tenue)
+            r = self._estado_paso(L, C, fila, x + 28 + bw, c, i)
+            if r:
+                L.put(fila, x + 28 + bw, f"{r['tiempo']:6.2f} s", C.texto)
+        fila += 2
+        vs = [c.uso_medio(i) for i in range(len(c.pasos))]
+        if any(vs) and fila + 6 < y + h - 4:
+            L.put(fila, x + 3, f"Uso medio de cada CPU de {self.alias[0]} durante cada corrida", C.titulo)
+            mitad = (w - 6) // 2
+            for i, v in enumerate(vs):
+                xx = x + 3 + i * mitad
+                L.put(fila + 1, xx, c.pasos[i]["etiqueta"], C.mal if i == 0 else C.ok)
+                barras_v(L, C, fila + 2, xx, mitad - 2, 4, v)
+            fila += 8
+        a, b = c.resultados
+        if a and b and "tiempo" in a and "tiempo" in b:
+            L.put(fila, x + 3, f"Con close los hilos se amontonan en los mismos núcleos: {a['tiempo'] / b['tiempo']:.1f}× "
+                               f"más lento. Mismo resultado: k = {a['k']} en los dos."[: w - 6],
+                  C.aviso if a["k"] == b["k"] else C.mal)
+        self._pista(L, C, y, x, h, w, "afinidad")
+
+    def _riesgo(self, L, C, y, x, h, w):
+        caja(L, C, y, x, h, w, "Riesgo de inundación", C.borde,
+             "Tab campo · ←/→ cambia · c convergencia · q volver" if w >= 100 else "")
+        limite = y + h - 1 - 3
+        cfg = self.configs[self.r_cfg] if self.configs else {"estacion": "?", "regimen": "?", "id": "?"}
+        corto_ = w < 100
+        campos = [("" if corto_ else "Estación", f"{cfg['estacion']} · {cfg['regimen'].replace('_', ' ')}"),
+                  ("C" if corto_ else "Capacidad C", f"{self.r_c:g} mm/día"), ("U" if corto_ else "Umbral U",
+                                                                                 f"{self.r_u:g} mm")]
+        xx, fila = x + 3, y + 1
+        for i, (et, val) in enumerate(campos):
+            if et:
+                L.put(fila, xx, et, C.tenue)
+                xx += len(et) + 1
+            txt = f"‹ {val} ›"
+            L.put(fila, xx, txt, C.sel if i == self.r_campo else C.acento)
+            xx += len(txt) + (1 if corto_ else 3)
+        c = self.corrida
+        fila += 2
+        if isinstance(c, Serie) and c.clave == "explorar" and c.activa:
+            t = time.time() - c.inicio
+            L.put(fila, x + 3, f"{SPIN[int(t * 10) % len(SPIN)]} calculando la curva con N = {corto(N_RIESGO)}…",
+                  C.aviso)
+        elif isinstance(c, Serie) and c.clave == "explorar" and c.rc:
+            L.put(fila, x + 3, f"El cálculo falló (código {c.rc}); l muestra la salida.", C.mal)
+        elif self.r_res is None:
+            L.put(fila, x + 3, "Sin curva todavía.", C.tenue)
+        if self.r_res is None or not self.r_res["u"]:
+            self._pista(L, C, y, x, h, w, "riesgo")
+            return
+        cv, u = self.r_res, int(round(self.r_u))
+        if 1 <= u <= len(cv["u"]):
+            p, lo, hi = cv["p"][u - 1], cv["lo"][u - 1], cv["hi"][u - 1]
+        else:
+            p, (lo, hi) = 0.0, riesgo.wilson(0, cv["n"])
+        if not (c and c.clave == "explorar" and c.activa):
+            r = self.r_fila.resultados[0]
+            L.put(fila, x + 3, f"P(Amax > {u} mm) =", C.texto)
+            L.put(fila, x + 22, pct(p), C.ok | curses.A_BOLD)
+            intervalo = f"[{pct(lo, 2)}, {pct(hi, 2)}]"
+            detalle = intervalo if corto_ else f"Wilson 95 % {intervalo} · N = {corto(cv['n'])} · "                                                f"{r['tiempo']:.2f} s".replace(".", ",")
+            L.put(fila, x + 32, detalle[: w - 35], C.tenue)
+        fila += 2
+        gh = max(3, min(8, h - 21))
+        umax = next((uu for uu, pp in zip(cv["u"], cv["p"]) if pp < 0.01), cv["u"][-1])
+        umax = min(cv["u"][-1], max(umax, u + 20))
+        xs = [0] + [uu for uu in cv["u"] if uu <= umax]
+        ys = [1.0] + cv["p"][: len(xs) - 1]
+        pw = w - 14
+        if fila + gh + 1 < limite:
+            L.put(fila, x + 3, "100 %", C.tenue)
+            L.put(fila + gh - 1, x + 3, "  0 %", C.tenue)
+            curva(L, C, fila, x + 10, pw, gh, xs, ys, C.pc[0], marca=u)
+            ejes = f"0 mm{'':>{max(1, pw // 2 - 6)}}{umax // 2} mm"
+            L.put(fila + gh, x + 10, ejes, C.tenue)
+            L.put(fila + gh, x + 10 + pw - len(f"{umax} mm"), f"{umax} mm", C.tenue)
+            L.put(fila + gh, x + 10 + max(0, min(pw - 6, int(u / max(1, umax) * (pw - 1)) - 1)), f"U", C.aviso)
+            fila += gh + 2
+        if fila >= limite:
+            self._pista(L, C, y, x, h, w, "riesgo")
+            return
+        L.put(fila, x + 3, "Convergencia: la misma P con N creciente (c)", C.titulo)
+        conv = self.conv
+        if conv is None:
+            L.put(fila + 1, x + 5, f"Pulsa c: N = {corto(NS_CONV[0])} … {corto(NS_CONV[-1])} con este C y este U; "
+                                   "el intervalo se estrecha como 1/√N."[: w - 8], C.tenue)
+            self._pista(L, C, y, x, h, w, "riesgo")
+            return
+        hechos = [r for r in conv.resultados if r and "tiempo" in r]
+        a = min((r["lo"] for r in hechos), default=0.0)
+        b = max((r["hi"] for r in hechos), default=1.0)
+        if b - a < 0.01:
+            a, b = max(0.0, (a + b) / 2 - 0.005), min(1.0, (a + b) / 2 + 0.005)
+        bw = max(10, w - 44)
+        for i, n in enumerate(NS_CONV):
+            fila += 1
+            if fila >= limite:
+                break
+            L.put(fila, x + 5, f"N = {corto(n):>4}", C.texto)
+            r = self._estado_paso(L, C, fila, x + 16, conv, i)
+            if not r:
+                continue
+
+            def pos(v):
+                return x + 16 + int(round((v - a) / (b - a) * (bw - 1)))
+            i0, i1, ip = pos(r["lo"]), pos(r["hi"]), pos(r["p"])
+            L.put(fila, i0, "─" * max(1, i1 - i0 + 1), C.tenue)
+            L.put(fila, i0, "├", C.tenue)
+            L.put(fila, i1, "┤", C.tenue)
+            L.put(fila, ip, "●", C.ok)
+            L.put(fila, x + 18 + bw, f"{pct(r['p'], 2)} ± {pct((r['hi'] - r['lo']) / 2, 2)}", C.texto)
+        self._pista(L, C, y, x, h, w, "riesgo")
 
     def _en_curso(self, L, C, y, x, h, w, c):
         caja(L, C, y, x, h, w, c.titulo, C.aviso, "k para detener")
@@ -832,8 +1301,12 @@ class Panel:
 
     def _pie(self, L, C):
         y = L.h - 1
-        partes = [("↑↓", "elegir"), ("Enter/1-7", "ejecutar"), ("+ −", "N"), ("p", "procesos"), ("v", "V1"),
-                  ("l", "salida"), ("k", "detener"), ("q", "salir")]
+        if self.vista == "riesgo":
+            partes = [("Tab", "campo"), ("← →", "cambiar"), ("c", "convergencia"), ("↑↓", "elegir"),
+                      ("Enter/0-9", "ejecutar"), ("k", "detener"), ("q", "volver")]
+        else:
+            partes = [("↑↓", "elegir"), ("Enter/0-9", "ejecutar"), ("+ −", "N"), ("p", "procesos"), ("v", "V1"),
+                      ("l", "salida"), ("k", "detener"), ("q", "salir")]
         x = 1
         for tecla, texto in partes:
             L.put(y, x, tecla, C.acento)
@@ -844,10 +1317,13 @@ class Panel:
     def tecla(self, k):
         activa = self.corrida is not None and self.corrida.activa
         if k in (ord("q"), 27):
-            if self.vista in ("medidos", "salida"):
-                self.vista = "corrida" if self.corrida else "inicio"
+            if self.vista in ("medidos", "salida", "riesgo"):
+                serie_riesgo = isinstance(self.corrida, Serie) and self.corrida.clave in ("explorar", "convergencia")
+                self.vista = "corrida" if self.corrida and not serie_riesgo else "inicio"
                 return True
             return activa  # no se sale con una corrida en marcha
+        if self.vista == "riesgo" and self._tecla_riesgo(k, activa):
+            return True
         if k == ord("k") and activa:
             self.cola = []
             self.corrida.detener()
@@ -859,8 +1335,8 @@ class Panel:
             self.sel = (self.sel + 1) % len(self.MENU)
         elif k in (curses.KEY_ENTER, 10, 13, ord(" ")):
             self.ejecutar(self.MENU[self.sel][2])
-        elif ord("1") <= k <= ord(str(len(self.MENU))):
-            self.sel = k - ord("1")
+        elif 0 <= k < 256 and chr(k) in [m[0] for m in self.MENU]:
+            self.sel = [m[0] for m in self.MENU].index(chr(k))
             self.ejecutar(self.MENU[self.sel][2])
         elif k in (ord("+"), ord("=")) and not activa:
             self.n = next((n for n in NS if n > self.n), self.n)
@@ -870,6 +1346,32 @@ class Panel:
             self.verificar = not self.verificar
         elif k == ord("p") and not activa:
             self.p = PROCESOS[(PROCESOS.index(self.p) + 1) % len(PROCESOS)] if self.p in PROCESOS else PROCESOS[0]
+        return True
+
+    def _tecla_riesgo(self, k, activa):
+        """Teclas propias del explorador de riesgo; True si la tecla se usó."""
+        if k == 9:
+            self.r_campo = (self.r_campo + 1) % 3
+            return True
+        if k == ord("c"):
+            if not activa:
+                self.ejecutar("convergencia")
+            return True
+        if k not in (curses.KEY_LEFT, curses.KEY_RIGHT):
+            return False
+        d = 1 if k == curses.KEY_RIGHT else -1
+        if self.r_campo == 0 and self.configs:
+            self.r_cfg = (self.r_cfg + d) % len(self.configs)
+            self.r_pendiente, self.conv = True, None
+        elif self.r_campo == 1:
+            caps = sorted(set(CAPS) | {self.r_c})
+            i = caps.index(self.r_c) + d
+            if 0 <= i < len(caps):
+                self.r_c = caps[i]
+                self.r_pendiente, self.conv = True, None
+        else:
+            self.r_u = max(5.0, min(500.0, self.r_u + 5 * d))
+            self.conv = None
         return True
 
     def guion_paso(self):
@@ -892,6 +1394,8 @@ class Panel:
             return 10
         if t == "abajo":
             return curses.KEY_DOWN
+        if t in ("der", "izq", "tab", "conv"):
+            return {"der": curses.KEY_RIGHT, "izq": curses.KEY_LEFT, "tab": 9, "conv": ord("c")}[t]
         return ord(t[0])
 
     def cerrar(self):
@@ -900,6 +1404,7 @@ class Panel:
         self.gpu.detener()
         if self.corrida:
             self.corrida.detener()
+        shutil.rmtree(self.tmp, ignore_errors=True)
 
 
 def leer_t1(ruta):
