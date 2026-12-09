@@ -590,12 +590,13 @@ class Panel:
         ("4", "E1 frente a E2", "e1e2", "las dos seguidas y comparadas"),
         ("5", "Tres niveles · MPI+OpenMP+GPU", "tres", "GPU + CPU de las 3 PC"),
         ("6", "Híbrido · MPI+OpenMP", "hibrido", "un rango por PC, hilos dentro"),
+        ("c", "Carrera en el clúster", "carrera3", "los 4 paralelos, mismo N: ¿quién gana?"),
         ("7", "Carrera de backends", "carrera", "serial → OpenMP → MPI → híbrido"),
         ("8", "Afinidad del híbrido", "afinidad", "el error y su corrección"),
         ("9", "Riesgo y convergencia", "riesgo", "P(Amax > U) y su intervalo"),
         ("0", "Resultados medidos", "medidos", "5 repeticiones por punto (H2)"),
     ]
-    SECCIONES = {0: "CLÚSTER · LAS 3 PC", 6: "MASTER · EL PROBLEMA"}
+    SECCIONES = {0: "CLÚSTER · LAS 3 PC", 7: "MASTER · EL PROBLEMA"}
     PISTAS = {
         "hostname": "MPI lanza un proceso en cada PC por SSH y se comunica por TCP en la red del cable. "
                     "Deben aparecer los tres nombres.",
@@ -609,6 +610,9 @@ class Panel:
                 "toman otros. Miren la barra GPU de master.",
         "hibrido": "MPI entre PC y OpenMP dentro de cada una: un rango por PC con todos sus núcleos. El reparto entre "
                    "PC es fijo, así que la PC lenta marca el tiempo.",
+        "carrera3": "E1, E2, híbrido y tres niveles, uno tras otro, con el mismo N y todos los núcleos de las 3 PC "
+                    "(tres niveles suma la GPU de master). La barra más larga es la más rápida; a la derecha, cuánto "
+                    "hizo cada PC. Al final: mismo k en todos y quién ganó.",
         "carrera": "Los 5 backends en master, uno tras otro y con el mismo N. El serial enciende un solo núcleo "
                    "(mírenlo arriba); los demás, todos. Al final, el speedup y la prueba V1: mismo k y misma huella "
                    "del histograma en todos.",
@@ -637,6 +641,7 @@ class Panel:
         self.cola = []
         self.reps, self.rep, self.rep_clave, self.pausa_hasta = a.repeticiones, (0, 0), None, 0.0
         self.relato = not a.sin_relato
+        self.c3, self.c3_activa = None, False  # carrera en el clúster: {n, corridas{clave: Corrida}}
         self.log = Path(a.log)
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self.t1 = leer_t1(a.t1_csv)
@@ -674,6 +679,16 @@ class Panel:
         r[0] += p - sum(r)
         return r
 
+    def _reparto_actual(self):
+        """En la carrera del clúster, un rango MPI por núcleo físico de cada PC (los mismos núcleos que usan el
+        híbrido y tres niveles); fuera de ella, el reparto de siempre con p procesos."""
+        if self.c3_activa:
+            return [self._hilos(i) for i in range(len(self.alias))]
+        return self._reparto(self.p)
+
+    def _n_actual(self):
+        return max(self.n, 50_000_000) if self.c3_activa else self.n  # tres niveles exige N ≥ 5e7
+
     def _hilos(self, i):
         return self.nucleos[i] if i < len(self.nucleos) and self.nucleos[i] else 2
 
@@ -688,13 +703,14 @@ class Panel:
                 return mpi + ["-np", str(len(self.alias)), "hostname"], {h: "hostname" for h in self.alias}
             return mpi + ["--host", ",".join(f"{h}:1" for h in self.alias), "-np", str(len(self.alias)),
                           "--map-by", "node", "hostname"], {h: "hostname" for h in self.alias}
+        n_c = self._n_actual()
         if clave in ("e1", "e2"):
             exe = f"{b}/mpi/pp_mpi_estatico" if clave == "e1" else f"{b}/mpi/pp_mpi_dinamico"
-            rep = self._reparto(self.p)
+            rep = self._reparto_actual()
             ocupa = {h: f"{k} proc." for h, k in zip(self.alias, rep) if k}
             hosts = [] if self.a.local else ["--host", ",".join(f"{h}:{k}" for h, k in zip(self.alias, rep) if k),
                                              "--map-by", "slot"]
-            return mpi + hosts + ["-np", str(self.p), exe, "--n", str(self.n)] + comun, ocupa
+            return mpi + hosts + ["-np", str(sum(rep)), exe, "--n", str(n_c)] + comun, ocupa
         if clave == "tres":
             n = max(self.n, 50_000_000)
             exe = f"{g}/tres_niveles/pp_mpi_omp_cuda"
@@ -713,7 +729,7 @@ class Panel:
             return partes, ocupa
         if clave == "hibrido":
             exe = f"{b}/hybrid/pp_hibrido"
-            arg = ["--n", str(self.n)] + comun
+            arg = ["--n", str(n_c)] + comun
             if self.a.local:
                 return mpi + ["--bind-to", "none", "-np", str(len(self.alias)), exe, "--hilos", "2"] + arg, \
                     {h: "1 rango" for h in self.alias}
@@ -785,6 +801,7 @@ class Panel:
             return
         if not desde_cola:
             self.cola, self.pausa_hasta, self.rep, self.rep_clave = [], 0.0, (0, 0), None
+            self.c3_activa = False
         if clave == "medidos":
             self.vista = "medidos"
             return
@@ -803,6 +820,11 @@ class Panel:
         if desde_cola:
             if clave == self.rep_clave:
                 self.rep = (self.rep[0] + 1, self.rep[1])
+        elif clave == "carrera3":
+            self.c3_activa = True
+            self.c3 = dict(n=self._n_actual(), corridas={})
+            self.cola = ["e2", "hibrido", "tres"]
+            clave = "e1"
         elif clave == "e1e2":
             self.cola = ["e2"] + ["e1", "e2"] * (self.reps - 1)
             clave = "e1"
@@ -813,6 +835,9 @@ class Panel:
         cmd, ocupa = self.construir(clave)
         n = int(cmd[cmd.index("--n") + 1]) if "--n" in cmd else 0
         self.corrida = Corrida(clave, self.TITULOS[clave], cmd, self._env(), self.log, ocupa, self._mapa(clave), n)
+        self.corrida.c3 = self.c3_activa
+        if self.c3_activa:
+            self.c3["corridas"][clave] = self.corrida
         self.vista = "corrida"
 
     def _mapa(self, clave):
@@ -821,7 +846,7 @@ class Panel:
         En --local todo corre en esta PC; el relato usa igual el reparto de las 3 PC para poder ensayar."""
         a0 = self.alias[0]
         if clave in ("e1", "e2"):
-            return [h for h, k in zip(self.alias, self._reparto(self.p)) for _ in range(k)]
+            return [h for h, k in zip(self.alias, self._reparto_actual()) for _ in range(k)]
         if clave == "tres":
             return [a0] * 3 if self.a.local else [a0, f"la GPU de {a0}", a0] + self.alias[1:]
         if clave == "hibrido":
@@ -845,9 +870,10 @@ class Panel:
             self.r_pendiente = False
             self.corrida = self.serie("explorar")
             return
-        if c and not c.activa and c.clave not in ("hostname",) and self.historial.get(c.clave) is not c:
-            if c.rc == 0 and c.res and c.res["tiempo"]:
-                self.historial[c.clave] = c
+        if c and not c.activa and c.clave not in ("hostname",) and not getattr(c, "visto", False):
+            c.visto = True
+            if c.rc == 0 and c.res and c.res["tiempo"] and not getattr(c, "c3", False):
+                self.historial[c.clave] = c  # la carrera usa otro reparto: no se mezcla con E1 frente a E2
             if self.cola and c.rc == 0:
                 if not self.pausa_hasta:  # con 1 repetición, E2 sigue a E1 sin pausa (como antes)
                     self.pausa_hasta = time.time() + (PAUSA_REP if self.rep[1] > 1 else 0.01)
@@ -954,7 +980,12 @@ class Panel:
         paso = 2 if libre >= len(self.MENU) * 2 + nsec * 2 else 1  # compacto en terminales bajas
         secciones = libre >= len(self.MENU) * paso + nsec * 2
         yy = y + 1
-        for i, (k, nombre, _, desc) in enumerate(self.MENU):
+        items = list(enumerate(self.MENU))
+        cabe = libre  # filas entre el borde de arriba y la línea de N / p / v / r
+        if not secciones and len(items) > cabe:  # terminal baja: el menú se desplaza con la selección
+            ini = min(max(0, self.sel - cabe // 2), len(items) - cabe)
+            items = items[ini:ini + cabe]
+        for i, (k, nombre, _, desc) in items:
             if secciones and i in self.SECCIONES:
                 if i:
                     yy += 1
@@ -1019,9 +1050,168 @@ class Panel:
             return self._riesgo(L, C, y, x, h, w)
         if isinstance(c, Serie):
             return self._carrera(L, C, y, x, h, w, c) if c.clave == "carrera" else self._afinidad(L, C, y, x, h, w, c)
+        if getattr(c, "c3", False) and self.c3:
+            return self._carrera_cluster(L, C, y, x, h, w)
         if c.activa:
             return self._en_curso(L, C, y, x, h, w, c)
         return self._resultado(L, C, y, x, h, w, c)
+
+    C3_NOMBRES = [("e1", "MPI E1 · estático"), ("e2", "MPI E2 · dinámico"), ("hibrido", "Híbrido MPI+OpenMP"),
+                  ("tres", "Tres niveles + GPU")]
+
+    def grupos(self, c):
+        """Trabajo por PC de una corrida terminada: {nombre: {rangos, n, bloques, t, hilos}} (la GPU aparte)."""
+        r = c.res
+        grupos = {}
+        if not r or not r["rangos"]:
+            return grupos
+        for q in r["rangos"]:
+            rr = int(q.get("rango", -1))
+            rol = r["roles"].get(q.get("rango"), ("", ""))[0]
+            nl = float(q.get("n_local", 0))
+            if rol == "maestro" or (c.clave == "e2" and rr == 0 and nl == 0):
+                continue
+            if self.a.local and c.mapa:
+                nombre = c.pc(rr)
+            else:
+                k = self.indice_pc(q.get("nodo"))
+                nombre = self.monitores[k].alias if k >= 0 else q.get("nodo", "?")
+            if rol == "gpu":
+                nombre = f"la GPU de {nombre}"
+            g = grupos.setdefault(nombre, dict(rangos=0, n=0.0, bloques=0, t=0.0, hilos=q.get("hilos", "")))
+            g["rangos"] += 1
+            g["n"] += nl
+            g["bloques"] += int(float(q.get("bloques", 0) or 0))
+            g["t"] = max(g["t"], float(q.get("t_computo", 0)))
+        return grupos
+
+    @staticmethod
+    def avance(c):
+        """Fracción ya repartida o hecha de una corrida en curso (líneas [prog])."""
+        if c.bloques and c.n and c.tam_bloque:
+            return min(1.0, sum(c.bloques.values()) * c.tam_bloque / c.n)
+        if c.avance and c.n:
+            return min(1.0, sum(h for h, _ in c.avance.values()) / c.n)
+        return 0.0
+
+    def _carrera_cluster(self, L, C, y, x, h, w):
+        c3, N = self.c3, self.c3["n"]
+        corr = c3["corridas"]
+        en_marcha = any(k.activa for k in corr.values()) or bool(self.cola)
+        nuc = sum(self._hilos(i) for i in range(len(self.alias)))
+        caja(L, C, y, x, h, w, "Carrera en el clúster" + (" (simulada en esta PC)" if self.a.local else ""),
+             C.aviso if en_marcha else C.ok, f"N = {corto(N)} para todos · l: salida")
+        L.put(y + 1, x + 3, (f"Uno tras otro, con los {nuc} núcleos de las {len(self.alias)} PC; tres niveles suma la GPU "
+                             "de master.")[: w - 6], C.tenue)
+        fin = {k: v for k, v in corr.items() if not v.activa and v.rc == 0 and v.res and v.res["tiempo"]}
+        tiempos = {k: v.res["tiempo"] for k, v in fin.items()}
+        t_seq = self.t1[0] * N / self.t1[1] if self.t1 else None
+        t_min = min(tiempos.values()) if tiempos else None
+        # columnas: nombre 20 · tiempo 10 · speedup 8 · velocidad · reparto por PC
+        resto = w - 49
+        bv = max(10, resto * 3 // 5)
+        br = max(8, resto - bv - 3)
+        xt, xs = x + 26, x + 36
+        xv, xr = x + 45, x + 45 + bv + 3
+        fila = y + 3
+        L.put(fila, x + 3, "programa", C.titulo)
+        L.put(fila, xt, "tiempo", C.titulo)
+        L.put(fila, xs, "speedup", C.titulo)
+        L.put(fila, xv, "velocidad (más larga = más rápida)"[:bv], C.titulo)
+        L.put(fila, xr, "quién calculó"[:br], C.titulo)
+        paso = 2 if h >= 24 else 1
+        if t_seq:
+            fila += paso
+            L.put(fila, x + 5, "Secuencial (T1)", C.tenue)
+            L.put(fila, xt, f"{t_seq:7.1f} s", C.tenue)
+            L.put(fila, xs, "   1,0×", C.tenue)
+            barra(L, fila, xv, bv, (t_min / t_seq) if t_min else 0, C.tenue, C.tenue, "█", " ")
+            L.put(fila, xr, "1 núcleo de master"[:br], C.tenue)
+        for clave, nombre in self.C3_NOMBRES:
+            fila += paso
+            c = corr.get(clave)
+            gana = bool(tiempos) and len(tiempos) == len(self.C3_NOMBRES) and tiempos.get(clave) == t_min
+            L.put(fila, x + 3, ("★ " if gana else "  ") + nombre, C.ok if gana else C.texto)
+            if clave in tiempos:
+                t = tiempos[clave]
+                L.put(fila, xt, f"{t:7.2f} s", C.ok if gana else C.texto)
+                if t_seq:
+                    L.put(fila, xs, f"{t_seq / t:6.1f}×".replace(".", ","), C.ok if gana else C.acento)
+                barra(L, fila, xv, bv, t_min / t, C.ok if gana else C.acento, C.tenue, "█", " ")
+                self._reparto_pc(L, C, fila, xr, br, c)
+            elif c is not None and c.activa:
+                t = time.time() - c.inicio
+                L.put(fila, xt, f"{t:7.1f} s", C.aviso)
+                L.put(fila, xs, f"   {SPIN[int(t * 10) % len(SPIN)]}", C.aviso)
+                barra(L, fila, xv, bv, self.avance(c), C.aviso, C.tenue)
+                L.put(fila, xr, f"corriendo… {pct(self.avance(c), 0)}"[:br], C.aviso)
+            elif c is not None:
+                L.put(fila, xt, f"falló (código {c.rc}) · l: salida completa"[: w - 29], C.mal)
+            else:
+                L.put(fila, xt, "en espera", C.tenue)
+        fila += 2
+        leyenda = [(a, C.pc[i % 4], "█") for i, a in enumerate(self.alias)] + [(f"GPU de {self.alias[0]}", C.pc[0], "▓")]
+        L.put(fila, x + 3, "quién calculó:", C.tenue)
+        xx = x + 18
+        for nombre, attr, ch in leyenda:
+            if xx + len(nombre) + 3 < x + w - 2:
+                L.put(fila, xx, ch, attr)
+                L.put(fila, xx + 2, nombre, C.tenue)
+            xx += len(nombre) + 4
+        if len(tiempos) == len(self.C3_NOMBRES):
+            frases = self._conclusion_c3(fin, tiempos, t_seq)
+            lineas = [l for f in frases for l in envolver(f, w - 8)]
+            libres = y + h - 2 - (fila + 2)
+            for i, linea in enumerate(lineas[:max(0, libres)]):
+                L.put(fila + 2 + i, x + 3, linea, C.ok if i == 0 else C.texto)
+        else:
+            self._pista(L, C, y, x, h, w, "carrera3")
+
+    def _reparto_pc(self, L, C, fila, xx, ancho, c):
+        """Barra apilada: parte de los escenarios que calculó cada PC (la GPU con ▓, del color de su PC)."""
+        grupos = self.grupos(c)
+        total = sum(g["n"] for g in grupos.values()) or 1
+        orden = sorted(grupos.items(), key=lambda kv: (self._indice_nombre(kv[0]), "GPU" not in kv[0]))
+        usado = 0
+        for i, (nombre, g) in enumerate(orden):
+            n = ancho - usado if i == len(orden) - 1 else int(round(g["n"] / total * ancho))
+            k = self._indice_nombre(nombre)
+            L.put(fila, xx + usado, ("▓" if "GPU" in nombre else "█") * max(0, n), C.pc[k % 4] if k >= 0 else C.texto)
+            usado += max(0, n)
+
+    def _indice_nombre(self, nombre):
+        for i, a in enumerate(self.alias):
+            if nombre == a or nombre.endswith(f" {a}"):
+                return i
+        return 99
+
+    def _conclusion_c3(self, fin, tiempos, t_seq):
+        nombres = dict(self.C3_NOMBRES)
+        orden = sorted(tiempos, key=tiempos.get)
+        g, ult = orden[0], orden[-1]
+        f = [f"Ganó {nombres[g]}: {tiempos[g]:.2f} s, {tiempos[ult] / tiempos[g]:.1f}× más rápido que {nombres[ult]}"
+             + (f" y {t_seq / tiempos[g]:.0f}× más rápido que el secuencial." if t_seq else ".")]
+        ks = {k: v.res["k"] for k, v in fin.items()}
+        cpu = {k: ks[k] for k in ("e1", "e2", "hibrido") if k in ks}
+        if len(set(cpu.values())) == 1:
+            kc = next(iter(cpu.values()))
+            if ks.get("tres") == kc:
+                f.append(f"Los 4 dieron el mismo k = {kc}: el mismo resultado, solo cambia la velocidad.")
+            else:
+                f.append(f"Los 3 de CPU dieron el mismo k = {kc}; tres niveles dio {ks.get('tres')}: la GPU calcula "
+                         "con otra aritmética y puede diferir en unos pocos escenarios (V2 tolera 1e-6).")
+        else:
+            f.append("Atención: los k no coinciden (" + ", ".join(f"{nombres[k]} {v}" for k, v in ks.items()) + ").")
+        gt = self.grupos(fin["tres"]) if "tres" in fin else {}
+        gpu = [(n, v) for n, v in gt.items() if "GPU" in n]
+        if gpu:
+            total = sum(v["n"] for v in gt.values()) or 1
+            f.append(f"En tres niveles, {gpu[0][0]} sola calculó el {pct(gpu[0][1]['n'] / total, 0)} de los escenarios.")
+        if "e1" in tiempos and "e2" in tiempos:
+            t1, t2 = tiempos["e1"], tiempos["e2"]
+            f.append(f"E2 le sacó {t1 / t2:.2f}× a E1: reparte por demanda y no espera a la PC lenta." if t2 < t1 else
+                     f"E1 le ganó a E2 ({t2 / t1:.2f}×): con todos los núcleos, los mensajes de la cola pesaron más.")
+        return f
 
     def _marco_serie(self, L, C, y, x, h, w, c):
         if c.activa:
