@@ -1,0 +1,13 @@
+[100%] Built target pp_mpi_omp_cuda
+[100%] Built target pp_mpi_omp_cuda
+== ctest CPU
+v6              =   1.38 sec*proc (1 test)
+v6_observado    =  35.35 sec*proc (1 test)
+
+Total Test time (real) =  61.03 sec
+== pytest integración
+....................................................sss............ss    [100%]
+64 passed, 5 skipped in 17.59s
+== ctest CPU (resumen, repetido 2026-12-09 13:43)
+100% tests passed, 0 tests failed out of 28
+Total Test time (real) =  61.69 sec

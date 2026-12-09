@@ -1,0 +1,3 @@
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 20000000 | 20.6455 | 20.3671 | 0.987 | E2 | 1.000 | 1.350 | 1.308 | 1.012 | 0.000 | 0.210 | 646 | master=10000000;nodo1=5000000;achliii-HP-ProBook-440-G6=5000000 | master=5750000;nodo1=9000000;achliii-HP-ProBook-440-G6=5250000 | master=31.275;nodo1=11.221;achliii-HP-ProBook-440-G6=20.637 | master=20.283;nodo1=19.591;achliii-HP-ProBook-440-G6=20.230 | ok |

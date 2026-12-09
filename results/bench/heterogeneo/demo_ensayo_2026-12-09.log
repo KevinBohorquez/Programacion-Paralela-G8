@@ -1,0 +1,53 @@
+== demo 2026-12-09 15:11:20
+== demo 2026-12-09 15:11:27
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+nodo1
+achliii-HP-ProBook-440-G6
+master
+[verif] rango=0 inicio=0 fin=2500000 n_local=2500000 nodo=master t_computo=8.315014 t_esquema=8.315016 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 n_local=2500000 nodo=master t_computo=8.297914 t_esquema=8.297917 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 n_local=2500000 nodo=master t_computo=8.247190 t_esquema=8.247193 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 n_local=2500000 nodo=nodo1 t_computo=5.349686 t_esquema=5.349688 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=10000000 fin=12500000 n_local=2500000 nodo=nodo1 t_computo=5.361513 t_esquema=5.361515 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=12500000 fin=15000000 n_local=2500000 nodo=nodo1 t_computo=5.357646 t_esquema=5.357648 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=15000000 fin=17500000 n_local=2500000 nodo=achliii-HP-ProBook-440-G6 t_computo=9.918551 t_esquema=9.918551 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=17500000 fin=20000000 n_local=2500000 nodo=achliii-HP-ProBook-440-G6 t_computo=9.802216 t_esquema=9.802217 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=9.93412
+tiempo_s=9.9341205210000005 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=no_definida;OMP_PLACES=no_definida
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=8.502234 msg_env=327 msg_rec=327 bytes_env=5232 bytes_rec=2616
+[verif] rango=1 bloques=41 n_local=2562500 nodo=master t_computo=8.398315 t_esquema=8.399433 msg_env=42 msg_rec=42 bytes_env=336 bytes_rec=672
+[verif] rango=2 bloques=41 n_local=2562500 nodo=master t_computo=8.458718 t_esquema=8.460158 msg_env=42 msg_rec=42 bytes_env=336 bytes_rec=672
+[verif] rango=3 bloques=56 n_local=3500000 nodo=nodo1 t_computo=7.485392 t_esquema=7.552161 msg_env=57 msg_rec=57 bytes_env=456 bytes_rec=912
+[verif] rango=4 bloques=57 n_local=3562500 nodo=nodo1 t_computo=7.632745 t_esquema=7.716093 msg_env=58 msg_rec=58 bytes_env=464 bytes_rec=928
+[verif] rango=5 bloques=57 n_local=3562500 nodo=nodo1 t_computo=7.621611 t_esquema=7.688250 msg_env=58 msg_rec=58 bytes_env=464 bytes_rec=928
+[verif] rango=6 bloques=34 n_local=2125000 nodo=achliii-HP-ProBook-440-G6 t_computo=8.458450 t_esquema=8.488280 msg_env=35 msg_rec=35 bytes_env=280 bytes_rec=560
+[verif] rango=7 bloques=34 n_local=2125000 nodo=achliii-HP-ProBook-440-G6 t_computo=8.384625 t_esquema=8.413017 msg_env=35 msg_rec=35 bytes_env=280 bytes_rec=560
+[verif] comunicacion msg_esquema=654 bytes_esquema=7848 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=8.50308
+tiempo_s=8.5030827630000001 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=no_definida;OMP_PLACES=no_definida
+[ext3] rango=0 nodo=master local=0 rol=maestro
+[ext3] rango=1 nodo=master local=1 rol=gpu dispositivo=0 gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU;cc=8.6;sm=20;cuda_rt=13.0;driver=13.0
+[ext3] rango=2 nodo=master local=2 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] rango=3 nodo=nodo1 local=0 rol=cpu motivo=cudaGetDeviceCount: CUDA driver version is insufficient for CUDA runtime version
+[ext3] rango=4 nodo=achliii-HP-ProBook-440-G6 local=0 rol=cpu motivo=cudaGetDeviceCount: CUDA driver version is insufficient for CUDA runtime version
+[ext3] procesos=5 nodos=3 trabajadores_gpu=1 trabajadores_cpu=3 cuda_compilado=1
+[ext3] trabajadores=4 stop_recibidos=4 bloques_maestro=800 bloques_trabajadores=800 stop_por_trabajador=OK
+[verif] suma_n=50000000 suma_n_rangos=50000000 suma_hist=50000000 k=5306170 estado=OK
+[verif] tiempo_s=5.44966
+tiempo_s=5.4496648189999997 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | 20000000 | 12.3688 | 9.0260 | 0.730 | E2 | 1.000 | 1.400 | 1.446 | 1.073 | 0.000 | 0.878 | 654 | master=7500000;nodo1=7500000;achliii-HP-ProBook-440-G6=5000000 | master=5750000;nodo1=12000000;achliii-HP-ProBook-440-G6=2250000 | master=27.036;nodo1=16.584;achliii-HP-ProBook-440-G6=24.608 | master=17.750;nodo1=24.074;achliii-HP-ProBook-440-G6=16.108 | ok |
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 20000000 | 7.7176 | 4.6377 | 0.601 | E2 | 1.000 | 1.406 | 1.594 | 1.036 | 0.000 | 0.079 | 670 | master=7500000;nodo1=7500000;achliii-HP-ProBook-440-G6=5000000 | master=5750000;nodo1=11250000;achliii-HP-ProBook-440-G6=3000000 | master=29.007;nodo1=17.243;achliii-HP-ProBook-440-G6=30.518 | master=22.193;nodo1=25.533;achliii-HP-ProBook-440-G6=18.167 | ok |

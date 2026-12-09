@@ -1,0 +1,28 @@
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=hibrido procesos=3 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=3 hilos_por_proceso=4 nucleos_totales=12 schedule=dynamic:1 OMP_PROC_BIND=false OMP_PLACES=no_definida
+[verif] rango=0 inicio=0 fin=6666667 hilos=4 n_local=6666667 nodo=master t_computo=5.827078 t_esquema=5.827100 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=6666667 fin=13333334 hilos=4 n_local=6666667 nodo=nodo1 t_computo=3.641950 t_esquema=3.641959 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=13333334 fin=20000000 hilos=4 n_local=6666666 nodo=achliii-HP-ProBook-440-G6 t_computo=8.061179 t_esquema=8.061184 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] v1_referencia=OK k_ref=2122915
+[verif] tiempo_s=8.06245
+backend=hibrido hilos=4 schedule=dynamic:1 semilla=20261015 config_id=0
+n=20000000 k=2122915 p_hat=0.10614575 wilson=[0.10601083061883662, 0.10628082067862257]
+tiempo_s=8.0624478229999994 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=no_definida
