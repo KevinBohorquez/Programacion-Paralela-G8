@@ -7,6 +7,16 @@ El trabajo de una configuración $c$ son $N$ escenarios independientes. El escen
 
 Todos los ejecutables comparten la misma línea de comandos, el mismo archivo de configuración y el mismo formato CSV de resultados, que incluye $\phat$, el intervalo de Wilson, el histograma completo, los metadatos de hardware y el commit.
 
+\subsection{Elección de las herramientas}
+
+Cada herramienta cubre un nivel del hardware disponible y se eligió por la forma del problema: escenarios independientes que solo se combinan en una suma final.
+\begin{itemize}
+  \item \textbf{OpenMP}, para los núcleos de una PC. Con memoria compartida, el bucle de escenarios se paraleliza con una sola directiva y una reducción, sin copiar datos ni enviar mensajes; \codigo{schedule(runtime)} permite estudiar el balance de carga sin recompilar.
+  \item \textbf{MPI}, para varias PC. La memoria ya no se comparte, pero el problema casi no necesita comunicación: repartir rangos de índices y una reducción de 514 enteros al final. Open MPI sobre TCP funciona entre las PC del laboratorio sin infraestructura adicional y permite comparar dos esquemas de reparto, E1 y E2.
+  \item \textbf{MPI + OpenMP}, para el clúster completo: un proceso por PC y un hilo por núcleo dentro de cada uno, con menos procesos y mensajes que MPI puro y la memoria compartida aprovechada dentro de cada nodo.
+  \item \textbf{CUDA}, para las GPU: un hilo por escenario y miles de escenarios a la vez, como extensión (subsección siguiente a la del híbrido).
+\end{itemize}
+
 \subsection{Versión secuencial}
 
 \codigo{pp\_serial} recorre $j = 0,\dots,N-1$, llama a \codigo{simular\_escenario} y acumula. Es la referencia de V1 y la línea base $T_1$ de todas las métricas.
@@ -31,7 +41,7 @@ Los dos ejecutables MPI comparten el flujo: \codigo{MPI\_Init\_thread} con \codi
 
 \subsection{Híbrido MPI + OpenMP}
 
-\codigo{pp\_hibrido} reparte $[0, N)$ entre procesos como E1 y, dentro de cada proceso, ejecuta el bucle OpenMP con $T$ hilos sobre su intervalo; el presupuesto de recursos es $P\times T$. Todas las llamadas MPI ocurren antes o después de la región paralela y solo desde el hilo principal, por lo que basta el nivel \codigo{MPI\_THREAD\_FUNNELED}; si el nivel concedido es menor, el programa termina con error. Open MPI ancla por defecto cada proceso a un núcleo, de modo que los $T$ hilos compartirían ese núcleo; por eso el híbrido se lanza con \codigo{-{}-bind-to none} y \codigo{OMP\_PROC\_BIND=close}, \codigo{OMP\_PLACES=cores}, o bien con \codigo{-{}-map-by ppr:1:node:PE=$T$}, que reserva $T$ núcleos por proceso.
+\codigo{pp\_hibrido} reparte $[0, N)$ entre procesos como E1 y, dentro de cada proceso, ejecuta el bucle OpenMP con $T$ hilos sobre su intervalo; el presupuesto de recursos es $P\times T$. Todas las llamadas MPI ocurren antes o después de la región paralela y solo desde el hilo principal, por lo que basta el nivel \codigo{MPI\_THREAD\_FUNNELED}; si el nivel concedido es menor, el programa termina con error. Open MPI ancla por defecto cada proceso a un núcleo, de modo que los $T$ hilos compartirían ese núcleo; por eso el híbrido se lanza con \codigo{-{}-bind-to none}, \codigo{OMP\_PROC\_BIND=false} y \codigo{OMP\_PLACES=cores}, que es la afinidad de todas las mediciones. Sin el anclaje de MPI, \codigo{OMP\_PROC\_BIND=close} sería un error cuando varios procesos comparten un nodo: el primer hilo de cada proceso iría al mismo primer núcleo y los hilos de procesos distintos se apilarían en los mismos núcleos; con \codigo{false}, el sistema operativo reparte los $P\times T$ hilos. La alternativa es \codigo{-{}-map-by ppr:$P_{\text{nodo}}$:node:PE=$T$}, que reserva $T$ núcleos distintos a cada proceso y admite \codigo{close}.
 % TODO-T33: citar aquí el efecto medido de --bind-to none con el CSV versionado de T27 (results/bench/hibrido.csv); la cifra exploratoria previa no está versionada y no se publica.
 
 \subsection{CUDA: extensión implementada}
