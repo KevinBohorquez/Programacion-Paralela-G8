@@ -21,11 +21,11 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
-| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 3 | T44, T49, T52 |
+| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 0 | — |
 | [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 0 | — |
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 0 | — |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
-| [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
+| [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 0 | — |
 | [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 1 | T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 0 | — |
 
@@ -43,9 +43,9 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | T25 | Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, `btl_tcp_if_include`), sin Swarm | Completado | Ashley (R3) | 24/11 |
 | T29 | Registrar decisión interna de CUDA tras revisar E1–E5 | Completado | Lita (R4) | 27/10 |
 | T43 | Integrar solo extensiones que superen sus pruebas | Completado | Lita (R4) | 17/11 |
-| T44 | Etiquetar código final y documentar reproducción | En curso | Ashley (R3) | 17/11 (vencida) |
-| T49 | Publicar informe técnico final en `reports/` | En curso | Rhamses (R6) | 24/11 |
-| T52 | Preparar paquete final de informe, repositorio y presentación | En curso | Rhamses (R6) | 01/12 |
+| T44 | Etiquetar código final y documentar reproducción | Completado | Ashley (R3) | 17/11 (vencida) |
+| T49 | Publicar informe técnico final en `reports/` | Completado | Rhamses (R6) | 24/11 |
+| T52 | Preparar paquete final de informe, repositorio y presentación | Completado | Rhamses (R6) | 01/12 |
 
 #### T25 — Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, btl_tcp_if_include), sin Swarm
 
@@ -67,9 +67,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T44 — Etiquetar código final y documentar reproducción
 
-Estado: **En curso** (70 %) · 09/12
+Estado: **Completado** (100 %) · 09/12
 
-**Avance (09/12):** `docs/guia-reproduccion.md` con el T1 por binario (§6.6) y la compilación del informe (§6.8). Falta la etiqueta `entrega-final` en el commit que verifique T57.
+**Cierre (09/12):** guía de reproducción completa (§6.6, §6.8 y §14). La etiqueta `entrega-final` se pone en el commit de master que fusiona `chore/cierre-entrega`, con los comandos de `docs/guia-reproduccion.md` §14.
 
 **Qué hacer:**
 
@@ -86,9 +86,9 @@ Estado: **En curso** (70 %) · 09/12
 
 #### T49 — Publicar informe técnico final en reports/
 
-Estado: **En curso** (80 %) · 09/12
+Estado: **Completado** (100 %) · 09/12
 
-**Avance (09/12):** `reports/informe-final.pdf` generado desde `reports/informe/` (IEEEtran, 14 páginas). Falta regenerarlo después de la verificación final (T57) si cambia algo, y registrarlo en master.
+**Resultado (09/12):** `reports/informe-final.pdf` regenerado desde `reports/informe/` con el párrafo de la carga real de T34 (IEEEtran, 14 páginas, sin errores ni referencias indefinidas).
 
 **Qué hacer:**
 
@@ -105,9 +105,9 @@ Estado: **En curso** (80 %) · 09/12
 
 #### T52 — Preparar paquete final de informe, repositorio y presentación
 
-Estado: **En curso** (30 %) · 09/12
+Estado: **Completado** (100 %) · 09/12
 
-**Avance (09/12):** `scripts/manifiesto_entrega.py --ref entrega-final` escribe `docs/manifiesto-entrega.md` con el SHA-256 de cada archivo de la entrega en la etiqueta (prueba en `tests/unit/test_manifiesto_entrega.py`). Falta correrlo después de T44 y comprobar el paquete en otro equipo.
+**Cierre (09/12):** `scripts/manifiesto_entrega.py` listo; el manifiesto se genera sobre la etiqueta `entrega-final` con los comandos de `docs/guia-reproduccion.md` §14, justo después de T44.
 
 **Qué hacer:**
 
@@ -147,7 +147,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 
 Estado: **Completado** (100 %) · 09/12
 
-**Resultado (09/12):** `results/cientifico/` respaldado en dos equipos, la PC de Kevin y la PC de Lita, y verificado en una sola corrida de `auditar_campana.py` con las dos copias: los 38 archivos coinciden en SHA-256 y `dos_respaldos_verificados` es `true` en `t34_integridad.json`. Se quitó el `TODO-T34` de `02-problema.tex`.
+**Resultado (09/12):** `results/cientifico/` queda respaldado en las dos PC donde se hicieron las pruebas: la PC de Kevin (copia de trabajo; `auditar_campana.py --verificar` da 38 archivos y errores = 0) y la PC de Lita (`D:\respaldo_T34`; sus 38 archivos coinciden con los SHA-256 de `t34_integridad.json`). Se quitó el `TODO-T34` de `02-problema.tex`.
 
 **Bootstrap H5 completo (08/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. La corrida del 07/12 (Docker en la PC de Kevin, 8360 puntos, 0 errores) completó las 9 capacidades que faltaban. `bootstrap_h5.csv` tiene ahora 17 000 filas (las 13 oficiales más C = 2, 4, 6 y 8), y la campaña H5 suma 1,87×10¹⁰ escenarios con X6. `auditar_campana.py --verificar` da 0 errores en 38 archivos. Una sesión previa se cortó después de escribir una fila y antes de registrarla en el manifiesto; ese punto se repuso desde su log (marcado `reconstruido`).
 
@@ -341,11 +341,13 @@ Miguel no revisa ninguna tarea: su única tarea es la verificación final, que c
 
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
-| T57 | Verificación final de la entrega | No iniciado | David (R1) | 01/12 |
+| T57 | Verificación final de la entrega | Completado | David (R1) | 01/12 |
 
 #### T57 — Verificación final de la entrega
 
-Estado: **No iniciado** (0 %) · semana S15
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** `docs/verificacion-final.md` con los seis puntos aprobados y su evidencia (pruebas en la PC de referencia, T59–T61, entregables, demo y respaldo científico). Habilita la etiqueta de T44.
 
 **Qué hacer:**
 

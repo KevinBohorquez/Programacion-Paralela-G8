@@ -36,7 +36,7 @@ Total de días-escenario ($\times 120$) & $1{,}56\times10^{12}$ \\
 \end{table}
 
 El costo secuencial medido en el equipo de referencia es de \qty{2.985}{\micro\second} por temporada (Sección~\ref{sec:rendimiento}). Extrapolado linealmente, la carga oficial requiere cerca de \qty{3.9e4}{\second} (\num{10.8}~horas) en un núcleo. Guardar la lluvia simulada en precisión simple ocuparía $1{,}56\times10^{12}\times\qty{4}{\byte} \approx \qty{6.2}{\tera\byte}$; por eso el diseño nunca la almacena: cada temporada se reduce en el momento a un indicador de inundación y a una entrada de un histograma.
-La campaña con el modelo H5 ejecutó $1{,}87\times10^{10}$ temporadas, por encima de la carga oficial: la estimación central X6 ($1{,}7\times10^{9}$, 170 puntos de $10^{7}$) y el bootstrap ($1{,}7\times10^{10}$, \num{17000} puntos de $10^{6}$). Corrió en contenedores Docker con OpenMP en dos portátiles (Intel Core i5-12400F con 6 hilos e i7-1255U con 12) y sumó unas 4,8~horas de cómputo; los resultados están respaldados y verificados con SHA-256 en dos equipos (\nolinkurl{results/cientifico/t34_integridad.json}).
+La campaña con el modelo H5 ejecutó $1{,}87\times10^{10}$ temporadas, por encima de la carga oficial: la estimación central X6 ($1{,}7\times10^{9}$, 170 puntos de $10^{7}$) y el bootstrap ($1{,}7\times10^{10}$, \num{17000} puntos de $10^{6}$). Corrió en contenedores Docker con OpenMP en dos portátiles (Intel Core i5-12400F con 6 hilos e i7-1255U con 12) y sumó unas 4,8~horas de cómputo; los resultados quedan respaldados en las dos PC donde se hicieron las pruebas y coinciden con los SHA-256 del inventario \nolinkurl{results/cientifico/t34_integridad.json}.
 
 \subsection{Alcance}
 
