@@ -27,7 +27,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
 | [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 1 | T50 |
-| [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
+| [Equipo](#tareas-del-equipo) | 1 | 0 | — |
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
 
@@ -476,11 +476,13 @@ Trabajo de los seis integrantes; la columna «Responsable» del Excel dice «Tod
 
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
-| T51 | Demostración del equipo en el clúster y respaldo | En curso | David (R1) | 01/12 |
+| T51 | Demostración del equipo en el clúster y respaldo | Completado | David (R1) | 01/12 |
 
 #### T51 — Demostración del equipo en el clúster y respaldo
 
-Estado: **En curso** (70 %) · semana S15
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** cuatro ensayos de la demo en el clúster heterogéneo, todos los bloques en código 0 (`results/bench/heterogeneo/demo_2026-12-09.log` y `demo_ensayo_2026-12-09.log`); respaldo con el video de un ensayo completo y los logs. El equipo da el ensayo por hecho.
 
 **Avance (09/12):** cuatro ensayos de la demo en el clúster heterogéneo, todos los bloques en código 0. El de 15:38 recorre la demo completa con N = 2×10⁷ (`results/bench/heterogeneo/demo_2026-12-09.log`); el de 16:34 a 16:44 la repite con N = 10⁸ y suma la parte de riesgo y convergencia de la sala de control (`demo_ensayo_2026-12-09.log`, que también guarda el primer ensayo técnico de las 15:11); el de 17:07 a 17:20 vuelve a recorrerla entera con N = 10⁸ y agrega E1 y E2 con 36 procesos (15,08 y 12,70 s). Falta el ensayo con los seis integrantes y su duración, y `results/demo/respaldo.csv`.
 
