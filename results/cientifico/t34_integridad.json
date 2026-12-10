@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha_utc": "2026-12-10T04:15:25+00:00",
+  "fecha_utc": "2026-12-10T04:56:24+00:00",
   "alcance": "Auditoría de archivos existentes; no constituye una nueva corrida ni aprobación de la meta",
   "campanas": {
     "sin_h5": {
@@ -41,6 +41,11 @@
     }
   },
   "archivos": [
+    {
+      "ruta": "results/cientifico/README.md",
+      "bytes": 4576,
+      "sha256": "26da0e71d98d11b2260d99d045972550a55267f12063a65a03275da48280ae81"
+    },
     {
       "ruta": "results/cientifico/bootstrap.csv",
       "bytes": 14002164,
@@ -100,11 +105,6 @@
       "ruta": "results/cientifico/logs_h5/x7_20261119T104322.log",
       "bytes": 14779,
       "sha256": "ef2ffd9e986d5120f6c0049e2e7a885c057bef2bf5373cd6bdb5eed2b159a31c"
-    },
-    {
-      "ruta": "results/cientifico/README.md",
-      "bytes": 4576,
-      "sha256": "26da0e71d98d11b2260d99d045972550a55267f12063a65a03275da48280ae81"
     },
     {
       "ruta": "results/cientifico/tablas/comparacion_enso.csv",
@@ -234,11 +234,17 @@
   ],
   "respaldos": [
     {
+      "equipo_declarado": "PC-Kevin",
+      "raiz": "C:/Users/USER/Downloads/respaldo_T34/respaldo_Kevin",
+      "integridad_verificada": true,
+      "errores": []
+    },
+    {
       "equipo_declarado": "PC-Lita",
-      "raiz": "D:/respaldo_T34",
+      "raiz": "C:/Users/USER/Downloads/respaldo_T34/respaldo_T34",
       "integridad_verificada": true,
       "errores": []
     }
   ],
-  "dos_respaldos_verificados": false
+  "dos_respaldos_verificados": true
 }
