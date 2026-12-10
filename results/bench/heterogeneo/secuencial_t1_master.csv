@@ -1,0 +1,2 @@
+backend,n,semilla,config_id,dias,k,repeticiones,cpu,nucleos_fisicos,nucleos_logicos,ram_gb,compilador,tipo_build,commit,fecha,so,t_calentamiento,t1,t2,t3,t4,t5,media,desviacion,us_por_escenario,supera_10us
+serial,20000000,20261015,0,120,2122915,5,12th Gen Intel(R) Core(TM) i5-12450HX,6,12,15.5,c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Release,55838b0ff7bd,2026-12-09T12:47:13-05:00,Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39,59.967174008,60.317779555,59.535329207,59.6062092,60.842566445,59.5201353,59.9644039414,0.5928378642627867,2.9982201970699998,0

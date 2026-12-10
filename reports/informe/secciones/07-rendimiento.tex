@@ -141,6 +141,27 @@ $N$ & Ámbito & MPI & MPI+OMP & MPI+OMP+GPU \\
 %   (c) X1 escalabilidad fuerte (N = 2×10^8) OpenMP vs. MPI vs. híbrido en la PC de referencia (T60); figura de speedup y de Karp–Flatt.
 %   (d) X2 escalabilidad débil (carga proporcional a p) con eficiencia de Gustafson.
 %   (e) X3 barrido N = 10^6…10^9: tiempo y throughput frente a N; peso del costo fijo.
-%   (f) T32: E1 frente a E2 con los mismos procesos en las PC de Angela, Miguel y Ashley (hipótesis H2).
+%   (f) T32: hecho (09/12), tabla tab:e1e2-het.
 %   Figuras esperadas: results/figures/mpi_*.png, hibrido_*.png, x1_*.png, x2_*.png, x3_*.png.
-\textit{[Pendiente: X1--X3 en la PC de referencia (T59--T61) y E1/E2 en CPU heterogéneas (T32).]}
+\textbf{MPI E1 frente a E2 con PC distintas (T32).} El 09/12 se repitió la comparación en tres PC con CPU diferentes, unidas por una red cableada: una con Intel Core i5-12450HX y GPU RTX~3050, la PC de referencia (Ultra~9 275HX, 24 núcleos) y una portátil con Intel Core i7-8565U. Medidas por separado, sus velocidades en serie son de \qty{2.98}{\micro\second}, \qty{2.16}{\micro\second} y \qty{3.88}{\micro\second} por temporada. Se usaron el mismo commit, $N = 2\times10^{7}$, lote $B = \num{62500}$, un calentamiento y cinco repeticiones; E1 y E2 dan $k = \num{2122915}$ en todos los puntos. La Tabla~\ref{tab:e1e2-het} muestra el resultado opuesto al del laboratorio: con 4 procesos o más, E2 iguala o gana a E1, hasta tardar un 40\,\% menos con 16. E1 da a cada rango el mismo número de escenarios y espera al de la PC más lenta, mientras que la cola de E2 manda más lotes a la PC rápida. Así, el desbalance de tiempo (máximo entre media del tiempo de cómputo por rango) baja de 1,31--1,59 con E1 a 1,01--1,07 con E2. Con 2 procesos E2 pierde, porque su único trabajador quedó en la PC más lenta. Variar el lote entre \num{15625} y $10^{6}$ con 8 y 16 procesos muestra que los lotes grandes devuelven parte del desbalance (1,33 con $B = 10^{6}$ y 16 procesos), mientras que los pequeños multiplican los mensajes sin costo visible en esta red (\nolinkurl{results/bench/heterogeneo/}).
+
+\begin{table}[!t]
+\centering
+\caption{MPI E1 y E2 en tres PC distintas, $N = 2\times10^{7}$, $B = \num{62500}$}
+\label{tab:e1e2-het}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $T_p^{E1}$ (s) & $T_p^{E2}$ (s) & E2/E1 & Desb. E1 & Desb. E2 \\
+\midrule
+2  & 41,06 & 83,63 & 2,04 & 1,16 & 1,00 \\
+4  & 20,65 & 20,37 & 0,99 & 1,31 & 1,01 \\
+8  & 12,37 & 9,03  & 0,73 & 1,45 & 1,07 \\
+16 & 7,72  & 4,64  & 0,60 & 1,59 & 1,04 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Desb.: tiempo de cómputo máximo entre el medio por rango. Fuente: \nolinkurl{results/bench/heterogeneo/mpi_heterogeneo_p*.csv}.
+\end{table}
+
+\textit{[Pendiente: X1--X3 en la PC de referencia (T59--T61).]}

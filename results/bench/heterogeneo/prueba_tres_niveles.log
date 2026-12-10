@@ -1,0 +1,38 @@
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[ext3] rango=0 nodo=master local=0 rol=maestro
+[ext3] rango=1 nodo=master local=1 rol=gpu dispositivo=0 gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU;cc=8.6;sm=20;cuda_rt=13.0;driver=13.0
+[ext3] rango=2 nodo=master local=2 rol=cpu motivo=la GPU de esta PC la usa un trabajador anterior
+[ext3] rango=3 nodo=nodo1 local=0 rol=cpu motivo=cudaGetDeviceCount: CUDA driver version is insufficient for CUDA runtime version
+[ext3] rango=4 nodo=achliii-HP-ProBook-440-G6 local=0 rol=cpu motivo=cudaGetDeviceCount: CUDA driver version is insufficient for CUDA runtime version
+[ext3] procesos=5 nodos=3 trabajadores_gpu=1 trabajadores_cpu=3 cuda_compilado=1
+[gpu] rango=1 dispositivo=0 bloques_cola=159 n_local=9937500 grilla=40x256 lanzamientos=159 gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU;cc=8.6;sm=20;cuda_rt=13.0;driver=13.0
+[ext3] trabajadores=4 stop_recibidos=4 bloques_maestro=800 bloques_trabajadores=800 stop_por_trabajador=OK
+[verif] backend=mpi_omp_cuda procesos=5 n_solicitado=50000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] tres_niveles procesos=5 trabajadores_gpu=1 hilos_por_trabajador_cpu=24 schedule=dynamic:1 OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 bloques=800 hilos=1 n_local=0 nodo=master t_computo=0.000000 t_esquema=5.130331 msg_env=804 msg_rec=804 bytes_env=12864 bytes_rec=6432
+[verif] rango=1 bloques=159 hilos=1 n_local=9937500 nodo=master t_computo=5.088437 t_esquema=5.091706 msg_env=160 msg_rec=160 bytes_env=1280 bytes_rec=2560
+[verif] rango=2 bloques=113 hilos=6 n_local=7062500 nodo=master t_computo=5.081396 t_esquema=5.083689 msg_env=114 msg_rec=114 bytes_env=912 bytes_rec=1824
+[verif] rango=3 bloques=460 hilos=24 n_local=28750000 nodo=nodo1 t_computo=4.496607 t_esquema=5.005950 msg_env=461 msg_rec=461 bytes_env=3688 bytes_rec=7376
+[verif] rango=4 bloques=68 hilos=4 n_local=4250000 nodo=achliii-HP-ProBook-440-G6 t_computo=5.088738 t_esquema=5.129824 msg_env=69 msg_rec=69 bytes_env=552 bytes_rec=1104
+[verif] comunicacion msg_esquema=1608 bytes_esquema=19296 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=50000000 suma_n_rangos=50000000 suma_hist=50000000 k=5306170 estado=OK
+[verif] v1_referencia=OK k_ref=5306170
+[verif] tiempo_s=5.13106
+backend=mpi_omp_cuda hilos=24 schedule=dynamic:1 semilla=20261015 config_id=0
+n=50000000 k=5306170 p_hat=0.10612340000000001 wilson=[0.10603805983268352, 0.10620880068974142]
+tiempo_s=5.131059831 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=false;OMP_PLACES=cores

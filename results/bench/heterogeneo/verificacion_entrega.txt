@@ -1,0 +1,25 @@
+OK    T1 de master, 5 repeticiones
+OK    capacidad de master (8 filas)
+OK    capacidad de nodo1 (8 filas)
+OK    capacidad de nodo2 (8 filas)
+OK    T32/X4 con 2 procesos: E1 y E2 equivalentes y resumen
+OK    T32/X4 con 4 procesos: E1 y E2 equivalentes y resumen
+OK    T32/X4 con 8 procesos: E1 y E2 equivalentes y resumen
+OK    T32/X4 con 16 procesos: E1 y E2 equivalentes y resumen
+OK    H3 con 8 procesos y bloque 15625
+OK    H3 con 8 procesos y bloque 250000
+OK    H3 con 8 procesos y bloque 1000000
+OK    H3 con 16 procesos y bloque 15625
+OK    H3 con 16 procesos y bloque 250000
+OK    H3 con 16 procesos y bloque 1000000
+OK    X8: 24 puntos equivalentes y campaña completada
+OK    X8: trabajo por rango
+OK    prueba E2 en 3 PC
+OK    prueba tres niveles con GPU
+OK    híbrido en 3 PC (T25)
+OK    hardware y red
+OK    pruebas del build
+OK    V2 y CTest CUDA en la RTX 3050
+OK    log del ensayo de la demo (bloque G)
+
+TODO COMPLETO

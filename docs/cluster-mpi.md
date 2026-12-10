@@ -117,3 +117,7 @@ python3 scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 2,4,8,16 \
 ```
 
 El CSV registra, por rango, el nodo, los escenarios, el tiempo de cómputo y de espera y los mensajes, y el resumen (`mpi_heterogeneo_resumen.md`) compara E1 y E2. Con CPU distintas se espera que E2 gane, porque reparte los lotes según la velocidad de cada PC. Es el resultado opuesto al de §4, donde las PC eran iguales.
+
+### Resultados (09/12)
+
+Se midió con la PC de Angela como `master` (i5-12450HX y RTX 3050, lanza), la de Miguel como `nodo1` (Ultra 9 275HX, la PC de referencia) y la de Ashley como `nodo2` (HP ProBook con i7-8565U), unidas por la red cableada `10.77.77.0/24`. Se cumplió lo esperado: con 4, 8 y 16 procesos E2 iguala o gana a E1 (E2/E1 = 0,99, 0,73 y 0,60), porque envía más lotes a `nodo1`. Con 2 procesos E2 pierde (2,04), ya que su único trabajador cayó en `nodo2`. También se midió el tamaño de lote de E2 y X8 con la RTX 3050. Tablas, lectura y archivos en [`results/bench/heterogeneo/README.md`](../results/bench/heterogeneo/README.md).

@@ -1,0 +1,32 @@
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+[verif] backend=mpi_dinamico procesos=8 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=8.519614 msg_env=327 msg_rec=327 bytes_env=5232 bytes_rec=2616
+[verif] rango=1 bloques=40 n_local=2500000 nodo=master t_computo=8.346732 t_esquema=8.347662 msg_env=41 msg_rec=41 bytes_env=328 bytes_rec=656
+[verif] rango=2 bloques=40 n_local=2500000 nodo=master t_computo=8.365672 t_esquema=8.366497 msg_env=41 msg_rec=41 bytes_env=328 bytes_rec=656
+[verif] rango=3 bloques=57 n_local=3562500 nodo=nodo1 t_computo=8.253338 t_esquema=8.321278 msg_env=58 msg_rec=58 bytes_env=464 bytes_rec=928
+[verif] rango=4 bloques=58 n_local=3625000 nodo=nodo1 t_computo=8.385093 t_esquema=8.472960 msg_env=59 msg_rec=59 bytes_env=472 bytes_rec=944
+[verif] rango=5 bloques=57 n_local=3562500 nodo=nodo1 t_computo=8.235183 t_esquema=8.320648 msg_env=58 msg_rec=58 bytes_env=464 bytes_rec=928
+[verif] rango=6 bloques=34 n_local=2125000 nodo=achliii-HP-ProBook-440-G6 t_computo=8.468245 t_esquema=8.494798 msg_env=35 msg_rec=35 bytes_env=280 bytes_rec=560
+[verif] rango=7 bloques=34 n_local=2125000 nodo=achliii-HP-ProBook-440-G6 t_computo=8.476477 t_esquema=8.504850 msg_env=35 msg_rec=35 bytes_env=280 bytes_rec=560
+[verif] comunicacion msg_esquema=654 bytes_esquema=7848 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] v1_referencia=OK k_ref=2122915
+[verif] tiempo_s=8.52084
+backend=mpi_dinamico hilos=1 semilla=20261015 config_id=0
+n=20000000 k=2122915 p_hat=0.10614575 wilson=[0.10601083061883662, 0.10628082067862257]
+tiempo_s=8.5208382979999993 cpu="12th Gen Intel(R) Core(TM) i5-12450HX" fisicos=6 logicos=12 OMP_PROC_BIND=no_definida;OMP_PLACES=no_definida

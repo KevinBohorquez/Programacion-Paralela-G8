@@ -1,0 +1,82 @@
+V2 en NVIDIA GeForce RTX 3050 6GB Laptop GPU, 581.86, 8.6
+commit 55838b0ff7bd · 2026-12-09 12:17:43 · master
+[V2] gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU;cc=8.6;sm=20;cuda_rt=13.0;driver=13.0 n=1000000
+[V2] caso=sintetico_kappa_inf grilla=40x256 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf grilla=2x128 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf grilla=16x512 k_cpu=106235 k_gpu=106235 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_inf amax_bit_a_bit=171162/200000 max_dif_rel_amax=4.86e-14
+[V2] caso=sintetico_kappa_2 grilla=40x256 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 grilla=2x128 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 grilla=16x512 k_cpu=228274 k_gpu=228274 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=sintetico_kappa_2 amax_bit_a_bit=170820/200000 max_dif_rel_amax=2.12e-12
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=40x256 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=2x128 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 grilla=16x512 k_cpu=306641 k_gpu=306641 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=alfa_mayor_1_kappa_0.7 amax_bit_a_bit=174379/200000 max_dif_rel_amax=4.07e-12
+[V2] caso=tumbes_eltigre_normal grilla=40x256 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal grilla=2x128 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal grilla=16x512 k_cpu=303658 k_gpu=303658 dif_rel=0 hist_igual=si clases_distintas=0 suma_hist=1000000 OK
+[V2] caso=tumbes_eltigre_normal amax_bit_a_bit=168273/200000 max_dif_rel_amax=3.47e-12
+[V2] registros_por_hilo=94 max_hilos_por_bloque=640
+[V2] borde n=1 grilla=40x256 lanzamientos=1 k_cpu=1 k_gpu=1 hist_igual=si OK
+[V2] borde n=1000 grilla=64x32 lanzamientos=1 k_cpu=210 k_gpu=210 hist_igual=si OK
+[V2] borde n=777 grilla=200x640 lanzamientos=1 k_cpu=157 k_gpu=157 hist_igual=si OK
+[V2] borde n=1048577 grilla=16x640 lanzamientos=2 k_cpu=239384 k_gpu=239384 hist_igual=si OK
+[V2] borde n=1572864 grilla=320x32 lanzamientos=3 k_cpu=358811 k_gpu=358811 hist_igual=si OK
+[V2] hilos_por_bloque=1024 rechazado con mensaje claro: OK
+[V2] fallo de reserva intermedia: excepcion=OK (CUDA (cudaMalloc t_fin): out of memory)
+[V2] estado=OK
+Internal ctest changing into directory: /home/mpiuser/pp/build/lab-gpu
+Test project /home/mpiuser/pp/build/lab-gpu
+      Start 23: v2_cuda
+ 1/21 Test #23: v2_cuda ..........................   Passed   53.86 sec
+      Start 24: v8_memcheck_auto
+ 2/21 Test #24: v8_memcheck_auto .................   Passed    0.41 sec
+      Start 25: v8_memcheck_ociosos
+ 3/21 Test #25: v8_memcheck_ociosos ..............   Passed    0.34 sec
+      Start 26: v8_racecheck_auto
+ 4/21 Test #26: v8_racecheck_auto ................   Passed    0.40 sec
+      Start 27: v8_racecheck_ociosos
+ 5/21 Test #27: v8_racecheck_ociosos .............   Passed    0.45 sec
+      Start 28: v8_initcheck_auto
+ 6/21 Test #28: v8_initcheck_auto ................   Passed    0.34 sec
+      Start 29: v8_initcheck_ociosos
+ 7/21 Test #29: v8_initcheck_ociosos .............   Passed    0.34 sec
+      Start 30: v8_synccheck_auto
+ 8/21 Test #30: v8_synccheck_auto ................   Passed    0.34 sec
+      Start 31: v8_synccheck_ociosos
+ 9/21 Test #31: v8_synccheck_ociosos .............   Passed    0.34 sec
+      Start 32: v8_memcheck_fallo_reserva
+10/21 Test #32: v8_memcheck_fallo_reserva ........   Passed    5.93 sec
+      Start 33: v2_cuda_ejecutables
+11/21 Test #33: v2_cuda_ejecutables ..............   Passed   15.51 sec
+      Start 34: ext2_np2
+12/21 Test #34: ext2_np2 .........................   Passed    0.61 sec
+      Start 35: ext2_np3
+13/21 Test #35: ext2_np3 .........................   Passed    0.50 sec
+      Start 36: ext2_np4
+14/21 Test #36: ext2_np4 .........................   Passed    0.53 sec
+      Start 37: ext2_np4_lote_grande
+15/21 Test #37: ext2_np4_lote_grande .............   Passed    1.75 sec
+      Start 43: ext3_gpu_np1
+16/21 Test #43: ext3_gpu_np1 .....................   Passed    1.51 sec
+      Start 44: ext3_gpu_np2
+17/21 Test #44: ext3_gpu_np2 .....................   Passed    0.57 sec
+      Start 45: ext3_gpu_np3_h2
+18/21 Test #45: ext3_gpu_np3_h2 ..................   Passed    0.53 sec
+      Start 46: ext3_gpu_np4_h2_kappa_grilla
+19/21 Test #46: ext3_gpu_np4_h2_kappa_grilla .....   Passed    0.58 sec
+      Start 47: ext3_gpu_np3_lote_grande
+20/21 Test #47: ext3_gpu_np3_lote_grande .........   Passed    0.82 sec
+      Start 48: ext3_v8_memcheck
+21/21 Test #48: ext3_v8_memcheck .................   Passed    0.79 sec
+
+100% tests passed, 0 tests failed out of 21
+
+Label Time Summary:
+cuda    =  86.45 sec*proc (21 tests)
+ext2    =   3.38 sec*proc (4 tests)
+ext3    =   4.80 sec*proc (6 tests)
+v8      =   9.69 sec*proc (10 tests)
+
+Total Test time (real) =  86.47 sec
