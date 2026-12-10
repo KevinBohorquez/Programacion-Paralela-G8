@@ -22,7 +22,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
 | [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 3 | T44, T49, T52 |
-| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 1 | T34 |
+| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 0 | — |
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 0 | — |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
@@ -135,7 +135,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 | T09 | Clasificar años normal y El Niño con fuente ENFEN | Completado | Rhamses (R6) | 06/10 |
 | T10 | Calibrar p01, p11, alfa y theta por estación/régimen y 100 bootstrap | Completado | Ashley (R3) | 06/10 |
 | T31 | Ejecutar X2 débil y X3 con cargas 10⁶/10⁷/10⁸/10⁹ | Completado | David (R1) | 03/11 |
-| T34 | Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados | En curso | Lita (R4) | 10/11 (vencida) |
+| T34 | Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados | Completado | Lita (R4) | 10/11 (vencida) |
 | T35 | Calcular riesgo, IC Wilson, banda bootstrap y curva riesgo–capacidad | Completado | Rhamses (R6) | 10/11 |
 | T42 | Ejecutar X7 para U=30/50/80 mm y normal/El Niño | Completado | Rhamses (R6) | 17/11 |
 | T56 | Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC | Completado | Rhamses (R6) | 01/12 |
@@ -145,7 +145,9 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 
 #### T34 — Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados
 
-Estado: **En curso** (90 %) · semana S12
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** `results/cientifico/` respaldado en dos equipos, la PC de Kevin y la PC de Lita, y verificado en una sola corrida de `auditar_campana.py` con las dos copias: los 38 archivos coinciden en SHA-256 y `dos_respaldos_verificados` es `true` en `t34_integridad.json`. Se quitó el `TODO-T34` de `02-problema.tex`.
 
 **Bootstrap H5 completo (08/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. La corrida del 07/12 (Docker en la PC de Kevin, 8360 puntos, 0 errores) completó las 9 capacidades que faltaban. `bootstrap_h5.csv` tiene ahora 17 000 filas (las 13 oficiales más C = 2, 4, 6 y 8), y la campaña H5 suma 1,87×10¹⁰ escenarios con X6. `auditar_campana.py --verificar` da 0 errores en 38 archivos. Una sesión previa se cortó después de escribir una fila y antes de registrarla en el manifiesto; ese punto se repuso desde su log (marcado `reconstruido`).
 
