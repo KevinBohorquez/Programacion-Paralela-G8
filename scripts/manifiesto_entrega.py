@@ -22,6 +22,7 @@ ENTREGA = [
     "reports/informe-final.pdf",
     "reports/informe",
     "reports/anexo-reproduccion.md",
+    "presentacion",
     "docs/guia-reproduccion.md",
     "docs/manifiesto-entrega.md",
     "cronograma",

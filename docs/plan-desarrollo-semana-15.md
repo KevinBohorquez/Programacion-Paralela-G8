@@ -31,7 +31,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
 
-**T50 retirada (09/12).** Por decisión del equipo se eliminó «Preparar presentación y guion de exposición» (`presentacion/proyecto-final.pptx`); la presentación queda fuera del repositorio y de la entrega versionada. Su ID no se reutiliza y el validador la excluye.
+**T50 retirada (09/12).** Por decisión del equipo se eliminó del cronograma «Preparar presentación y guion de exposición». La presentación final sí forma parte de la entrega: `presentacion/presentacion-final.html`, generada con `presentacion/construir.py`. Su ID no se reutiliza y el validador la excluye.
 
 ### David (R1) — integración, MPI, clúster y entregas
 
@@ -149,7 +149,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 
 Estado: **Completado** (100 %) · 09/12
 
-**Resultado (09/12):** `results/cientifico/` queda respaldado en las dos PC donde se hicieron las pruebas: la PC de Kevin (copia de trabajo; `auditar_campana.py --verificar` da 38 archivos y errores = 0) y la PC de Lita (`D:\respaldo_T34`; sus 38 archivos coinciden con los SHA-256 de `t34_integridad.json`). Se quitó el `TODO-T34` de `02-problema.tex`.
+**Resultado (09/12):** `results/cientifico/` respaldado en las PC de Kevin y de Lita y verificado en una sola corrida de `auditar_campana.py` con las dos copias: los 38 archivos coinciden en SHA-256 y `t34_integridad.json` registra `dos_respaldos_verificados: true`. Se quitó el `TODO-T34` de `02-problema.tex`.
 
 **Bootstrap H5 completo (08/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. La corrida del 07/12 (Docker en la PC de Kevin, 8360 puntos, 0 errores) completó las 9 capacidades que faltaban. `bootstrap_h5.csv` tiene ahora 17 000 filas (las 13 oficiales más C = 2, 4, 6 y 8), y la campaña H5 suma 1,87×10¹⁰ escenarios con X6. `auditar_campana.py --verificar` da 0 errores en 38 archivos. Una sesión previa se cortó después de escribir una fila y antes de registrarla en el manifiesto; ese punto se repuso desde su log (marcado `reconstruido`).
 
