@@ -288,7 +288,7 @@ def graficos_openmp() -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         cmd = [sys.executable, str(RAIZ / "scripts/bench/graficar_openmp_ashley.py"),
                "--entrada", str(RAIZ / "results/bench/openmp.csv"),
-               "--t1-csv", str(RAIZ / "results/bench/secuencial_t1.csv"),
+               "--t1-csv", str(RAIZ / "results/bench/secuencial_t1_43be549.csv"),  # T1 del mismo binario que openmp.csv
                "--agregado", str(Path(tmp) / "agregado.csv"), "--figuras", tmp]
         log.info("graficos_openmp: %s", " ".join(cmd[1:]))
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=300, cwd=RAIZ)
@@ -300,7 +300,7 @@ def graficos_openmp() -> dict:
         imgs = {p.stem: base64.b64encode(p.read_bytes()).decode() for p in sorted(Path(tmp).glob("*.png"))}
     if not imgs:
         raise RuntimeError("el script no generó imágenes")
-    return {"imagenes": imgs, "fuente": "results/bench/openmp.csv + secuencial_t1.csv (N = 2·10⁷, 5 repeticiones)"}
+    return {"imagenes": imgs, "fuente": "results/bench/openmp.csv + secuencial_t1_43be549.csv (N = 2·10⁷, 5 repeticiones)"}
 
 
 PAGINA = r"""<!doctype html><html lang="es"><head><meta charset="utf-8">
