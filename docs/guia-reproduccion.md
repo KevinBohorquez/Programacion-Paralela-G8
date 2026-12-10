@@ -409,3 +409,24 @@ Esquemas de columnas: [reports/anexo-reproduccion.md](../reports/anexo-reproducc
 - [ ] Cada CSV de medición tiene `equivalente`/`equivalente_serial` = 1 y un commit distinto de `desconocido`.
 - [ ] X6, bootstrap y X7 regenerados con `build/docker`, y `riesgo.md`/`sensibilidad.md` reescritos.
 - [ ] `analizar-rendimiento.py` y `graficar-final.py` ejecutados al final, sin `AVISO` de entradas ausentes que se esperaban.
+
+## 14. Cierre de la entrega (T44, T52)
+
+Después de fusionar en master la rama que deja la verificación final (`docs/verificacion-final.md`, T57), desde la raíz del repositorio:
+
+```bash
+git checkout master && git pull origin master
+
+# T44: etiqueta en el commit verificado
+git tag -a entrega-final -m "Entrega final del proyecto PP-G8"
+git push origin entrega-final
+
+# T52: manifiesto con el SHA-256 de cada archivo de la entrega en esa etiqueta
+python3 scripts/manifiesto_entrega.py --ref entrega-final
+git checkout -b docs/manifiesto-entrega
+git add docs/manifiesto-entrega.md
+git commit -m "docs(T52): manifiesto de la entrega final"
+git push -u origin docs/manifiesto-entrega   # y PR a master
+```
+
+Para comprobar el paquete en otra PC, con el manifiesto ya fusionado: clonar el repositorio (master) y correr `python3 scripts/manifiesto_entrega.py --ref entrega-final --verificar`, que debe decir «manifiesto coincide». Si después de la etiqueta entra otro cambio a la entrega, se vuelve a etiquetar con `git tag -f -a entrega-final` y `git push -f origin entrega-final`, y se regenera el manifiesto.
