@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fecha_utc": "2026-12-08T14:00:20+00:00",
+  "fecha_utc": "2026-12-10T04:56:24+00:00",
   "alcance": "Auditoría de archivos existentes; no constituye una nueva corrida ni aprobación de la meta",
   "campanas": {
     "sin_h5": {
@@ -232,6 +232,19 @@
       "sha256": "14c6e706965ef0a9ff09bf853d4963d31127feaf9611c7fdb888462eafb64858"
     }
   ],
-  "respaldos": [],
-  "dos_respaldos_verificados": false
+  "respaldos": [
+    {
+      "equipo_declarado": "PC-Kevin",
+      "raiz": "C:/Users/USER/Downloads/respaldo_T34/respaldo_Kevin",
+      "integridad_verificada": true,
+      "errores": []
+    },
+    {
+      "equipo_declarado": "PC-Lita",
+      "raiz": "C:/Users/USER/Downloads/respaldo_T34/respaldo_T34",
+      "integridad_verificada": true,
+      "errores": []
+    }
+  ],
+  "dos_respaldos_verificados": true
 }

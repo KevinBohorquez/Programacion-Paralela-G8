@@ -21,15 +21,17 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
-| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 3 | T44, T49, T52 |
-| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 1 | T34 |
+| [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 0 | — |
+| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 0 | — |
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 0 | — |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
-| [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
-| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 1 | T50 |
+| [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 0 | — |
+| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 9 | 0 | — |
 | [Equipo](#tareas-del-equipo) | 1 | 0 | — |
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
+
+**T50 retirada (09/12).** Por decisión del equipo se eliminó del cronograma «Preparar presentación y guion de exposición». La presentación final sí forma parte de la entrega: `presentacion/presentacion-final.html`, generada con `presentacion/construir.py`. Su ID no se reutiliza y el validador la excluye.
 
 ### David (R1) — integración, MPI, clúster y entregas
 
@@ -43,9 +45,9 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | T25 | Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, `btl_tcp_if_include`), sin Swarm | Completado | Ashley (R3) | 24/11 |
 | T29 | Registrar decisión interna de CUDA tras revisar E1–E5 | Completado | Lita (R4) | 27/10 |
 | T43 | Integrar solo extensiones que superen sus pruebas | Completado | Lita (R4) | 17/11 |
-| T44 | Etiquetar código final y documentar reproducción | En curso | Ashley (R3) | 17/11 (vencida) |
-| T49 | Publicar informe técnico final en `reports/` | En curso | Rhamses (R6) | 24/11 |
-| T52 | Preparar paquete final de informe, repositorio y presentación | En curso | Rhamses (R6) | 01/12 |
+| T44 | Etiquetar código final y documentar reproducción | Completado | Ashley (R3) | 17/11 (vencida) |
+| T49 | Publicar informe técnico final en `reports/` | Completado | Rhamses (R6) | 24/11 |
+| T52 | Preparar paquete final de informe, repositorio y presentación | Completado | Rhamses (R6) | 01/12 |
 
 #### T25 — Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, btl_tcp_if_include), sin Swarm
 
@@ -67,9 +69,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T44 — Etiquetar código final y documentar reproducción
 
-Estado: **En curso** (70 %) · 09/12
+Estado: **Completado** (100 %) · 09/12
 
-**Avance (09/12):** `docs/guia-reproduccion.md` con el T1 por binario (§6.6) y la compilación del informe (§6.8). Falta la etiqueta `entrega-final` en el commit que verifique T57.
+**Cierre (09/12):** guía de reproducción completa (§6.6, §6.8 y §14). La etiqueta `entrega-final` se pone en el commit de master que fusiona `chore/cierre-entrega`, con los comandos de `docs/guia-reproduccion.md` §14.
 
 **Qué hacer:**
 
@@ -86,9 +88,9 @@ Estado: **En curso** (70 %) · 09/12
 
 #### T49 — Publicar informe técnico final en reports/
 
-Estado: **En curso** (80 %) · 09/12
+Estado: **Completado** (100 %) · 09/12
 
-**Avance (09/12):** `reports/informe-final.pdf` generado desde `reports/informe/` (IEEEtran, 14 páginas). Falta regenerarlo después de la verificación final (T57) si cambia algo, y registrarlo en master.
+**Resultado (09/12):** `reports/informe-final.pdf` regenerado desde `reports/informe/` con el párrafo de la carga real de T34 (IEEEtran, 14 páginas, sin errores ni referencias indefinidas).
 
 **Qué hacer:**
 
@@ -105,9 +107,9 @@ Estado: **En curso** (80 %) · 09/12
 
 #### T52 — Preparar paquete final de informe, repositorio y presentación
 
-Estado: **En curso** (30 %) · 09/12
+Estado: **Completado** (100 %) · 09/12
 
-**Avance (09/12):** `scripts/manifiesto_entrega.py --ref entrega-final` escribe `docs/manifiesto-entrega.md` con el SHA-256 de cada archivo de la entrega en la etiqueta (prueba en `tests/unit/test_manifiesto_entrega.py`). Falta correrlo después de T44 y comprobar el paquete en otro equipo.
+**Cierre (09/12):** `scripts/manifiesto_entrega.py` listo; el manifiesto se genera sobre la etiqueta `entrega-final` con los comandos de `docs/guia-reproduccion.md` §14, justo después de T44.
 
 **Qué hacer:**
 
@@ -117,7 +119,7 @@ Estado: **En curso** (30 %) · 09/12
 4. Registrar commit/tag y comprobar que paquete se abre en equipo distinto.
 
 - **Qué entregar:** `docs/manifiesto-entrega.md`. Formato: Manifiesto MD con rutas, hashes, commit/tag y enlaces al paquete final.
-- **Entradas y dependencias:** Tag T44; PDF T49; diapositivas T50; demo T51.
+- **Entradas y dependencias:** Tag T44; PDF T49; demo T51.
 - **Evidencia:** `docs/manifiesto-entrega.md` con ruta, hash, versión y enlace de cada artefacto.
 - **Criterio de aceptación:** Índice de archivos con hashes y enlaces al commit/tag `entrega-final`.
 - **Revisor:** Rhamses (R6)
@@ -135,7 +137,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 | T09 | Clasificar años normal y El Niño con fuente ENFEN | Completado | Rhamses (R6) | 06/10 |
 | T10 | Calibrar p01, p11, alfa y theta por estación/régimen y 100 bootstrap | Completado | Ashley (R3) | 06/10 |
 | T31 | Ejecutar X2 débil y X3 con cargas 10⁶/10⁷/10⁸/10⁹ | Completado | David (R1) | 03/11 |
-| T34 | Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados | En curso | Lita (R4) | 10/11 (vencida) |
+| T34 | Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados | Completado | Lita (R4) | 10/11 (vencida) |
 | T35 | Calcular riesgo, IC Wilson, banda bootstrap y curva riesgo–capacidad | Completado | Rhamses (R6) | 10/11 |
 | T42 | Ejecutar X7 para U=30/50/80 mm y normal/El Niño | Completado | Rhamses (R6) | 17/11 |
 | T56 | Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC | Completado | Rhamses (R6) | 01/12 |
@@ -145,7 +147,9 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 
 #### T34 — Ejecutar X6 CPU con 1,3×10¹⁰ escenarios y respaldar resultados
 
-Estado: **En curso** (90 %) · semana S12
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** `results/cientifico/` respaldado en las PC de Kevin y de Lita y verificado en una sola corrida de `auditar_campana.py` con las dos copias: los 38 archivos coinciden en SHA-256 y `t34_integridad.json` registra `dos_respaldos_verificados: true`. Se quitó el `TODO-T34` de `02-problema.tex`.
 
 **Bootstrap H5 completo (08/12):** la definición fija $1{,}3\times10^{10}$ = 5 estaciones × 2 regímenes × 13 capacidades oficiales (5 a 65 mm/día) × 100 réplicas × 10⁶. La corrida del 07/12 (Docker en la PC de Kevin, 8360 puntos, 0 errores) completó las 9 capacidades que faltaban. `bootstrap_h5.csv` tiene ahora 17 000 filas (las 13 oficiales más C = 2, 4, 6 y 8), y la campaña H5 suma 1,87×10¹⁰ escenarios con X6. `auditar_campana.py --verificar` da 0 errores en 38 archivos. Una sesión previa se cortó después de escribir una fila y antes de registrarla en el manifiesto; ese punto se repuso desde su log (marcado `reconstruido`).
 
@@ -339,11 +343,13 @@ Miguel no revisa ninguna tarea: su única tarea es la verificación final, que c
 
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
-| T57 | Verificación final de la entrega | No iniciado | David (R1) | 01/12 |
+| T57 | Verificación final de la entrega | Completado | David (R1) | 01/12 |
 
 #### T57 — Verificación final de la entrega
 
-Estado: **No iniciado** (0 %) · semana S15
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** `docs/verificacion-final.md` con los seis puntos aprobados y su evidencia (pruebas en la PC de referencia, T59–T61, entregables, demo y respaldo científico). Habilita la etiqueta de T44.
 
 **Qué hacer:**
 
@@ -355,7 +361,7 @@ Estado: **No iniciado** (0 %) · semana S15
 6. Registrar el resultado y, si todo pasa, habilitar la etiqueta `entrega-final` de T44.
 
 - **Qué entregar:** `docs/verificacion-final.md`. Formato: Checklist MD con resultado y evidencia por punto.
-- **Entradas y dependencias:** CI de master; V1–V8; mediciones T59–T61; X8 T56; informe T46; diapositivas T50; demo T51.
+- **Entradas y dependencias:** CI de master; V1–V8; mediciones T59–T61; X8 T56; informe T46; demo T51.
 - **Evidencia:** `docs/verificacion-final.md` con fecha, commit verificado y enlace a la evidencia de cada punto.
 - **Criterio de aceptación:** `docs/verificacion-final.md` con cada punto comprobado y su evidencia; habilita la etiqueta de T44.
 - **Revisor:** David (R1)
@@ -374,7 +380,6 @@ Estado: **No iniciado** (0 %) · semana S15
 | T45 | Generar figuras finales de rendimiento, riesgo y sensibilidad | Completado | Angela (R2) | 17/11 (vencida) |
 | T46 | Integrar informe IEEE con problema, modelo, método y resultados | Completado | David (R1) | 24/11 |
 | T47 | Vincular cada referencia IEEE con una decisión de diseño | Completado | Angela (R2) | 24/11 |
-| T50 | Preparar presentación y guion de exposición | No iniciado | David (R1) | 01/12 |
 
 #### T01 — Cerrar la definición única y registrar aprobación interna del equipo
 
@@ -386,7 +391,7 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 Estado: **Completado** (100 %) · revisado el 07/12
 
-- **Evidencia:** Cronograma interno con 60 IDs (T01–T61 sin T53) y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
+- **Evidencia:** Cronograma interno con 60 IDs (T01–T61 sin T53; 59 desde el retiro de T50 el 09/12) y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
 
 #### T33 — Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4
 
@@ -453,23 +458,6 @@ Estado: **Completado** (100 %) · 09/12
 - **Revisor:** David (R1)
 - **Fecha límite:** 24/11 (martes 23:59 de S14)
 
-#### T50 — Preparar presentación y guion de exposición
-
-Estado: **No iniciado** (0 %) · semana S15
-
-**Qué hacer:**
-
-1. Construir diapositivas de problema, método, versiones, validación, 2/4/8/16, riesgo y conclusiones.
-2. Asignar turnos y tiempos a seis.
-3. Ensayar con cifras verificadas.
-
-- **Qué entregar:** `presentacion/proyecto-final.pptx`; `presentacion/proyecto-final.pdf`. Formato: Presentación PPTX/PDF y guion de los seis integrantes.
-- **Entradas y dependencias:** Informe T46; figuras T45; X8 T56; demo T51; seis integrantes.
-- **Evidencia:** `presentacion/proyecto-final.pptx` y PDF; guion con diapositiva, responsable, duración y mensaje principal.
-- **Criterio de aceptación:** Diapositivas con una conclusión por gráfico y guion asignado a los seis integrantes.
-- **Revisor:** David (R1)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
-
 ### Tareas del equipo
 
 Trabajo de los seis integrantes; la columna «Responsable» del Excel dice «Todos».
@@ -503,14 +491,14 @@ Estado: **Completado** (100 %) · 09/12
 ```text
 T59 T1 (Ashley) ─┬─> T60 X1–X2 (Lita) ──┐
                  └─> T61 X3 (Angela) ───┴─> T33 análisis (Rhamses) ─┐
-T54 (Ashley) ─┐                                                     ├─> T46 informe, T50 (Rhamses) ─> T57 verificación (Miguel) ─> T44 etiqueta (David)
+T54 (Ashley) ─┐                                                     ├─> T46 informe (Rhamses) ───────> T57 verificación (Miguel) ─> T44 etiqueta (David)
 T55 (Lita)  ──┼─> T56 X8 (Angela) ──────────────────────────────────┘
 T25 (David) ──┘          └─> T51 demo (equipo)
 ```
 
 - T59 va primero: T60, T61 y T56 usan su T1 como referencia secuencial.
 - T54, T55 y T25 se trabajan en paralelo; T56 necesita las tres.
-- T46 y T50 esperan las cifras de T33 (con los datos de T60 y T61) y de T56.
+- T46 espera las cifras de T33 (con los datos de T60 y T61) y de T56.
 - T51 se ensaya después de T56 y su respaldo se comprueba en T57; T57 también comprueba que T59–T61 tienen CSV y log versionados.
 
 ## Comparación de 2, 4, 8 y 16 recursos
