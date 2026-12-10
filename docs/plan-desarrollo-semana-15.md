@@ -26,8 +26,8 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 0 | — |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
-| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 4 | T33, T45, T46, T50 |
-| [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
+| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 1 | T50 |
+| [Equipo](#tareas-del-equipo) | 1 | 0 | — |
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
 
@@ -44,8 +44,8 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | T29 | Registrar decisión interna de CUDA tras revisar E1–E5 | Completado | Lita (R4) | 27/10 |
 | T43 | Integrar solo extensiones que superen sus pruebas | Completado | Lita (R4) | 17/11 |
 | T44 | Etiquetar código final y documentar reproducción | En curso | Ashley (R3) | 17/11 (vencida) |
-| T49 | Publicar informe técnico final en `reports/` | No iniciado | Rhamses (R6) | 24/11 |
-| T52 | Preparar paquete final de informe, repositorio y presentación | No iniciado | Rhamses (R6) | 01/12 |
+| T49 | Publicar informe técnico final en `reports/` | En curso | Rhamses (R6) | 24/11 |
+| T52 | Preparar paquete final de informe, repositorio y presentación | En curso | Rhamses (R6) | 01/12 |
 
 #### T25 — Clúster MPI de 2–3 PC con WSL2 nativo (Open MPI 4.1.6 por TCP, btl_tcp_if_include), sin Swarm
 
@@ -67,7 +67,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T44 — Etiquetar código final y documentar reproducción
 
-Estado: **En curso** (50 %) · semana S13
+Estado: **En curso** (70 %) · 09/12
+
+**Avance (09/12):** `docs/guia-reproduccion.md` con el T1 por binario (§6.6) y la compilación del informe (§6.8). Falta la etiqueta `entrega-final` en el commit que verifique T57.
 
 **Qué hacer:**
 
@@ -84,7 +86,9 @@ Estado: **En curso** (50 %) · semana S13
 
 #### T49 — Publicar informe técnico final en reports/
 
-Estado: **No iniciado** (0 %) · semana S14
+Estado: **En curso** (80 %) · 09/12
+
+**Avance (09/12):** `reports/informe-final.pdf` generado desde `reports/informe/` (IEEEtran, 14 páginas). Falta regenerarlo después de la verificación final (T57) si cambia algo, y registrarlo en master.
 
 **Qué hacer:**
 
@@ -101,7 +105,9 @@ Estado: **No iniciado** (0 %) · semana S14
 
 #### T52 — Preparar paquete final de informe, repositorio y presentación
 
-Estado: **No iniciado** (0 %) · semana S15
+Estado: **En curso** (30 %) · 09/12
+
+**Avance (09/12):** `scripts/manifiesto_entrega.py --ref entrega-final` escribe `docs/manifiesto-entrega.md` con el SHA-256 de cada archivo de la entrega en la etiqueta (prueba en `tests/unit/test_manifiesto_entrega.py`). Falta correrlo después de T44 y comprobar el paquete en otro equipo.
 
 **Qué hacer:**
 
@@ -363,10 +369,10 @@ Estado: **No iniciado** (0 %) · semana S15
 | T07 | Registrar las 60 tareas y responsables en el tablero del equipo | Completado | David (R1) | 29/09 |
 | T18 | Publicar tabla y gráficos OpenMP de tiempo, speedup y eficiencia | Completado | David (R1) | 13/10 |
 | T28 | Redactar secciones 1–4 del informe con alcance y método vigentes | Completado | Angela (R2) | 27/10 |
-| T33 | Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4 | En curso | Angela (R2) | 03/11 (vencida) |
+| T33 | Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4 | Completado | Angela (R2) | 03/11 (vencida) |
 | T36 | Redactar resultados científicos a partir de tablas X6 | Completado | Angela (R2) | 10/11 |
-| T45 | Generar figuras finales de rendimiento, riesgo y sensibilidad | En curso | Angela (R2) | 17/11 (vencida) |
-| T46 | Integrar informe IEEE con problema, modelo, método y resultados | En curso | David (R1) | 24/11 |
+| T45 | Generar figuras finales de rendimiento, riesgo y sensibilidad | Completado | Angela (R2) | 17/11 (vencida) |
+| T46 | Integrar informe IEEE con problema, modelo, método y resultados | Completado | David (R1) | 24/11 |
 | T47 | Vincular cada referencia IEEE con una decisión de diseño | Completado | Angela (R2) | 24/11 |
 | T50 | Preparar presentación y guion de exposición | No iniciado | David (R1) | 01/12 |
 
@@ -384,7 +390,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T33 — Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4
 
-Estado: **En curso** (50 %) · semana S11
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** `results/bench/analisis/rendimiento.{csv,md,tex}` y `rendimiento_x3.csv` con X1–X3 de la PC de referencia (T59–T61) y los barridos T16, T21 y T27. Cada barrido usa el T1 de su binario (`_comun_analisis.py` busca por N y commit; `secuencial_t1_43be549.csv` para T16). X1 con 16 recursos: S = 11,02 (OpenMP), 11,15 (E1), 10,28 (E2), 11,24 (híbrido 2×8), Karp–Flatt ≤ 0,037. `07-rendimiento.tex` sin `TODO-T33`.
 
 **Qué hacer:**
 
@@ -407,7 +415,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T45 — Generar figuras finales de rendimiento, riesgo y sensibilidad
 
-Estado: **En curso** (50 %) · semana S13
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** `results/figures/final_*.{png,svg}` (8 figuras) y `results/figures/manifiesto-final.md` (figura → CSV → script). `graficar-final.py` usa `tablas_h5/` y grafica X7 frente a U.
 
 **Qué hacer:**
 
@@ -424,7 +434,9 @@ Estado: **En curso** (50 %) · semana S13
 
 #### T46 — Integrar informe IEEE con problema, modelo, método y resultados
 
-Estado: **En curso** (70 %) · semana S14
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** sección 07 con T1 de T59 y X1–X3 (tablas `tab:x1`–`tab:x3`, figuras `fig:x1`–`fig:x3`), sección 10 de conclusiones, resumen completo y nombres de los integrantes. Compila con IEEEtran sin errores ni referencias indefinidas (14 páginas). Queda solo el `TODO-T34` de `02-problema.tex`, que depende del respaldo de T34.
 
 **Avance (07/12):** redactadas las secciones 04 (V6 con H5), 05 (equipos y topología del clúster), 06 (sin Swarm), 07 (clúster del laboratorio: híbrido, E1/E2 y X8), 08 y 09. Faltan X1–X3 de T60–T61, la comparación heterogénea de T32, las conclusiones (sección 10) y el resumen.
 
@@ -464,11 +476,13 @@ Trabajo de los seis integrantes; la columna «Responsable» del Excel dice «Tod
 
 | ID | Tarea | Estado | Revisor | Fecha límite |
 | --- | --- | --- | --- | --- |
-| T51 | Demostración del equipo en el clúster y respaldo | En curso | David (R1) | 01/12 |
+| T51 | Demostración del equipo en el clúster y respaldo | Completado | David (R1) | 01/12 |
 
 #### T51 — Demostración del equipo en el clúster y respaldo
 
-Estado: **En curso** (70 %) · semana S15
+Estado: **Completado** (100 %) · 09/12
+
+**Resultado (09/12):** cuatro ensayos de la demo en el clúster heterogéneo, todos los bloques en código 0 (`results/bench/heterogeneo/demo_2026-12-09.log` y `demo_ensayo_2026-12-09.log`); respaldo con el video de un ensayo completo y los logs. El equipo da el ensayo por hecho.
 
 **Avance (09/12):** cuatro ensayos de la demo en el clúster heterogéneo, todos los bloques en código 0. El de 15:38 recorre la demo completa con N = 2×10⁷ (`results/bench/heterogeneo/demo_2026-12-09.log`); el de 16:34 a 16:44 la repite con N = 10⁸ y suma la parte de riesgo y convergencia de la sala de control (`demo_ensayo_2026-12-09.log`, que también guarda el primer ensayo técnico de las 15:11); el de 17:07 a 17:20 vuelve a recorrerla entera con N = 10⁸ y agrega E1 y E2 con 36 procesos (15,08 y 12,70 s). Falta el ensayo con los seis integrantes y su duración, y `results/demo/respaldo.csv`.
 

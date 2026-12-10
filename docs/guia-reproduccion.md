@@ -199,10 +199,22 @@ python3 scripts/bench/graficar-final.py
 
 | Script | Entradas (por defecto) | Salidas |
 | --- | --- | --- |
-| `analizar-rendimiento.py` (`--bench`, `--salida`) | `results/bench/`: `secuencial_t1.csv`, `openmp.csv`, `mpi_resumen.csv`, `hibrido_resumen.csv`, `x1.csv`, `x2.csv`, `x3.csv` | `results/bench/analisis/rendimiento.{csv,md,tex}` (speedup, eficiencia, throughput, µs/escenario, Karp–Flatt, escalado débil) y `rendimiento_x3.csv` (ajuste `t = a + b·N`) |
-| `graficar-final.py` (`--bench`, `--cientifico`, `--figuras`) | `results/bench/` y `results/cientifico/tablas/` | `results/figures/final_{speedup,eficiencia,karp_flatt,x2_debil,x3_tiempo,hibrido_factorizacion,e1_e2}.{png,svg}` y, si `analizar-riesgo.py`/`sensibilidad.py` no dejaron ya sus figuras, `final_riesgo_<estacion>` y `final_sensibilidad` |
+| `analizar-rendimiento.py` (`--bench`, `--salida`) | `results/bench/`: `secuencial_t1.csv`, `secuencial_t1_<commit>.csv`, `openmp.csv`, `mpi_resumen.csv`, `hibrido_resumen.csv`, `x1.csv`, `x2.csv`, `x3.csv` | `results/bench/analisis/rendimiento.{csv,md,tex}` (speedup, eficiencia, throughput, µs/escenario, Karp–Flatt, escalado débil) y `rendimiento_x3.csv` (ajuste `t = a + b·N`) |
+| `graficar-final.py` (`--bench`, `--cientifico`, `--figuras`) | `results/bench/` y `results/cientifico/tablas_h5/` (o `tablas/` si no hay H5) | `results/figures/final_{speedup,eficiencia,karp_flatt,x2_debil,x3_tiempo,hibrido_factorizacion,e1_e2}.{png,svg}` y, si `analizar-riesgo.py`/`sensibilidad.py` no dejaron ya sus figuras, `final_riesgo_<estacion>` y `final_sensibilidad` |
 
 Por eso `graficar-final.py` se ejecuta al final, después de §7.
+
+Cada barrido se compara con el T1 de su propio binario: el análisis busca el T1 con el mismo `N` y el mismo commit en `secuencial_t1.csv` (T59, binario `a0fb845`) o en un archivo anterior `secuencial_t1_<commit>.csv` (T14: `secuencial_t1_43be549.csv`, base de `openmp.csv`). Si se vuelve a medir T1 con otro binario, el archivo vigente se guarda antes con ese nombre.
+
+### 6.8 Informe IEEE (T46, T49)
+
+```bash
+cd reports/informe
+latexmk -pdf -interaction=nonstopmode main.tex   # lee las figuras de ../../results/figures/
+cp main.pdf ../informe-final.pdf
+```
+
+Requiere TeX Live con `IEEEtran` (clase y `IEEEtran.bst`), `babel` con español (`spanish.ldf`), `siunitx` y `booktabs`; en Overleaf compila con el compilador pdfLaTeX si se sube la carpeta `reports/informe/` junto con las figuras que usa. Antes de publicar el PDF, `rg -n "TODO-" reports/informe` no debe devolver pendientes de contenido.
 
 ### 6.7 EXT3: ejecutable de tres niveles MPI + OpenMP + CUDA (T54, T55)
 

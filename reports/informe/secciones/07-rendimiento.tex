@@ -1,7 +1,7 @@
 \section{Resultados de rendimiento}
 \label{sec:rendimiento}
 
-% Fuentes: results/bench/secuencial_t1.csv (T14), results/bench/openmp.csv y
+% Fuentes: results/bench/secuencial_t1_43be549.csv (T14), results/bench/secuencial_t1.csv (T59), results/bench/openmp.csv y
 % results/bench/openmp_agregado.csv (T16/T18), results/bench/lita_i5-12400F/openmp.csv.
 % Las cifras de esta sección se recalcularon desde esos CSV; si se regeneran, actualizar las tablas.
 
@@ -10,6 +10,8 @@
 En el equipo de referencia, con la configuración sintética de desarrollo ($p_{01} = 0{,}15$, $p_{11} = 0{,}60$, $\alpha = 0{,}7$, $\theta = \qty{9}{\milli\metre}$, $C = 6$~mm/día, $U = \qty{50}{\milli\metre}$, $D = 120$), $N = 2\times10^{7}$ temporadas y semilla \num{20261015}, la versión secuencial compilada en \codigo{Release} tarda $T_1 = \qty{59.70}{\second}$ con una desviación estándar de \qty{0.77}{\second} en cinco repeticiones. Equivale a \qty{2.985}{\micro\second} por temporada (unos \qty{25}{\nano\second} por día-escenario) y a un throughput de \num{3.35e5} escenarios por segundo. Todas las corridas obtuvieron $k = \num{2122915}$, es decir, $\phat = \num{0.10615}$ con intervalo de Wilson $[\num{0.10601};\ \num{0.10628}]$; la cifra solo verifica la salida, porque los parámetros no están calibrados.
 
 El barrido OpenMP midió además su propia fila secuencial, $\qty{59.28}{\second}$ (desviación \qty{0.19}{\second}). Las métricas de la Tabla~\ref{tab:openmp} usan el $T_1$ de la medición oficial T14; con la fila del barrido, los speedups serían alrededor de un \num{0.7}\,\% menores.
+
+El 09/12 se repitió la medición en el mismo equipo con el binario actual de \codigo{master} (commit \codigo{a0fb845}, T59): $T_1 = \qty{47.12}{\second}$ (desviación \qty{0.14}{\second}), \qty{2.356}{\micro\second} por temporada y el mismo $k$ en las seis corridas. El binario actual es un 21\,\% más rápido que el de octubre, así que cada barrido se compara con el $T_1$ de su propio binario: \qty{59.70}{\second} para OpenMP (T16, \nolinkurl{results/bench/secuencial_t1_43be549.csv}) y el secuencial de cada barrido para X1--X3.
 
 \subsection{OpenMP en el equipo de referencia}
 
@@ -135,14 +137,7 @@ $N$ & Ámbito & MPI & MPI+OMP & MPI+OMP+GPU \\
 
 \subsection{Experimentos X1--X3 y E1/E2 en CPU heterogéneas}
 
-% TODO-T33: insertar aquí, desde results/bench/mpi.csv, results/bench/hibrido.csv y los CSV de X1--X3:
-%   (a) Tabla MPI E1 y E2 con 2/4/8/16 procesos: T_p ± desv., S_p, E_p, e_p, nodos y distribución por nodo.
-%   (b) Tabla híbrido 2/4/8/16 núcleos totales con al menos dos factorizaciones P×T por presupuesto.
-%   (c) X1 escalabilidad fuerte (N = 2×10^8) OpenMP vs. MPI vs. híbrido en la PC de referencia (T60); figura de speedup y de Karp–Flatt.
-%   (d) X2 escalabilidad débil (carga proporcional a p) con eficiencia de Gustafson.
-%   (e) X3 barrido N = 10^6, 10^7 y 10^8 (sin 10^9, decisión T61): tiempo y throughput frente a N; peso del costo fijo.
-%   (f) T32: hecho (09/12), tabla tab:e1e2-het.
-%   Figuras esperadas: results/figures/mpi_*.png, hibrido_*.png, x1_*.png, x2_*.png, x3_*.png.
+% Fuentes: results/bench/x1.csv, x2.csv, x3.csv (T60, T61) y results/bench/analisis/rendimiento.{csv,md} (T33).
 \textbf{MPI E1 frente a E2 con PC distintas (T32).} El 09/12 se repitió la comparación en tres PC con CPU diferentes, unidas por una red cableada: una con Intel Core i5-12450HX y GPU RTX~3050, la PC de referencia (Ultra~9 275HX, 24 núcleos) y una portátil con Intel Core i7-8565U. Medidas por separado, sus velocidades en serie son de \qty{2.98}{\micro\second}, \qty{2.16}{\micro\second} y \qty{3.88}{\micro\second} por temporada. Se usaron el mismo commit, $N = 2\times10^{7}$, lote $B = \num{62500}$, un calentamiento y cinco repeticiones; E1 y E2 dan $k = \num{2122915}$ en todos los puntos. La Tabla~\ref{tab:e1e2-het} muestra el resultado opuesto al del laboratorio: con 4 procesos o más, E2 iguala o gana a E1, hasta tardar un 40\,\% menos con 16. E1 da a cada rango el mismo número de escenarios y espera al de la PC más lenta, mientras que la cola de E2 manda más lotes a la PC rápida. Así, el desbalance de tiempo (máximo entre media del tiempo de cómputo por rango) baja de 1,31--1,59 con E1 a 1,01--1,07 con E2. Con 2 procesos E2 pierde, porque su único trabajador quedó en la PC más lenta. Variar el lote entre \num{15625} y $10^{6}$ con 8 y 16 procesos muestra que los lotes grandes devuelven parte del desbalance (1,33 con $B = 10^{6}$ y 16 procesos), mientras que los pequeños multiplican los mensajes sin costo visible en esta red (\nolinkurl{results/bench/heterogeneo/}).
 
 \begin{table}[!t]
@@ -164,4 +159,85 @@ $p$ & $T_p^{E1}$ (s) & $T_p^{E2}$ (s) & E2/E1 & Desb. E1 & Desb. E2 \\
 \footnotesize Desb.: tiempo de cómputo máximo entre el medio por rango. Fuente: \nolinkurl{results/bench/heterogeneo/mpi_heterogeneo_p*.csv}.
 \end{table}
 
-\textit{[Pendiente: X1--X3 en la PC de referencia (T59--T61).]}
+\textbf{X1: escalabilidad fuerte en el equipo de referencia.} Con $N = 2\times10^{7}$ fijo, el binario \codigo{a0fb845} y la imagen \codigo{pp-g8}, se midieron OpenMP (\codigo{static}), E1, E2 y el híbrido con 1, 2, 4, 8 y 16 recursos, un calentamiento y cinco repeticiones por punto; las 25 configuraciones dan $k = \num{2122915}$ y ninguna está sobresuscrita. Se usó $N = 2\times10^{7}$ en lugar de $2\times10^{8}$ para que la campaña cupiera en el turno del equipo (excepción declarada en T60). Hasta 4 recursos, OpenMP, E1 y el híbrido escalan de forma casi ideal ($E \ge 1{,}00$, Karp--Flatt $\le 0{,}001$). Con 8 la eficiencia baja a 0,92--0,94 y con 16 a 0,69--0,70 (Tabla~\ref{tab:x1} y Fig.~\ref{fig:x1}). La caída coincide con el límite de 8 núcleos P del equipo, aunque esa relación sigue siendo una hipótesis porque no se midió con hilos fijados a núcleos P. La fracción de Karp--Flatt se mantiene en 0,03 con 16 recursos, de modo que la pérdida no viene de una parte secuencial del programa. E2 queda por debajo porque dedica un rango a coordinar: con 2 procesos tiene un solo trabajador ($S = 1{,}01$) y con 16 su eficiencia sobre los 15 rangos que calculan es 0,69, igual que la del resto. El mejor punto con 16 recursos es el híbrido $2\times8$, con $S = 11{,}24$ y \num{4.77e6} temporadas por segundo; las tres factorizaciones del híbrido con 16 núcleos quedan dentro del 1\,\%.
+
+\begin{table}[!t]
+\centering
+\caption{X1, speedup en el equipo de referencia, $N = 2\times10^{7}$, $T_1 = \qty{46.95}{\second}$ (secuencial del barrido)}
+\label{tab:x1}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Programa & $p = 2$ & $p = 4$ & $p = 8$ & $p = 16$ & $e_{16}$ \\
+\midrule
+OpenMP \codigo{static} & 2,01 & 3,99 & 7,37 & 11,02 & 0,030 \\
+MPI E1 & 2,01 & 4,02 & 7,51 & 11,15 & 0,029 \\
+MPI E2 & 1,01 & 3,02 & 6,38 & 10,28 & 0,037 \\
+Híbrido $2\times h$ & 2,02 & 4,03 & 7,52 & 11,24 & 0,028 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $e_{16}$: fracción serial de Karp--Flatt con 16 recursos. Fuente: \nolinkurl{results/bench/analisis/rendimiento.md}.
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{final_speedup.png}
+\caption{Speedup frente a recursos en el equipo de referencia: barrido OpenMP de octubre (T16, $T_1 = \qty{59.70}{\second}$) y X1 con el binario actual (marcadores huecos, $T_1$ del mismo barrido).}
+\label{fig:x1}
+\end{figure}
+
+\textbf{X2: escalabilidad débil.} Con \num{2.5e6} temporadas por recurso, de \num{2.5e6} con $p = 1$ a $4\times10^{7}$ con $p = 16$, el tiempo se mantiene en 5,8--5,9~s hasta 4 recursos, con eficiencia débil de 1,00 (Tabla~\ref{tab:x2} y Fig.~\ref{fig:x2}). Con 8 recursos baja a 0,94--0,96 y con 16 a 0,69--0,75, la misma frontera que en X1. En la lectura de Gustafson, el programa procesa 16 veces más temporadas con 16 recursos en 1,35 a 1,56 veces el tiempo de una sola. E2 vuelve a pagar su rango coordinador: 0,50 con 2 procesos y 0,65 con 16.
+
+\begin{table}[!t]
+\centering
+\caption{X2, eficiencia de escalado débil $T_1(N_0)/T_p(p\,N_0)$, $N_0 = \num{2.5e6}$}
+\label{tab:x2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Programa & $p = 2$ & $p = 4$ & $p = 8$ & $p = 16$ \\
+\midrule
+OpenMP \codigo{static} & 1,01 & 1,00 & 0,95 & 0,75 \\
+MPI E1 & 1,00 & 1,01 & 0,94 & 0,69 \\
+MPI E2 & 0,50 & 0,75 & 0,81 & 0,65 \\
+Híbrido $2\times h$ & 1,01 & 1,01 & 0,96 & 0,70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{final_x2_debil.png}
+\caption{X2: eficiencia de escalado débil por programa en el equipo de referencia.}
+\label{fig:x2}
+\end{figure}
+
+\textbf{X3: tiempo frente a la carga.} Con 8 recursos y $N = 10^{6}$, $10^{7}$ y $10^{8}$, el tiempo crece en proporción a $N$ en todos los programas: el ajuste $t = a + bN$ da $R^2 \ge 0{,}9999$ y un término fijo $|a| \le \qty{0.03}{\second}$, salvo OpenMP con \qty{-0.21}{\second}, dentro de la dispersión del punto de $10^{8}$ (Tabla~\ref{tab:x3} y Fig.~\ref{fig:x3}). El throughput con 8 recursos se mantiene en unos \num{3e6} escenarios por segundo de $10^{6}$ a $10^{8}$, así que el arranque y la reducción final no pesan ni con la carga más chica. La excepción es E2 con $10^{6}$: con solo 16 lotes para 7 trabajadores el reparto queda desigual (desbalance 1,14) y tarda \qty{0.45}{\second} frente a 0,31--0,34 del resto. El punto $N = 10^{9}$ no se midió porque sumaba unas 2,5~h y no cabía en el turno (decisión registrada en \nolinkurl{results/bench/x3.log}); por la linealidad de X3 se estima en unos \qty{2340}{\second} en serie y \qty{340}{\second} con 8 recursos.
+
+\begin{table}[!t]
+\centering
+\caption{X3, ajuste $t = a + bN$ con 8 recursos, $N = 10^{6}$ a $10^{8}$}
+\label{tab:x3}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Programa & $b$ (\si{\micro\second}/temporada) & $a$ (s) & $R^2$ \\
+\midrule
+Secuencial ($p = 1$) & 2,335 & 0,100 & 1,0000 \\
+OpenMP \codigo{static} & 0,344 & $-$0,208 & 0,9999 \\
+MPI E1 & 0,339 & $-$0,002 & 1,0000 \\
+MPI E2 & 0,387 & 0,024 & 1,0000 \\
+Híbrido $2\times4$ & 0,339 & $-$0,029 & 1,0000 \\
+Híbrido $4\times2$ & 0,339 & $-$0,025 & 1,0000 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Fuente: \nolinkurl{results/bench/analisis/rendimiento_x3.csv}.
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{final_x3_tiempo.png}
+\caption{X3: tiempo de pared frente a $N$ con 8 recursos y su ajuste lineal.}
+\label{fig:x3}
+\end{figure}

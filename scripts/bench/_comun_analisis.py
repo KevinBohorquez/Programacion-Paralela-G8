@@ -4,8 +4,10 @@
 
 Normaliza los CSV de los barridos a un registro por punto medido:
   openmp.csv (T16), mpi_resumen.csv (T21), hibrido_resumen.csv (T27), x1/x2/x3.csv (T26, T30, T31)
-y resuelve T1 con, en este orden: la columna `t_serial` del propio resumen, secuencial_t1.csv (T14)
-con el mismo N, o la fila `serial` de la misma fuente con el mismo N.
+y resuelve T1 con, en este orden: la columna `t_serial` del propio resumen, el T1 con el mismo N y el
+mismo commit (secuencial_t1.csv de T59 o un secuencial_t1_<commit>.csv anterior, como el de T14), el T1
+vigente con el mismo N si su commit no contradice el de la fila, o la fila `serial` de la misma fuente
+con el mismo N. Así un barrido nunca se compara con el T1 de otro binario.
 
 Métricas: media, desviación, CV, speedup S = T1/Tp, eficiencia E = S/p, eficiencia sobre rangos de
 cómputo (E2: el rango 0 es maestro), throughput (escenarios/s), Karp–Flatt e = (1/S − 1/p)/(1 − 1/p),
@@ -32,6 +34,7 @@ FUENTES = {
     "x3": "x3.csv",
 }
 T1_CSV = "secuencial_t1.csv"
+T1_HISTORICOS = "secuencial_t1_*.csv"  # T1 de binarios anteriores, p. ej. secuencial_t1_43be549.csv (T14)
 
 
 def aviso(texto):
@@ -168,10 +171,15 @@ def cargar_registros(bench):
     """Registros normalizados de todas las fuentes presentes y la tabla T1 {N: (media, sd)}."""
     bench = Path(bench)
     t1 = {}
-    for f in leer_csv(bench / T1_CSV) or []:
-        n, m = entero(f.get("n")), num(f.get("media"))
-        if n is not None and m is not None:
-            t1[n] = (m, num(f.get("desviacion"), 0.0))
+    # t1[(n, commit7)] por binario; t1[n] solo para el vigente (T1_CSV, leído al final).
+    for ruta in [*sorted(bench.glob(T1_HISTORICOS)), bench / T1_CSV]:
+        for f in leer_csv(ruta) or []:
+            n, m = entero(f.get("n")), num(f.get("media"))
+            if n is not None and m is not None:
+                valor = (m, num(f.get("desviacion"), 0.0), (f.get("commit") or "")[:7], ruta.name)
+                t1[(n, valor[2])] = valor
+                if ruta.name == T1_CSV:
+                    t1[n] = valor
     registros = []
     for fuente, nombre in FUENTES.items():
         for fila in leer_csv(bench / nombre) or []:
@@ -184,8 +192,12 @@ def cargar_registros(bench):
 def _t1_para(r, t1, seriales):
     if r["t_serial"]:
         return r["t_serial"], "t_serial"
-    if r["n"] in t1:
-        return t1[r["n"]][0], T1_CSV
+    commit = (r.get("commit") or "")[:7]
+    if commit and (r["n"], commit) in t1:
+        return t1[(r["n"], commit)][0], t1[(r["n"], commit)][3]
+    vigente = t1.get(r["n"])
+    if vigente and (not vigente[2] or not commit or vigente[2] == commit):
+        return vigente[0], T1_CSV
     s = seriales.get((r["fuente"], r["n"]))
     if s:
         return s, f"serial de {FUENTES[r['fuente']]}"

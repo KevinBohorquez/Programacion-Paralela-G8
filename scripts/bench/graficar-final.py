@@ -233,8 +233,15 @@ def fig_e1_e2(plt, registros, carpeta, pie):
 
 
 # ---------- ciencia ----------
+def _tablas(cientifico):
+    """Tablas del modelo vigente: tablas_h5/ (H5, escala por temporada) si existe; si no, tablas/."""
+    h5 = Path(cientifico) / "tablas_h5"
+    return (h5, "h5") if h5.exists() else (Path(cientifico) / "tablas", "")
+
+
 def _pie_cientifico(cientifico, respaldo):
-    filas = ca.leer_csv(Path(cientifico) / "x6.csv") if (Path(cientifico) / "x6.csv").exists() else None
+    x6 = Path(cientifico) / ("x6_h5.csv" if (Path(cientifico) / "x6_h5.csv").exists() else "x6.csv")
+    filas = ca.leer_csv(x6) if x6.exists() else None
     if not filas:
         return f"{respaldo} · datos: results/cientifico/tablas"
     commits = sorted({f.get("commit", "") for f in filas if f.get("commit")})
@@ -243,12 +250,13 @@ def _pie_cientifico(cientifico, respaldo):
 
 
 def figs_riesgo(plt, cientifico, carpeta, pie, resultado):
-    filas = ca.leer_csv(Path(cientifico) / "tablas" / "riesgo.csv")
+    tablas, sub = _tablas(cientifico)
+    filas = ca.leer_csv(tablas / "riesgo.csv")
     if not filas:
         resultado["omitidas"].append("final_riesgo")
         return
     for est in sorted({f["estacion"] for f in filas}):
-        existente = Path(carpeta) / f"riesgo_{est}.png"
+        existente = Path(carpeta) / sub / f"riesgo_{est}.png"  # figura del mismo modelo (h5/ con H5)
         if existente.exists():
             resultado["reutilizadas"].append(existente.name)
             continue
@@ -278,27 +286,31 @@ def fig_sensibilidad(plt, cientifico, carpeta, pie, resultado):
     if existentes:
         resultado["reutilizadas"] += existentes
         return
-    filas = ca.leer_csv(Path(cientifico) / "tablas" / "sensibilidad.csv")
+    tablas, _ = _tablas(cientifico)
+    filas = ca.leer_csv(tablas / "sensibilidad.csv")
     if not filas:
         resultado["omitidas"].append("final_sensibilidad")
         return
+    # X7 varía U con C fija: eje x = U, una línea por régimen y capacidad.
     estaciones = sorted({f["estacion"] for f in filas})
-    fig, ejes = plt.subplots(1, len(estaciones), figsize=(4.2 * len(estaciones) + 1, 4.4), squeeze=False)
-    umbrales = sorted({ca.num(f["umbral"]) for f in filas})
+    capacidades = sorted({ca.num(f["capacidad"]) for f in filas})
+    fig, ejes = plt.subplots(1, len(estaciones), figsize=(3.6 * len(estaciones) + 1, 4.0), squeeze=False)
     for ax, est in zip(ejes[0], estaciones):
-        for i, u in enumerate(umbrales):
-            for reg, ls in (("normal", "-"), ("el_nino", "--")):
+        for i, c in enumerate(capacidades):
+            for reg, ls in (("normal", "--"), ("el_nino", "-")):
                 g = sorted((f for f in filas if f["estacion"] == est and f["regimen"] == reg
-                            and ca.num(f["umbral"]) == u), key=lambda f: ca.num(f["capacidad"]))
+                            and ca.num(f["capacidad"]) == c and ca.num(f["p_hat"]) > 0),
+                           key=lambda f: ca.num(f["umbral"]))
                 if g:
-                    ax.plot([ca.num(f["capacidad"]) for f in g], [ca.num(f["p_hat"]) for f in g], ls, marker="o",
-                            ms=3, color=SERIES_U[i % len(SERIES_U)],
-                            label=f"U = {u:g} mm, {NOMBRE_REGIMEN.get(reg, reg)}")
+                    ax.plot([ca.num(f["umbral"]) for f in g], [ca.num(f["p_hat"]) for f in g], ls, marker="o",
+                            ms=4, color=COLOR_REGIMEN.get(reg, SERIES_U[i % len(SERIES_U)]),
+                            label=f"{NOMBRE_REGIMEN.get(reg, reg)}, C = {c:g} mm/día")
+        ax.set_yscale("log")
         ax.set_title(est)
-        ax.set_xlabel("Capacidad de drenaje C (mm/día)")
-        ax.set_ylabel("P(Amax > U) (probabilidad)")
-    ejes[0][-1].legend()
-    fig.suptitle("Sensibilidad de P(Amax > U) al umbral U (X7; continuo = normal, discontinuo = El Niño)")
+        ax.set_xlabel("Umbral U (mm)")
+        ax.set_ylabel("P(Amax > U) (escala log)")
+    ejes[0][-1].legend(fontsize=8)
+    fig.suptitle("Sensibilidad de P(Amax > U) al umbral U (X7; continuo = El Niño, discontinuo = normal)")
     guardar(fig, carpeta, "final_sensibilidad", pie)
     resultado["escritas"].append("final_sensibilidad")
 

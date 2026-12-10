@@ -133,3 +133,24 @@ def test_sin_ninguna_entrada_no_falla(tmp_path):
     assert (tmp_path / "out" / "rendimiento.md").exists()
     assert isinstance(rutas, list)
     assert "Sin datos" in (tmp_path / "out" / "rendimiento.md").read_text(encoding="utf-8")
+
+
+def test_t1_del_mismo_commit(tmp_path):
+    """Cada fila usa el T1 de su mismo binario; un T1 de otro commit no se mezcla."""
+    escribir(tmp_path / "secuencial_t1.csv", [dict(backend="serial", n=1000, media=8.0, desviacion=0.0,
+                                                   **{**META, "commit": "nuevo99"})])
+    escribir(tmp_path / "secuencial_t1_viejo11.csv", [dict(backend="serial", n=1000, media=10.0, desviacion=0.0,
+                                                           **{**META, "commit": "viejo11"})])
+    escribir(tmp_path / "openmp.csv", [
+        dict(backend="openmp", hilos=2, schedule="static", n=1000, t1=5.0, t2=5.0, media=5.0, desviacion=0.0,
+             sobresuscrito=0, **{**META, "commit": "viejo11"}),
+        dict(backend="openmp", hilos=4, schedule="static", n=1000, t1=2.0, t2=2.0, media=2.0, desviacion=0.0,
+             sobresuscrito=0, **{**META, "commit": "nuevo99"}),
+        dict(backend="openmp", hilos=8, schedule="static", n=1000, t1=1.0, t2=1.0, media=1.0, desviacion=0.0,
+             sobresuscrito=0, **{**META, "commit": "otro777"}),
+    ])
+    filas = {f["recursos"]: f for f in ar.analizar(tmp_path)}
+    assert filas[2]["speedup"] == pytest.approx(2.0)   # 10 / 5 con el T1 de su binario
+    assert filas[2]["fuente_t1"] == "secuencial_t1_viejo11.csv"
+    assert filas[4]["speedup"] == pytest.approx(4.0)   # 8 / 2 con el T1 vigente
+    assert filas[8]["speedup"] is None                 # binario sin T1 propio: sin speedup
