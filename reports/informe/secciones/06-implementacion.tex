@@ -42,7 +42,6 @@ Los dos ejecutables MPI comparten el flujo: \codigo{MPI\_Init\_thread} con \codi
 \subsection{Híbrido MPI + OpenMP}
 
 \codigo{pp\_hibrido} reparte $[0, N)$ entre procesos como E1 y, dentro de cada proceso, ejecuta el bucle OpenMP con $T$ hilos sobre su intervalo; el presupuesto de recursos es $P\times T$. Todas las llamadas MPI ocurren antes o después de la región paralela y solo desde el hilo principal, por lo que basta el nivel \codigo{MPI\_THREAD\_FUNNELED}; si el nivel concedido es menor, el programa termina con error. Open MPI ancla por defecto cada proceso a un núcleo, de modo que los $T$ hilos compartirían ese núcleo; por eso el híbrido se lanza con \codigo{-{}-bind-to none}, \codigo{OMP\_PROC\_BIND=false} y \codigo{OMP\_PLACES=cores}, que es la afinidad de todas las mediciones. Sin el anclaje de MPI, \codigo{OMP\_PROC\_BIND=close} sería un error cuando varios procesos comparten un nodo: el primer hilo de cada proceso iría al mismo primer núcleo y los hilos de procesos distintos se apilarían en los mismos núcleos; con \codigo{false}, el sistema operativo reparte los $P\times T$ hilos. La alternativa es \codigo{-{}-map-by ppr:$P_{\text{nodo}}$:node:PE=$T$}, que reserva $T$ núcleos distintos a cada proceso y admite \codigo{close}.
-% TODO-T33: citar aquí el efecto medido de --bind-to none con el CSV versionado de T27 (results/bench/hibrido.csv); la cifra exploratoria previa no está versionada y no se publica.
 
 \subsection{CUDA: extensión implementada}
 
