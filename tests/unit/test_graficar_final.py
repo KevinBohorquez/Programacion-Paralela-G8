@@ -97,3 +97,21 @@ def test_tolera_entradas_faltantes(tmp_path, capsys):
     assert (figs / "final_speedup.png").exists()
     assert "final_x3_tiempo" in r["omitidas"] and "final_e1_e2" in r["omitidas"]
     assert "AVISO" in capsys.readouterr().err
+
+
+def test_prefiere_tablas_h5(tmp_path):
+    """Con tablas_h5/ presente, las figuras científicas usan el modelo H5 y reutilizan figures/h5/."""
+    bench, cient, figs = preparar(tmp_path)
+    h5 = cient / "tablas_h5"
+    escribir(h5 / "sensibilidad.csv", [
+        dict(estacion="tumbes", regimen=r, capacidad=6, umbral=u, n=1000, k=10, p_hat=0.5 / u,
+             wilson_inf=0.0, wilson_sup=0.1) for r in ("normal", "el_nino") for u in (30, 50, 80)])
+    escribir(h5 / "riesgo.csv", [
+        dict(estacion="tumbes", regimen="normal", capacidad=c, umbral=50, n=1000, k=10, p_hat=0.1,
+             wilson_inf=0.08, wilson_sup=0.12) for c in (4, 6)])
+    (figs / "h5").mkdir(parents=True)
+    (figs / "h5" / "riesgo_tumbes.png").write_bytes(b"png")
+    r = gf.main(["--bench", str(bench), "--cientifico", str(cient), "--figuras", str(figs)])
+    assert "riesgo_tumbes.png" in r["reutilizadas"]
+    assert "final_sensibilidad" in r["escritas"]
+    assert "tumbes" in (figs / "final_sensibilidad.svg").read_text(encoding="utf-8")
