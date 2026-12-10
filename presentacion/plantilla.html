@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesgo de inundación con Monte Carlo paralelo · Grupo 8</title>
+<!-- Generado por presentacion/construir.py: las cifras y gráficos salen de results/. No editar a mano. -->
+<style>
+:root{
+  --hielo:#c0e6fd;--cielo:#80aad3;--acero:#5b86b6;--azul:#3f6593;--marino:#1b3554;--noche:#000f22;
+  --venice:#16587B;--rock:#84B3CE;--merino:#F5EEDD;--oro:#f2c46d;--ok:#4fd1a5;--mal:#ff7b7b;
+  --serif:"Bodoni Moda","Didot","Bodoni 72","Playfair Display","Georgia",serif;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000a18;overflow:hidden;font-family:var(--sans);color:#e8f3fd}
+body{display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;
+  background:var(--noche);box-shadow:0 0 120px rgb(0 0 0/.6)}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ------------ diapositivas y transición ------------ */
+.slide{position:absolute;inset:0;z-index:1;padding:5.2cqi 6cqi 6.4cqi;display:flex;flex-direction:column;
+  visibility:hidden;opacity:0;pointer-events:none}
+.slide.on{visibility:visible;opacity:1;pointer-events:auto;z-index:3;animation:entra .95s cubic-bezier(.2,.8,.2,1) both}
+.slide.out{visibility:visible;opacity:1;z-index:2;animation:sale .8s cubic-bezier(.6,0,.4,1) both}
+.slide.back.on{animation-name:entraAtras}
+@keyframes entra{0%{clip-path:circle(0% at var(--cx,85%) var(--cy,85%));transform:scale(1.06)}100%{clip-path:circle(150% at var(--cx,85%) var(--cy,85%));transform:none}}
+@keyframes entraAtras{0%{clip-path:inset(0 0 0 100%);transform:translateX(-3%)}100%{clip-path:inset(0);transform:none}}
+@keyframes sale{0%{filter:none;transform:none}100%{filter:blur(10px) brightness(.5);transform:scale(.94)}}
+.dark{background:radial-gradient(120% 90% at 85% 0%,rgb(63 101 147/.55),transparent 60%),
+  radial-gradient(90% 80% at 0% 100%,rgb(22 88 123/.55),transparent 60%),linear-gradient(160deg,#03162e,#000f22 60%,#00091a)}
+.light{background:radial-gradient(90% 80% at 100% 0%,#d7ecfb,transparent 60%),radial-gradient(80% 70% at 0% 100%,#f5eedd,transparent 65%),#f4f8fc;color:#0f2742}
+.slide.transp{background:transparent}
+
+/* fuera de pantalla no se anima nada */
+.slide:not(.on):not(.out),.slide:not(.on):not(.out) *{animation-play-state:paused!important}
+.slide:not(.on):not(.out){display:none}
+/* entrada escalonada de elementos */
+.a{opacity:0}
+.on .a{animation:sube .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,.2s)}
+.on .a.z{animation-name:zoom}.on .a.l{animation-name:izq}.on .a.r{animation-name:der}.on .a.f{animation-name:fade}
+@keyframes sube{from{opacity:0;transform:translateY(2.2cqi);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.85);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes izq{from{opacity:0;transform:translateX(-4cqi);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes der{from{opacity:0;transform:translateX(4cqi);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* tipografía */
+.kick{font:700 .9cqi/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--hielo);display:inline-flex;align-items:center;gap:.8cqi;align-self:flex-start;width:fit-content;
+  padding:.65cqi 1.2cqi .65cqi 1cqi;border-radius:.7cqi;background:linear-gradient(120deg,rgb(22 88 123/.55),rgb(63 101 147/.25));border:1px solid rgb(192 230 253/.28);box-shadow:0 .6cqi 1.4cqi rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.1)}
+.light .kick{color:var(--venice);background:linear-gradient(120deg,#ffffff,#e6f2fc);border-color:#bcd7ee;box-shadow:0 .6cqi 1.4cqi rgb(22 88 123/.12)}
+.kick::before{content:"";width:.55cqi;height:.55cqi;border-radius:.15cqi;background:var(--oro);box-shadow:0 0 .8cqi var(--oro);transform:rotate(45deg)}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.02}
+h2{font-size:3.5cqi;margin:.9cqi 0 1.6cqi}
+h2 em,h1 em{font-style:italic;color:var(--hielo)}
+.light h2 em,.light h1 em{color:var(--venice)}
+p,li{font-size:1.32cqi;line-height:1.5;color:#c4d9ee}
+.light p,.light li{color:#33506f}
+b,strong{color:#fff}.light b,.light strong{color:#0f2742}
+.mono{font-family:var(--mono)}
+.muted{opacity:.7}
+.src{position:absolute;left:6cqi;bottom:3.9cqi;font:500 .78cqi/1.3 var(--mono);opacity:.55;max-width:60cqi}
+.big{font-family:var(--serif);font-size:6cqi;font-weight:700;line-height:1;color:#fff}
+.light .big{color:var(--venice)}
+.gold{color:var(--oro)!important}.okc{color:var(--ok)!important}
+
+/* layout */
+.row{display:flex;gap:2cqi}.col{display:flex;flex-direction:column;gap:1.3cqi}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqi}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqi}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqi}
+.fill{flex:1;min-height:0}
+.center{align-items:center;justify-content:center}
+
+/* tarjetas */
+.card{position:relative;border-radius:1.3cqi;padding:1.5cqi 1.6cqi;overflow:hidden;border:1px solid transparent;
+  background:linear-gradient(165deg,rgb(24 52 86/.92),rgb(8 26 50/.94)) padding-box,
+    linear-gradient(140deg,rgb(192 230 253/.55),rgb(128 170 211/.08) 45%,rgb(91 134 182/.35)) border-box;
+  box-shadow:0 1.8cqi 3.4cqi rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.06)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 0% 0%,rgb(128 170 211/.18),transparent 70%)}
+.card>*{position:relative}
+.card-h{display:flex;align-items:center;gap:1cqi;margin-bottom:.7cqi}
+.card-h h3{margin:0!important}
+.light .card{background:linear-gradient(165deg,#ffffff,#f1f7fd) padding-box,linear-gradient(140deg,#9cc3e4,#e3eef8 50%,#c9dcee) border-box;
+  box-shadow:0 1.4cqi 3cqi rgb(22 88 123/.13)}
+.light .card::before{background:radial-gradient(60% 55% at 0% 0%,rgb(132 179 206/.18),transparent 70%)}
+.card h3{font:700 1.45cqi/1.2 var(--sans);margin:.6cqi 0 .5cqi;color:#fff}
+.light .card h3{color:#0f2742}
+.card p{font-size:1.12cqi}
+.card.hl{background:linear-gradient(165deg,rgb(40 50 62/.95),rgb(14 26 44/.96)) padding-box,linear-gradient(140deg,#f7d58e,rgb(242 196 109/.15) 50%,#c98f2b) border-box;
+  box-shadow:0 1.8cqi 3.6cqi rgb(242 196 109/.14)}
+.card.hl::before{background:radial-gradient(60% 55% at 0% 0%,rgb(242 196 109/.16),transparent 70%)}
+.light .card.hl{background:linear-gradient(165deg,#fffdf7,#fbf3e0) padding-box,linear-gradient(140deg,#e8b851,#f6e6c0 50%,#d9a440) border-box}
+.tile{width:3.4cqi;height:3.4cqi;border-radius:.9cqi;display:grid;place-items:center;flex:none;position:relative;
+  background:linear-gradient(145deg,#6f9fd0,#16587B 70%);box-shadow:0 .7cqi 1.4cqi rgb(10 50 90/.45),inset 0 1px 0 rgb(255 255 255/.35),inset 0 -2px 0 rgb(0 0 0/.15)}
+.tile>i{display:grid;place-items:center;width:100%;height:100%;font-style:normal}
+.tile svg{width:1.7cqi;height:1.7cqi;stroke:#fff;stroke-width:2}
+.tile.sm svg{width:1.3cqi;height:1.3cqi}
+.tile.gold{background:linear-gradient(140deg,#f7d58e,#c98f2b)}
+.tile.gold svg{stroke:#2e1d00}
+.tile.ok{background:linear-gradient(140deg,#6ee7c0,#1e9b76)}
+.tile.sm{width:2.6cqi;height:2.6cqi;border-radius:.7cqi}
+.ic{display:inline-grid;place-items:center;font-style:normal}
+.ic svg{width:1.1em;height:1.1em}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:.5cqi;padding:.35cqi .9cqi;border-radius:99cqi;font:600 .92cqi/1 var(--sans);
+  background:rgb(192 230 253/.12);border:1px solid rgb(192 230 253/.25);color:var(--hielo)}
+.light .pill{background:#e3f0fb;border-color:#c3dcf1;color:var(--venice)}
+.pill.gold{background:rgb(242 196 109/.16);border-color:rgb(242 196 109/.55);color:var(--oro)}
+.pill.ok{background:rgb(79 209 165/.14);border-color:rgb(79 209 165/.5);color:var(--ok)}
+
+/* gráficos */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .tk{font:500 13px var(--sans)}.chart .ax{font:600 13px var(--sans);letter-spacing:.04em}
+.chart .lb{font:700 14px var(--sans)}.chart .lbv{font-weight:500;opacity:.85}.chart .bv{font:700 12px var(--sans)}
+.chart .ln{stroke-dasharray:1;stroke-dashoffset:1}
+.on .chart .ln{animation:traza 1.6s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d)}
+@keyframes traza{to{stroke-dashoffset:0}}
+.chart .pt{opacity:0}.on .chart .pt{animation:fade .5s forwards;animation-delay:var(--d)}
+.chart .br{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.on .chart .br{animation:crece 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes crece{to{transform:scaleY(1)}}
+.legend{display:flex;flex-wrap:wrap;gap:.6cqi 1.6cqi;font:600 1cqi var(--sans);color:#bcd3ea}
+.light .legend{color:#33506f}
+.legend i{display:inline-block;width:1.4cqi;height:.5cqi;border-radius:1cqi;margin-right:.5cqi;vertical-align:middle}
+
+/* ------------ capítulo (barrido) ------------ */
+.wipe{position:absolute;inset:0;z-index:20;pointer-events:none;display:grid;place-items:center;visibility:hidden}
+.wipe .pan{position:absolute;inset:0;background:linear-gradient(120deg,#021226,#0b3358 45%,#16587B);transform:translateX(-102%) skewX(-12deg) scaleX(1.3)}
+.wipe .pan.b{background:linear-gradient(120deg,#000b1a,#04203d);border-right:.4cqi solid var(--oro)}
+.wipe .in{position:relative;text-align:center;opacity:0}
+.wipe .n{font:700 13cqi/1 var(--serif);color:transparent;-webkit-text-stroke:2px rgb(192 230 253/.6)}
+.wipe .t{font:700 4.6cqi/1.05 var(--serif);color:#fff;margin-top:.8cqi;text-shadow:0 .4cqi 2cqi rgb(0 0 0/.6)}
+.wipe .k{font:700 1.1cqi var(--sans);letter-spacing:.4em;color:var(--oro);text-transform:uppercase;display:flex;gap:1cqi;align-items:center;justify-content:center}
+.wipe .k .tile{width:3cqi;height:3cqi}
+.wipe.go{visibility:visible}
+.wipe.go .pan.b{animation:panB 1.7s cubic-bezier(.7,0,.3,1) forwards}
+.wipe.go .pan.a{animation:pan 1.7s cubic-bezier(.7,0,.3,1) .06s forwards}
+.wipe.go .in{animation:wIn 1.7s ease forwards}
+@keyframes pan{0%{transform:translateX(-102%) skewX(-12deg) scaleX(1.3)}38%,62%{transform:translateX(0) skewX(-12deg) scaleX(1.3)}100%{transform:translateX(104%) skewX(-12deg) scaleX(1.3)}}
+@keyframes panB{0%{transform:translateX(-102%) skewX(-12deg) scaleX(1.3)}34%,58%{transform:translateX(0) skewX(-12deg) scaleX(1.3)}96%,100%{transform:translateX(104%) skewX(-12deg) scaleX(1.3)}}
+@keyframes wIn{0%,22%{opacity:0;transform:scale(.9)}38%,62%{opacity:1;transform:none}80%,100%{opacity:0;transform:scale(1.05)}}
+
+/* ------------ HUD ------------ */
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:30;height:3.4cqi;display:flex;align-items:center;gap:1.4cqi;padding:0 2cqi;
+  font:600 .82cqi var(--sans);color:rgb(192 230 253/.75);transition:opacity .4s}
+.hud .trk{flex:1;display:flex;gap:.35cqi;align-items:center}
+.hud .trk div{flex:var(--n);height:.32cqi;border-radius:1cqi;background:rgb(192 230 253/.16);position:relative;overflow:hidden;cursor:pointer}
+.hud .trk div i{position:absolute;inset:0;background:linear-gradient(90deg,var(--acero),var(--hielo));transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s}
+.hud .trk div.cur{height:.5cqi}
+.hud .cap{min-width:16cqi;letter-spacing:.14em;text-transform:uppercase}
+.hud button{all:unset;cursor:pointer;display:grid;place-items:center;width:2.2cqi;height:2.2cqi;border-radius:50%;background:rgb(192 230 253/.12)}
+.hud button svg{width:1.1cqi;height:1.1cqi}
+.on-light .hud{color:rgb(22 88 123/.8)}
+.on-light .hud .trk div{background:rgb(22 88 123/.15)}
+.on-light .hud button{background:rgb(22 88 123/.12)}
+.autobar{position:absolute;left:0;top:0;height:3px;z-index:31;background:var(--oro);width:0}
+.brand{position:absolute;top:2cqi;right:2.6cqi;z-index:25;display:flex;align-items:center;gap:.8cqi;font:700 .82cqi var(--sans);letter-spacing:.18em;
+  color:rgb(192 230 253/.75);text-transform:uppercase;transition:opacity .4s}
+.brand img{height:2.4cqi}
+.on-light .brand{color:rgb(22 88 123/.75)}
+.hide-chrome .brand{opacity:0}
+.help{position:absolute;inset:0;z-index:40;background:rgb(0 10 24/.86);display:none;place-items:center;backdrop-filter:blur(6px)}
+.help.v{display:grid}
+.help div{font:500 1.2cqi/2 var(--sans)}
+.help kbd{font:700 1cqi var(--mono);padding:.15cqi .6cqi;border-radius:.4cqi;background:#16587B;margin-right:.8cqi}
+
+/* ------------ portada ------------ */
+.cover{justify-content:center}
+.cover h1{font-size:5.1cqi;max-width:70cqi}
+.cover .sub{font-size:1.5cqi;margin-top:1.8cqi;max-width:56cqi;color:#bcd3ea}
+.cover .seal{position:absolute;right:6cqi;top:50%;width:25cqi;height:25cqi;translate:0 -50%;display:grid;place-items:center}
+.cover .seal img{width:58%;filter:drop-shadow(0 1.6cqi 3cqi rgb(0 0 0/.5));animation:flota 6s ease-in-out infinite}
+.cover .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgb(192 230 253/.25)}
+.cover .ring.r2{inset:-3cqi;border-style:dashed;animation:gira 40s linear infinite}
+.cover .ring.r3{inset:-6.5cqi;border-color:rgb(192 230 253/.1);animation:gira 70s linear infinite reverse}
+.cover .ring.r2::after,.cover .ring.r3::after{content:"";position:absolute;width:1cqi;height:1cqi;border-radius:50%;background:var(--oro);top:12%;left:12%;box-shadow:0 0 1.4cqi var(--oro)}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes flota{50%{transform:translateY(-1cqi)}}
+.meta{display:flex;gap:3cqi;margin-top:3.4cqi}
+.meta div{font-size:1cqi;color:#9fc0e3;letter-spacing:.06em}
+.meta b{display:block;font-size:1.3cqi;margin-top:.3cqi;letter-spacing:0}
+
+/* integrantes */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqi;margin-top:1cqi}
+.person{display:flex;gap:1.3cqi;align-items:center}
+.av{width:5.4cqi;height:5.4cqi;border-radius:50%;flex:none;display:grid;place-items:center;font:700 2.1cqi var(--serif);color:#fff;
+  background:conic-gradient(from 200deg,var(--venice),var(--cielo),var(--venice));box-shadow:0 0 0 .3cqi rgb(192 230 253/.15),0 1cqi 2cqi rgb(0 0 0/.35);position:relative}
+.av::after{content:"";position:absolute;inset:-.5cqi;border-radius:50%;border:1px dashed rgb(192 230 253/.35);animation:gira 18s linear infinite}
+.person h3{margin:0;font-size:2.1cqi}.person .nm{font:600 1.6cqi var(--sans);color:var(--oro);margin-top:.4cqi}
+.people{flex:1;align-content:center;gap:2.6cqi 2.4cqi;margin-top:0}.person{padding:3cqi 2.4cqi;gap:1.8cqi}.person .av{width:7cqi;height:7cqi;font-size:2.6cqi}
+
+/* problema */
+.drops{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.stat{display:flex;flex-direction:column;gap:.3cqi}
+.stat .big{font-size:3.8cqi;white-space:nowrap}
+.stat>span{font-size:1.05cqi;color:#9fc0e3}
+.light .stat>span{color:#4d6a8f}
+.formula{font:500 1.55cqi/1.6 var(--serif);font-style:italic;padding:1.2cqi 1.6cqi;border-left:.3cqi solid var(--oro);background:rgb(242 196 109/.07);border-radius:0 1cqi 1cqi 0}
+.light .formula{background:#fbf5e6;color:#0f2742}
+
+/* tubería del modelo */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:1cqi}
+.pipe .card{flex:1;text-align:left}
+.pipe .arr{width:3.4cqi;display:grid;place-items:center;color:var(--oro)}
+.pipe .arr svg{width:2cqi;height:2cqi;animation:empuja 1.6s ease-in-out infinite}
+@keyframes empuja{50%{transform:translateX(.5cqi)}}
+
+/* tanque animado (Lindley) */
+.tank{position:relative;height:100%;border-radius:1.2cqi;overflow:hidden;border:1px solid rgb(192 230 253/.25);background:linear-gradient(#0a1f38,#06152a)}
+.tank .agua{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#4a90d0,#16587B);animation:nivel 7s ease-in-out infinite}
+.tank .agua::before{content:"";position:absolute;left:-50%;top:-1.2cqi;width:200%;height:2.4cqi;
+  background:radial-gradient(1.5cqi 1.2cqi at 50% 100%,#4a90d0 98%,transparent) 0 0/4cqi 2.4cqi repeat-x;animation:ola 2.2s linear infinite}
+@keyframes ola{to{transform:translateX(4cqi)}}
+@keyframes nivel{0%{height:8%}20%{height:30%}35%{height:22%}55%{height:58%}62%{height:82%}75%{height:70%}100%{height:8%}}
+.tank .u{position:absolute;left:0;right:0;top:25%;border-top:2px dashed var(--mal)}
+.tank .u span{position:absolute;right:1cqi;top:-2.2cqi;font:700 .95cqi var(--sans);color:var(--mal)}
+.tank .alarma{position:absolute;inset:0;background:rgb(255 90 90/.25);opacity:0;animation:alarma 7s infinite}
+@keyframes alarma{0%,58%{opacity:0}62%,72%{opacity:1}76%,100%{opacity:0}}
+.tank .dren{position:absolute;bottom:1cqi;right:1cqi;font:700 .9cqi var(--sans);color:var(--hielo);display:flex;gap:.5cqi;align-items:center}
+.tank .lluvia{position:absolute;inset:0}
+.tank .lluvia i{position:absolute;top:-10%;width:2px;height:1.6cqi;background:linear-gradient(transparent,#9fd3ff);animation:cae 1s linear infinite}
+@keyframes cae{to{transform:translateY(32cqi)}}
+
+/* escala */
+.counter-hero{font:700 8.4cqi/1 var(--serif);color:#fff;letter-spacing:-.02em;text-shadow:0 0 4cqi rgb(128 170 211/.5)}
+.counter-hero small{font-size:.45em;color:var(--hielo)}
+
+/* Philox */
+.philox{display:grid;grid-template-columns:repeat(16,1fr);gap:.35cqi}
+.philox i{aspect-ratio:1;border-radius:.35cqi;background:var(--c);opacity:.9;transition:background .6s}
+.bitok{font:700 1.1cqi var(--mono);color:var(--ok)}
+
+/* E1 / E2 animación */
+.lane{display:grid;grid-template-columns:12cqi 1fr 7cqi;gap:1cqi;align-items:center;margin:.55cqi 0}
+.lane .n{font:600 1cqi var(--sans);color:#bcd3ea}
+.lane .bar{height:2.2cqi;border-radius:.6cqi;background:rgb(192 230 253/.08);position:relative;overflow:hidden;border:1px solid rgb(192 230 253/.12)}
+.lane .bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:.6cqi;
+  background:repeating-linear-gradient(90deg,var(--c) 0 calc(var(--blk,100%) - 2px),rgb(0 15 34/.6) calc(var(--blk,100%) - 2px) var(--blk,100%))}
+.on .lane .bar i{animation:llena var(--t) linear .8s forwards}
+@keyframes llena{to{width:var(--w)}}
+.lane .st{font:700 .9cqi var(--mono);opacity:0}
+.on .lane .st{animation:fade .3s forwards;animation-delay:calc(var(--t) + .8s)}
+.finish{position:absolute;top:-.6cqi;bottom:-.6cqi;width:2px;background:var(--oro)}
+
+/* PC */
+.pcs{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1cqi;align-items:end;flex:1}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7cqi}
+.pc svg.dev{width:100%;height:auto;filter:drop-shadow(0 1.4cqi 1.8cqi rgb(0 0 0/.45))}
+.on .pc svg.dev{animation:flota 5s ease-in-out infinite;animation-delay:var(--fd,0s)}
+.pc h3{font:700 1.2cqi var(--sans);color:#fff;margin-top:.4cqi}
+.pc .who{font:700 .8cqi var(--sans);letter-spacing:.2em;color:var(--oro);text-transform:uppercase}
+.pc ul{list-style:none;font-size:.95cqi;line-height:1.55;color:#bcd3ea}
+.pc ul li{font-size:.92cqi}
+.pc .rol{margin-top:.3cqi}
+.scr-line{animation:tecla 2.6s steps(1) infinite}
+@keyframes tecla{0%{opacity:.25}50%{opacity:1}}
+.led{animation:parpadea 1.2s infinite}
+@keyframes parpadea{50%{opacity:.2}}
+
+/* red */
+.net path.flow{stroke-dasharray:2 14;animation:paquetes 1s linear infinite}
+@keyframes paquetes{to{stroke-dashoffset:-16}}
+.node-lab{font:700 15px var(--sans);fill:#fff}.node-sub{font:500 12px var(--sans);fill:#9fc0e3}
+
+/* trabajo por PC */
+.tw{display:grid;grid-template-columns:15cqi 1fr 1fr;gap:1.2cqi;align-items:center;margin:.8cqi 0}
+.tw-n{font:600 1.05cqi var(--sans);color:#dceafa}
+.tw-b{height:2.6cqi;background:rgb(192 230 253/.07);border-radius:.6cqi;position:relative;overflow:hidden}
+.tw-b i{position:absolute;inset:0 auto 0 0;width:0;border-radius:.6cqi;display:flex;align-items:center;justify-content:flex-end;padding-right:.7cqi}
+.tw-b i.e1{background:linear-gradient(90deg,#1d5c86,var(--cielo))}.tw-b i.e2{background:linear-gradient(90deg,#b98321,var(--oro))}
+.tw-b b{font:700 .95cqi var(--sans);color:#08192e}
+.on .tw-b i{animation:ancho 1.4s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0s) + .3s)}
+.tw{--d:0s}
+@keyframes ancho{to{width:var(--w)}}
+
+/* veredicto */
+.verdict{display:flex;gap:1.2cqi;align-items:center;padding:1.2cqi 1.6cqi;border-radius:1.2cqi;background:linear-gradient(100deg,rgb(242 196 109/.2),rgb(242 196 109/.04));border:1px solid rgb(242 196 109/.45)}
+.verdict p{color:#f6e3bd;font-size:1.2cqi}
+.light .verdict{background:linear-gradient(100deg,#fbefd2,#fff8ea);border-color:#ecc77a}
+.light .verdict p{color:#5a4210}
+
+/* matriz de decisión */
+.dm{display:grid;grid-template-columns:1.25fr 1fr 1.8fr;gap:0;border-radius:1.2cqi;overflow:hidden;border:1px solid rgb(192 230 253/.16)}
+.dm>div{padding:1cqi 1.3cqi;border-bottom:1px solid rgb(192 230 253/.1);font-size:1.08cqi;display:flex;align-items:center;gap:.9cqi;color:#d3e4f6}
+.dm .h{font:700 .82cqi var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cielo);background:rgb(22 88 123/.35)}
+.dm .w{font:700 1.2cqi var(--sans);color:var(--oro)}
+.dm>div:nth-child(6n+4),.dm>div:nth-child(6n+5),.dm>div:nth-child(6n+6){background:rgb(128 170 211/.05)}
+
+/* riesgo */
+.rk{display:grid;grid-template-columns:15cqi 1fr;gap:1.2cqi;align-items:center;margin:.55cqi 0}
+.rk-n{font:600 1.05cqi var(--sans);color:#0f2742}
+.rk-bars{display:flex;flex-direction:column;gap:.35cqi}
+.rk-b{position:relative;height:1.5cqi;background:#e2edf8;border-radius:.5cqi}
+.rk-b i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:.5cqi}
+.rk-b i.n{background:linear-gradient(90deg,#84B3CE,#5b86b6)}.rk-b i.e{background:linear-gradient(90deg,#3f6593,#16587B)}
+.on .rk-b i{animation:ancho 1.3s cubic-bezier(.2,.8,.2,1) .5s forwards}
+.rk-b .band{position:absolute;top:-.3cqi;bottom:-.3cqi;left:var(--l);width:calc(var(--r) - var(--l));border:2px solid #e3a43a;border-radius:.4cqi;opacity:0}
+.on .rk-b .band{animation:fade .6s 1.8s forwards}
+.rk-b span{position:absolute;right:.6cqi;top:50%;translate:0 -50%;font:700 .85cqi var(--sans);color:#16587B}
+.hm{display:grid;gap:.25cqi}
+.hm-r{display:grid;grid-template-columns:11cqi repeat(17,1fr);gap:.25cqi;align-items:center}
+.hm-l{font:600 .82cqi var(--sans);color:#0f2742}.hm-l small{color:#6a87a6;font-weight:500}
+.hm-c{height:1.75cqi;border-radius:.3cqi;background:rgb(22 88 123/var(--a));opacity:0}
+.on .hm-c{animation:fade .4s forwards;animation-delay:calc(var(--d) + .4s)}
+.hm-x{display:grid;grid-template-columns:11cqi repeat(17,1fr);gap:.25cqi;font:600 .75cqi var(--sans);color:#4d6a8f;text-align:center;margin-top:.3cqi}
+.figure{border-radius:1cqi;overflow:hidden;background:#fff;box-shadow:0 1.6cqi 3.4cqi rgb(15 39 66/.18);border:1px solid #d6e6f5}
+.figure img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* terminal (capturas reales del panel) */
+.term{border-radius:1.1cqi;overflow:hidden;background:#0b1626;border:1px solid rgb(192 230 253/.2);box-shadow:0 2.4cqi 5cqi rgb(0 0 0/.55),0 0 0 1px rgb(0 0 0/.4)}
+.term .bar{height:2.3cqi;display:flex;align-items:center;gap:.6cqi;padding:0 1cqi;background:linear-gradient(#1a2c44,#132238);font:600 .82cqi var(--sans);color:#9fc0e3}
+.term .bar i{width:.9cqi;height:.9cqi;border-radius:50%;background:#ff6159}.term .bar i:nth-child(2){background:#ffbd2e}.term .bar i:nth-child(3){background:#28c941}
+.term .bar span{margin-left:1cqi}
+.term pre{font:400 var(--fs,.74cqi)/1.18 var(--mono);color:#d6e4f5;padding:.9cqi 1.1cqi;white-space:pre;overflow:hidden}
+.reel{position:relative}
+.reel>.term{position:absolute;inset:0;opacity:0;transform:scale(.97);transition:opacity .7s,transform .7s}
+.reel>.term.v{opacity:1;transform:none}
+.reel-dots{display:flex;gap:.5cqi;justify-content:center;margin-top:1cqi}
+.reel-dots i{width:.6cqi;height:.6cqi;border-radius:1cqi;background:rgb(192 230 253/.25);transition:all .4s}
+.reel-dots i.v{width:2.4cqi;background:var(--oro)}
+
+/* rúbrica */
+.rub{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3cqi}
+.rub .card{padding:1.3cqi 1.4cqi}
+.rub .num{position:absolute;right:1.2cqi;top:.8cqi;font:700 2.6cqi var(--serif);color:rgb(192 230 253/.15)}
+.check{display:inline-grid;place-items:center;width:1.6cqi;height:1.6cqi;border-radius:50%;background:var(--ok);color:#06231a;margin-right:.5cqi}
+.check svg{width:1cqi;height:1cqi;stroke-width:3.5}
+
+.refs li{font-size:1.25cqi;margin:1cqi 0;list-style:none;padding-left:2.4cqi;position:relative}
+.refs li span{position:absolute;left:0;color:var(--oro);font:700 .95cqi var(--mono)}
+
+.thanks h1{font-size:8cqi}
+.hint{position:absolute;left:6cqi;bottom:4.4cqi}
+.kbd-hint{font:600 .85cqi var(--sans);opacity:.6;letter-spacing:.1em}
+
+
+/* ---- pregunta (diap. 3) ---- */
+.question{display:flex;gap:1.4cqi;align-items:flex-start;padding:1.5cqi 1.7cqi;border-radius:1.3cqi;color:#e8f3fd;
+  background:linear-gradient(135deg,#0e3a5e,#16587B 55%,#2d6d9b);box-shadow:0 1.6cqi 3cqi rgb(22 88 123/.35),inset 0 1px 0 rgb(255 255 255/.15)}
+.q-ico{width:3.6cqi;height:3.6cqi;border-radius:50%;flex:none;display:grid;place-items:center;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.3)}
+.q-ico i{display:grid;place-items:center}.q-ico svg{width:2cqi;height:2cqi;stroke:#fff}
+.q-k{font:700 .85cqi var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--hielo);margin-bottom:.4cqi}
+.q-t{font:500 1.38cqi/1.5 var(--sans);color:#fff}.q-t b{color:#fff;border-bottom:2px solid var(--rock)}
+.q-f{font:700 italic 1.5cqi var(--serif);padding:.1cqi .6cqi;border-radius:.5cqi;background:rgb(255 255 255/.16);white-space:nowrap}
+/* ---- pasos del modelo (diap. 4) ---- */
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2cqi;margin-top:1cqi;position:relative}
+.flow4::before{content:"";position:absolute;left:8%;right:8%;top:5.4cqi;height:3px;border-radius:3px;background:linear-gradient(90deg,#84B3CE,#16587B,#e3a43a)}
+.step{position:relative;text-align:center;padding:1.4cqi 1.3cqi 1.5cqi;border-radius:1.3cqi;background:#fff;border:1px solid #d6e6f5;box-shadow:0 1.4cqi 3cqi rgb(22 88 123/.12)}
+.step .st-n{position:absolute;top:.9cqi;left:1cqi;font:700 .85cqi var(--sans);color:#6a87a6;letter-spacing:.1em}
+.big-ico{width:7.2cqi;height:7.2cqi;margin:0 auto .9cqi;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 30% 25%,#5d97cf,#16587B 70%);box-shadow:0 0 0 .5cqi #fff,0 0 0 .65cqi #c9dff1,0 1.2cqi 2.4cqi rgb(22 88 123/.35)}
+.big-ico i{display:grid;place-items:center}.big-ico svg{width:3.4cqi;height:3.4cqi;stroke:#fff;stroke-width:1.8}
+.step.alert .big-ico{background:radial-gradient(circle at 30% 25%,#f7cf7a,#c98f2b 75%);box-shadow:0 0 0 .5cqi #fff,0 0 0 .65cqi #f0d9a6,0 1.2cqi 2.4cqi rgb(201 143 43/.35)}
+.step.alert .big-ico svg{stroke:#3a2600}
+.step h3{font:700 1.4cqi var(--sans);color:#0f2742;margin-bottom:.4cqi}.step p{font-size:1.05cqi}
+.feat{display:flex;gap:1.2cqi;align-items:flex-start;padding:1.3cqi 1.4cqi;border-radius:1.2cqi;background:#fff;border:1px solid #d6e6f5;box-shadow:0 1cqi 2.4cqi rgb(22 88 123/.1)}
+.feat h3{font:700 1.2cqi var(--sans);color:#0f2742;margin-bottom:.3cqi}.feat p{font-size:1.02cqi}
+.f-ico{width:3.8cqi;height:3.8cqi;flex:none;border-radius:1cqi;display:grid;place-items:center;background:linear-gradient(145deg,#5d97cf,#16587B);box-shadow:0 .6cqi 1.2cqi rgb(22 88 123/.3)}
+.f-ico i{display:grid;place-items:center}.f-ico svg{width:2cqi;height:2cqi;stroke:#fff}
+.f-ico.ok{background:linear-gradient(145deg,#6ee7c0,#1e9b76)}
+/* ---- verificaciones (diap. 10) ---- */
+.vwrap{display:grid;grid-template-columns:1fr 2.1fr;gap:2.4cqi;flex:1;align-items:center}
+.vhero{position:relative;border-radius:1.6cqi;padding:2cqi;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqi;
+  background:linear-gradient(160deg,#0e3a5e,#16587B 60%,#1e7a66);box-shadow:0 2cqi 4cqi rgb(22 88 123/.3);color:#fff}
+.ring8{width:15cqi;height:15cqi;transform:rotate(-90deg)}
+.ring8 circle{fill:none;stroke-width:12}.ring8 .r-bg{stroke:rgb(255 255 255/.15)}
+.ring8 .r-fg{stroke:#6ee7c0;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on .ring8 .r-fg{animation:traza 1.8s cubic-bezier(.4,0,.2,1) .6s forwards}
+.ringbox{position:relative;width:16cqi;height:16cqi}
+.ringbox .ring8{position:absolute;inset:0;width:100%;height:100%}
+.vh-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqi}
+.vhero{--x:0}.vh-n{font:700 4.4cqi/1 var(--serif)}.vh-t{font:600 .85cqi var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--hielo);text-align:center;max-width:10cqi}
+.vh-k{text-align:center;display:flex;flex-direction:column;gap:.3cqi}.vh-k span{font-size:.9cqi;color:#cfe6f7}.vh-k b{font:700 1.7cqi var(--mono);color:#fff}
+.vlist{display:grid;grid-template-columns:1fr 1fr;gap:1cqi 1.4cqi}
+.vrow{display:grid;grid-template-columns:auto auto 1fr auto;gap:1cqi;align-items:center;padding:1cqi 1.2cqi;border-radius:1.1cqi;background:#fff;border:1px solid #d6e6f5;box-shadow:0 .8cqi 2cqi rgb(22 88 123/.1)}
+.vb{font:700 .95cqi var(--mono);color:#16587B;background:#e3f0fb;border:1px solid #c3dcf1;border-radius:.5cqi;padding:.35cqi .55cqi}
+.vi{width:3cqi;height:3cqi;border-radius:.8cqi;display:grid;place-items:center;background:linear-gradient(145deg,#5d97cf,#16587B)}
+.vi i{display:grid;place-items:center}.vi svg{width:1.6cqi;height:1.6cqi;stroke:#fff}
+.vrow h3{font:700 1.12cqi var(--sans);color:#0f2742}.vrow p{font-size:.92cqi;line-height:1.35}
+.vok{width:2cqi;height:2cqi;border-radius:50%;display:grid;place-items:center;background:#1e9b76}
+.vok i{display:grid;place-items:center}.vok svg{width:1.1cqi;height:1.1cqi;stroke:#fff;stroke-width:3.5}
+/* ---- historia Swarm (diap. 14) ---- */
+.chips{display:flex;flex-wrap:wrap;gap:.5cqi;margin-top:auto}
+.chips span{font:600 .85cqi var(--mono);padding:.35cqi .7cqi;border-radius:.5cqi;background:#eaf3fb;border:1px solid #c9dff1;color:#16587B}
+.chips span.x{background:#fdecea;border-color:#f3c1bc;color:#b03a2e}
+.chips span.x::before{content:"✕ ";font-weight:800}
+.chips span.v{background:#e6f7f0;border-color:#b5e6d2;color:#17795d}
+.note{display:flex;gap:1.2cqi;align-items:center;margin-top:1.4cqi;padding:1.1cqi 1.5cqi;border-radius:1.2cqi;color:#fff;
+  background:linear-gradient(120deg,#0e3a5e,#16587B);box-shadow:0 1cqi 2.4cqi rgb(22 88 123/.25)}
+.note p{color:#e3f0fb;font-size:1.15cqi}.note .f-ico{background:rgb(255 255 255/.14);box-shadow:none;width:3.2cqi;height:3.2cqi}
+/* ---- ENSO (diap. 28) ---- */
+.rrs{display:flex;flex-direction:column;gap:.75cqi}
+.rr-h{font:700 .85cqi var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#4d6a8f;margin-bottom:.2cqi}
+.rr{display:grid;grid-template-columns:auto 1fr auto;gap:1.1cqi;align-items:center;padding:.8cqi 1cqi .8cqi .9cqi;border-radius:1.4cqi;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--c) 9%,#fff),#fff 55%);border:1px solid color-mix(in srgb,var(--c) 22%,#dbe8f4);
+  box-shadow:0 .9cqi 2cqi rgb(22 88 123/.1)}
+.rr-c{width:3.4cqi;height:3.4cqi;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 75%);
+  box-shadow:0 0 0 .3cqi #fff,0 0 0 .42cqi color-mix(in srgb,var(--c) 35%,#fff),0 .7cqi 1.4cqi color-mix(in srgb,var(--c) 40%,transparent)}
+.rr-c i{display:grid;place-items:center}.rr-c svg{width:1.6cqi;height:1.6cqi;stroke:#fff}
+.rr-n{font:700 1.1cqi var(--sans);color:#0f2742}.rr p{font-size:.88cqi;line-height:1.3}
+.rr-v{font:700 1.6cqi var(--serif);color:color-mix(in srgb,var(--c) 80%,#000);white-space:nowrap;padding:.45cqi .9cqi;border-radius:99cqi;
+  background:color-mix(in srgb,var(--c) 14%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6cqi;flex:1;margin-top:.8cqi;position:relative}
+.story::before{content:"";position:absolute;left:12%;right:12%;top:6.4cqi;height:3px;border-radius:3px;background:linear-gradient(90deg,#5b86b6,#d9534f 50%,#1e9b76)}
+.sto{position:relative;text-align:center;border-radius:1.4cqi;padding:1.4cqi 1.6cqi 1.6cqi;background:#fff;border:1px solid #d6e6f5;box-shadow:0 1.4cqi 3cqi rgb(22 88 123/.12);display:flex;flex-direction:column;gap:.6cqi;align-items:center}
+.sto .st-n{font:700 .85cqi var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6a87a6;margin-bottom:.2cqi}
+.sto .big-ico{margin:0 auto .4cqi}
+.sto.bad .big-ico{background:radial-gradient(circle at 30% 25%,#f6a199,#c0392b 75%);box-shadow:0 0 0 .5cqi #fff,0 0 0 .65cqi #f3c9c4,0 1.2cqi 2.4cqi rgb(192 57 43/.3)}
+.sto.good .big-ico{background:radial-gradient(circle at 30% 25%,#8ef0cf,#1e9b76 75%);box-shadow:0 0 0 .5cqi #fff,0 0 0 .65cqi #bfe9da,0 1.2cqi 2.4cqi rgb(30 155 118/.3)}
+.sto h3{font:700 1.7cqi var(--serif);color:#0f2742}.sto .chips{justify-content:center}
+
+/* ---- tarjeta con ícono grande (estilo diap. 4) ---- */
+.big-ico.sm{width:4.6cqi;height:4.6cqi;margin:0;flex:none}.big-ico.sm svg{width:2.2cqi;height:2.2cqi}
+.big-ico.gold{background:radial-gradient(circle at 30% 25%,#f7cf7a,#c98f2b 75%)}.big-ico.gold svg{stroke:#3a2600}
+.dark .big-ico{box-shadow:0 0 0 .45cqi rgb(255 255 255/.05),0 0 0 .6cqi rgb(192 230 253/.28),0 1.2cqi 2.4cqi rgb(0 0 0/.45)}
+.icgrid{flex:1;align-content:center;gap:1.8cqi 2cqi;margin-top:.4cqi}
+.icard{position:relative;text-align:center;padding:1.6cqi 1.5cqi 1.6cqi;border-radius:1.4cqi;display:flex;flex-direction:column;align-items:center;gap:.45cqi;
+  background:linear-gradient(170deg,rgb(30 64 104/.75),rgb(8 26 50/.9));border:1px solid rgb(192 230 253/.16);box-shadow:0 1.6cqi 3.2cqi rgb(0 0 0/.35)}
+.light .icard{background:#fff;border-color:#d6e6f5;box-shadow:0 1.4cqi 3cqi rgb(22 88 123/.12)}
+.icard .big-ico{width:5.6cqi;height:5.6cqi;margin:0 auto .5cqi}.icard .big-ico svg{width:2.7cqi;height:2.7cqi}
+.icard.gold .big-ico{background:radial-gradient(circle at 30% 25%,#f7cf7a,#c98f2b 75%)}.icard.gold .big-ico svg{stroke:#3a2600}
+.icard h3{font:700 1.4cqi var(--sans);color:#fff}.light .icard h3{color:#0f2742}
+.icard p{font-size:1.05cqi;line-height:1.45}
+.icard.ref p{font:500 .95cqi/1.4 var(--sans);color:var(--oro)}
+.ic-n{position:absolute;top:1cqi;left:1.2cqi;font:700 1.9cqi var(--serif);color:rgb(192 230 253/.22)}
+.ic-ok{position:absolute;top:1cqi;right:1cqi;width:2.1cqi;height:2.1cqi;border-radius:50%;display:grid;place-items:center;background:#1e9b76;box-shadow:0 0 0 .25cqi rgb(30 155 118/.25)}
+.ic-ok i{display:grid;place-items:center}.ic-ok svg{width:1.1cqi;height:1.1cqi;stroke:#fff;stroke-width:3.5}
+.met .icard{padding:1.3cqi 1.2cqi}.met .icard .big-ico{width:4.6cqi;height:4.6cqi}.met .icard .big-ico svg{width:2.2cqi;height:2.2cqi}
+.mini3{gap:1.4cqi}
+.mini{display:flex;flex-direction:column;text-align:center;gap:.7cqi;align-items:center;padding:1.3cqi 1.1cqi;border-radius:1.3cqi;background:linear-gradient(170deg,rgb(30 64 104/.7),rgb(8 26 50/.9));border:1px solid rgb(192 230 253/.16)}
+.mini-v{font:700 2.6cqi/1 var(--serif);color:#fff;white-space:nowrap}.mini p{font-size:.92cqi;line-height:1.35;margin-top:.3cqi}
+/* veredicto en diapositivas claras: azul, no amarillo */
+.light .verdict{background:linear-gradient(120deg,#0e3a5e,#16587B);border-color:transparent;box-shadow:0 1cqi 2.4cqi rgb(22 88 123/.25)}
+.light .verdict p{color:#e3f0fb}
+
+@media print{html,body{overflow:visible;height:auto;background:#fff}body{display:block}.stage{width:100%;box-shadow:none;overflow:visible;aspect-ratio:auto;height:auto}
+.slide{position:relative;visibility:visible;opacity:1;aspect-ratio:16/9;page-break-after:always;animation:none!important}
+.a{opacity:1!important;animation:none!important}.hud,.wipe,canvas#fx,.autobar,.brand{display:none}
+.chart .ln{stroke-dashoffset:0}.chart .pt{opacity:1}.chart .br{transform:none}.tw-b i,.rk-b i{width:var(--w)}.hm-c,.rk-b .band{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<canvas id="fx"></canvas>
+<div class="brand"><img src="{{IMG_UNMSM}}" alt="">FISI · UNMSM · Grupo 8</div>
+
+<!-- ===================================================== 0 · PORTADA -->
+<section class="slide dark cover" data-dur="9000" data-label="Portada">
+  <div class="kick a" style="--d:.3s">Programación Concurrente y Paralela · 2026-II</div>
+  <h1 class="a" style="--d:.5s">Estimación paralela del <em>riesgo de inundación</em> urbana ante lluvias</h1>
+  <p class="sub a" style="--d:.8s">Simulación Monte Carlo distribuida con OpenMP, MPI, un esquema híbrido y CUDA, medida en <b>cinco tipos de PC</b> y <b>dos clústeres reales</b>.</p>
+  <div class="meta a" style="--d:1.1s">
+    <div>Docente<b>Javier Antonio Prudencio Vidal</b></div>
+    <div>Equipo<b>Grupo 8</b></div>
+    <div>Facultad<b>Ingeniería de Sistemas e Informática</b></div>
+  </div>
+  <div class="seal a z" style="--d:.6s"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><img src="{{IMG_UNMSM}}" alt="UNMSM"></div>
+  <div class="hint kbd-hint a f" style="--d:2s">→ avanzar · ← volver · A reproducción automática · F pantalla completa · ? ayuda</div>
+</section>
+
+<!-- ===================================================== 1 · EQUIPO -->
+<section class="slide dark" data-dur="9000" data-label="Equipo">
+  <div class="kick a">Grupo 8</div>
+  <h2 class="a" style="--d:.3s"><em>Integrantes</em></h2>
+  <div class="people">
+    <div class="card person a" style="--d:0.45s"><div class="av">EB</div><div><h3>Bayona Vera</h3><p class="nm">Elizabeth</p></div></div>
+    <div class="card person a" style="--d:0.55s"><div class="av">KB</div><div><h3>Bohorquez Huaringa</h3><p class="nm">Kevin</p></div></div>
+    <div class="card person a" style="--d:0.65s"><div class="av">MG</div><div><h3>Giron Altamirano</h3><p class="nm">Miguel</p></div></div>
+    <div class="card person a" style="--d:0.75s"><div class="av">LH</div><div><h3>Huanca Tapia</h3><p class="nm">Lita</p></div></div>
+    <div class="card person a" style="--d:0.85s"><div class="av">DS</div><div><h3>Sevan Reyes</h3><p class="nm">David</p></div></div>
+    <div class="card person a" style="--d:0.95s"><div class="av">AS</div><div><h3>Silva Medrano</h3><p class="nm">Angela</p></div></div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 1 · PROBLEMA -->
+<section class="slide light" data-ch="El problema" data-ico="cloud-rain" data-dur="11000" data-label="Lluvias e inundación">
+  <div class="grid2 fill" style="grid-template-columns:1.15fr 1fr">
+    <div class="col">
+      <div class="kick a">01 · El problema</div>
+      <h2 class="a" style="--d:.3s">Cuando llueve varios días seguidos, <em>la ciudad no alcanza a drenar</em></h2>
+      <p class="a" style="--d:.5s">En la costa norte del Perú, un año de <b>El Niño</b> puede convertir lluvias moderadas en inundaciones urbanas. Lo peligroso no es un día extremo aislado, sino la <b>racha</b>: el agua que el drenaje no evacúa se acumula al día siguiente.</p>
+      <div class="question a" style="--d:.8s"><div class="q-ico"><i data-i="help"></i></div>
+        <div><div class="q-k">La pregunta</div><div class="q-t">¿Cuál es <span class="q-f">P(A<sub>max</sub> &gt; U)</span>, la probabilidad de que el agua acumulada supere el umbral, según la <b>zona</b>, la <b>capacidad de drenaje C</b> y el <b>régimen</b>?</div></div></div>
+      <div class="row a" style="--d:1.1s;margin-top:.8cqi">
+        <span class="pill"><i class="ic" data-i="map-pin"></i>5 estaciones SENAMHI</span>
+        <span class="pill"><i class="ic" data-i="waves"></i>2 regímenes ENSO</span>
+        <span class="pill"><i class="ic" data-i="gauge"></i>17 capacidades C</span>
+        <span class="pill"><i class="ic" data-i="calendar"></i>D = 120 días</span>
+      </div>
+    </div>
+    <div class="tank a z" style="--d:.5s">
+      <div class="lluvia" id="lluvia"></div>
+      <div class="agua"></div>
+      <div class="u"><span>Umbral U = 50 mm</span></div>
+      <div class="alarma"></div>
+      <div class="dren"><i class="ic" data-i="arrow-down"></i>drenaje C mm/día</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" data-dur="12000" data-label="El modelo">
+  <div class="kick a">01 · El modelo</div>
+  <h2 class="a" style="--d:.3s">Cada escenario es <em>una temporada</em> de 120 días simulada</h2>
+  <div class="flow4">
+    <div class="step a" style="--d:.5s"><div class="st-n">1</div><div class="big-ico"><i data-i="cloud-rain"></i></div><h3>¿Llueve hoy?</h3><p>Cadena de Markov de orden 1: depende de si ayer llovió. Captura las rachas húmedas.</p></div>
+    <div class="step a" style="--d:.8s"><div class="st-n">2</div><div class="big-ico"><i data-i="droplet"></i></div><h3>¿Cuánto llueve?</h3><p>Gamma(α, θ) por Marsaglia–Tsang, con escala aleatoria por temporada (H5).</p></div>
+    <div class="step a" style="--d:1.1s"><div class="st-n">3</div><div class="big-ico"><i data-i="waves"></i></div><h3>¿Se acumula?</h3><p class="mono" style="font-size:1.05cqi">A<sub>t</sub> = max(0, A<sub>t−1</sub> + R<sub>t</sub> − C)</p></div>
+    <div class="step alert a" style="--d:1.4s"><div class="st-n">4</div><div class="big-ico"><i data-i="alert-triangle"></i></div><h3>¿Se inunda?</h3><p>Si <b>A<sub>max</sub> &gt; U</b>. Se cuentan k de N temporadas: p̂ = k/N con IC de Wilson.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:2cqi">
+    <div class="feat a" style="--d:1.7s"><div class="f-ico"><i data-i="database"></i></div><div><h3>Calibración con datos reales</h3><p>Series diarias del SENAMHI por estación y régimen; años El Niño según el ICEN.</p></div></div>
+    <div class="feat a" style="--d:1.9s"><div class="f-ico"><i data-i="dice"></i></div><div><h3>Incertidumbre epistémica</h3><p>100 réplicas bootstrap de los años observados dan la banda de confianza.</p></div></div>
+    <div class="feat a" style="--d:2.1s"><div class="f-ico ok"><i data-i="shield-check"></i></div><div><h3>Validado (V6, V7)</h3><p>V6 pasa en 16/16 grupos con H5; V7 contra la fórmula analítica con D = 1.</p></div></div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="La escala">
+  <div class="kick a">01 · Por qué hace falta paralelismo</div>
+  <h2 class="a" style="--d:.3s">La campaña científica pide <em>miles de millones</em> de temporadas</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.3fr 1fr;align-items:center">
+    <div class="col">
+      <div class="counter-hero a" style="--d:.5s"><span data-count="1.87" data-dec="2">0</span><small> × 10¹⁰</small></div>
+      <p class="a" style="--d:.8s">temporadas simuladas en la campaña H5: 5 estaciones × 2 regímenes × capacidades × <b>100 réplicas bootstrap</b> × 10⁶, más las curvas con N = 10⁷.</p>
+      <div class="grid3 mini3" style="margin-top:1.8cqi">
+        <div class="mini a" style="--d:1.1s"><div class="big-ico sm"><i data-i="clock"></i></div><div><div class="mini-v"><span data-count="{{HORAS_SEQ_INT}}" data-dec="0">0</span> h</div><p>en un solo núcleo, a {{T1_US}} µs por temporada</p></div></div>
+        <div class="mini a" style="--d:1.3s"><div class="big-ico sm"><i data-i="database"></i></div><div><div class="mini-v">6,2 TB</div><p>si se guardara la lluvia: <b>nunca se almacena</b></p></div></div>
+        <div class="mini a" style="--d:1.5s"><div class="big-ico sm"><i data-i="zap"></i></div><div><div class="mini-v">0</div><p>dependencias entre temporadas: <b>vergonzosamente paralelo</b></p></div></div>
+      </div>
+    </div>
+    <div class="card a z" style="--d:.7s">
+      <div class="row" style="align-items:center"><div class="big-ico sm gold"><i data-i="target"></i></div><h3 style="margin:0;font-size:1.7cqi">Objetivos</h3></div>
+      <ul style="margin-top:1cqi;padding-left:1.2cqi">
+        <li><b>OE1</b> calibrar 5 zonas × 2 regímenes</li>
+        <li><b>OE2–OE4</b> OpenMP, MPI (E1, E2), híbrido</li>
+        <li><b>OE3</b> resultado idéntico bit a bit</li>
+        <li><b>OE5</b> escalar a 2/4/8/16 recursos</li>
+        <li><b>OE6</b> curva riesgo–capacidad con IC</li>
+        <li><b>OE7</b> clúster real y GPU</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 2 · SOLUCIÓN -->
+<section class="slide dark" data-ch="La solución" data-ico="layers" data-dur="11000" data-label="Philox">
+  <div class="grid2 fill" style="grid-template-columns:1fr 1.05fr;align-items:center">
+    <div class="col">
+      <div class="kick a">02 · La idea clave</div>
+      <h2 class="a" style="--d:.3s">Cada temporada tiene <em>su propio</em> flujo aleatorio</h2>
+      <p class="a" style="--d:.5s">Usamos <b>Philox 4×32</b>, un generador basado en contador (Salmon et al., SC'11): los números de la temporada <span class="mono">i</span> salen de <span class="mono">Philox(semilla, i)</span>, sin estado compartido.</p>
+      <div class="card a" style="--d:.8s"><div class="row" style="align-items:center"><div class="tile ok"><i data-i="fingerprint"></i></div><div><h3 style="margin:0">Consecuencia</h3><p>No importa cuántos hilos, procesos o GPU haya, ni cómo se reparta: <b>k sale idéntico bit a bit</b>.</p></div></div></div>
+      <div class="bitok a" style="--d:1.2s">k = 2 122 915 en N = 2·10⁷ · serial = OpenMP = E1 = E2 = híbrido = CUDA</div>
+    </div>
+    <div class="col a z" style="--d:.6s">
+      <div class="row" style="justify-content:space-between"><span class="pill" id="phx-lab">1 trabajador</span><span class="pill ok"><i class="ic" data-i="check"></i>mismo k</span></div>
+      <div class="philox" id="philox"></div>
+      <p class="muted" style="font-size:1cqi">Cada cuadro es un bloque de temporadas; el color indica quién lo calcula. Cambia el reparto, no el resultado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="Siete ejecutables">
+  <div class="kick a">02 · Lo que construimos</div>
+  <h2 class="a" style="--d:.3s">Un núcleo común, <em>siete formas</em> de paralelizarlo</h2>
+  <div class="grid4" style="margin-top:.6cqi">
+    <div class="card a" style="--d:.4s"><div class="tile"><i data-i="cpu"></i></div><h3>Secuencial</h3><p>La línea base T1. Mismo núcleo de simulación que todos.</p></div>
+    <div class="card a" style="--d:.5s"><div class="tile"><i data-i="layers"></i></div><h3>OpenMP</h3><p><span class="mono">parallel for</span> con reducción de k e histograma por hilo. Memoria compartida.</p></div>
+    <div class="card a" style="--d:.6s"><div class="tile"><i data-i="split"></i></div><h3>MPI E1 · estático</h3><p>Map-reduce: cada rango toma un tramo fijo y una sola <span class="mono">MPI_Reduce</span>.</p></div>
+    <div class="card a" style="--d:.7s"><div class="tile"><i data-i="shuffle"></i></div><h3>MPI E2 · dinámico</h3><p>Maestro–trabajador: bloques de 62 500 a quien termine primero.</p></div>
+    <div class="card a" style="--d:.8s"><div class="tile"><i data-i="network"></i></div><h3>Híbrido</h3><p>MPI entre PC + OpenMP dentro de cada PC (<span class="mono">FUNNELED</span>).</p></div>
+    <div class="card a" style="--d:.9s"><div class="tile"><i data-i="gpu"></i></div><h3>CUDA (EXT1)</h3><p>Un hilo de GPU por temporada; Philox en el dispositivo.</p></div>
+    <div class="card a" style="--d:1s"><div class="tile"><i data-i="zap"></i></div><h3>E2 + GPU (EXT2)</h3><p>La GPU entra como un trabajador más de E2.</p></div>
+    <div class="card hl a" style="--d:1.1s"><div class="tile gold"><i data-i="crown"></i></div><h3>Tres niveles (EXT3)</h3><p>MPI + OpenMP + CUDA en un solo ejecutable, entre PC.</p></div>
+  </div>
+  <div class="row a" style="--d:1.4s;margin-top:1.6cqi;flex-wrap:wrap">
+    <span class="pill"><i class="ic" data-i="box"></i>Docker Ubuntu 24.04</span><span class="pill"><i class="ic" data-i="code"></i>C++17 · CMake</span>
+    <span class="pill"><i class="ic" data-i="network"></i>Open MPI 4.1.6</span><span class="pill"><i class="ic" data-i="gpu"></i>CUDA 13</span>
+    <span class="pill"><i class="ic" data-i="shield-check"></i>CI en cada PR</span><span class="pill"><i class="ic" data-i="line-chart"></i>Python para análisis</span>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="13000" data-label="E1 frente a E2">
+  <div class="kick a">02 · Los dos esquemas algorítmicos</div>
+  <h2 class="a" style="--d:.3s">E1 reparte <em>por adelantado</em>; E2 reparte <em>sobre la marcha</em></h2>
+  <div class="grid2 fill">
+    <div class="card a" style="--d:.5s">
+      <div class="row" style="align-items:center"><div class="tile"><i data-i="split"></i></div><div><h3 style="margin:0">E1 · estático (map-reduce)</h3><p>Tramos iguales. Si una PC es lenta, las demás la esperan.</p></div></div>
+      <div style="position:relative;margin-top:1.4cqi">
+        <div class="lane"><span class="n">PC rápida</span><div class="bar"><i style="--c:#80aad3;--w:100%;--t:2.4s;--blk:20%"></i></div><span class="st" style="--t:2.4s;color:#ffb3b3">espera…</span></div>
+        <div class="lane"><span class="n">PC media</span><div class="bar"><i style="--c:#80aad3;--w:100%;--t:3.6s;--blk:20%"></i></div><span class="st" style="--t:3.6s;color:#ffb3b3">espera…</span></div>
+        <div class="lane"><span class="n">PC lenta</span><div class="bar"><i style="--c:#80aad3;--w:100%;--t:6s;--blk:20%"></i></div><span class="st" style="--t:6s;color:var(--oro)">fin · 6,0 s</span></div>
+      </div>
+      <p style="margin-top:1cqi"><b>Ventaja:</b> sin mensajes durante el cálculo. <b>Riesgo:</b> el más lento marca el tiempo.</p>
+    </div>
+    <div class="card hl a" style="--d:.7s">
+      <div class="row" style="align-items:center"><div class="tile gold"><i data-i="shuffle"></i></div><div><h3 style="margin:0">E2 · dinámico (maestro–trabajador)</h3><p>Pide un bloque, lo calcula, pide otro. Quien es rápido hace más.</p></div></div>
+      <div style="position:relative;margin-top:1.4cqi">
+        <div class="lane"><span class="n">PC rápida</span><div class="bar"><i style="--c:#f2c46d;--w:100%;--t:4s;--blk:6.25%"></i></div><span class="st" style="--t:4s;color:var(--ok)">fin · 4,0 s</span></div>
+        <div class="lane"><span class="n">PC media</span><div class="bar"><i style="--c:#f2c46d;--w:66%;--t:4s;--blk:9.4%"></i></div><span class="st" style="--t:4s;color:var(--ok)">fin · 4,0 s</span></div>
+        <div class="lane"><span class="n">PC lenta</span><div class="bar"><i style="--c:#f2c46d;--w:40%;--t:4s;--blk:13.3%"></i></div><span class="st" style="--t:4s;color:var(--ok)">fin · 4,0 s</span></div>
+      </div>
+      <p style="margin-top:1cqi"><b>Ventaja:</b> se adapta a PC distintas. <b>Costo:</b> mensajes REQ/WORK y un maestro que no calcula.</p>
+    </div>
+  </div>
+  <div class="verdict a" style="--d:1.2s;margin-top:1.4cqi"><div class="tile gold sm"><i data-i="scale"></i></div><p>Hipótesis que se comprobó con datos: <b>E1 gana con PC iguales y E2 gana con PC distintas</b>. (Animación ilustrativa; las cifras reales vienen en el capítulo 6.)</p></div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="Híbrido y tres niveles">
+  <div class="kick a">02 · Esquema híbrido</div>
+  <h2 class="a" style="--d:.3s">MPI entre máquinas, OpenMP dentro, <em>la GPU como acelerador</em></h2>
+  <svg viewBox="0 0 1200 430" class="chart net a z" style="--d:.5s;margin-top:.4cqi;height:29cqi">
+    <defs><linearGradient id="gbx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4c78"/><stop offset="1" stop-color="#0d2846"/></linearGradient></defs>
+    <rect x="470" y="10" width="260" height="70" rx="14" fill="url(#gbx)" stroke="#f2c46d" stroke-width="2"/>
+    <text x="600" y="42" text-anchor="middle" class="node-lab">Rango 0 · maestro E2</text><text x="600" y="64" text-anchor="middle" class="node-sub">reparte bloques · MPI_Reduce final</text>
+    <g fill="none" stroke="#80aad3" stroke-width="2.5">
+      <path class="flow" d="M560 80 C 400 120, 200 120, 200 160"/><path class="flow" d="M600 80 L 600 160"/><path class="flow" d="M640 80 C 800 120, 1000 120, 1000 160"/>
+    </g>
+    <g id="nodos-h"></g>
+    <text x="600" y="420" text-anchor="middle" class="node-sub">Cada PC: un rango MPI · N hilos OpenMP · una GPU que recibe bloques de la cola local</text>
+  </svg>
+  <div class="grid3" style="margin-top:.6cqi">
+    <div class="pill a" style="--d:1.2s"><i class="ic" data-i="network"></i>Menos rangos → menos mensajes</div>
+    <div class="pill a" style="--d:1.35s"><i class="ic" data-i="layers"></i>Hilos comparten memoria del nodo</div>
+    <div class="pill gold a" style="--d:1.5s"><i class="ic" data-i="alert-triangle"></i>Afinidad: <span class="mono">--bind-to none</span> y <span class="mono">OMP_PROC_BIND=false</span></div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 3 · CORRECTITUD -->
+<section class="slide light" data-ch="Correctitud" data-ico="shield-check" data-dur="11000" data-label="V1–V8">
+  <div class="kick a">03 · Antes de medir, demostrar que está bien</div>
+  <h2 class="a" style="--d:.3s">Ocho verificaciones, <em>todas en verde</em></h2>
+  <div class="vwrap">
+    <div class="vhero a z" style="--d:.4s">
+      <div class="ringbox"><svg viewBox="0 0 200 200" class="ring8"><circle cx="100" cy="100" r="84" class="r-bg"/><circle cx="100" cy="100" r="84" class="r-fg" pathLength="1"/></svg>
+      <div class="vh-in"><div class="vh-n"><span data-count="8" data-dec="0">0</span>/8</div><div class="vh-t">verificaciones superadas</div></div></div>
+      <div class="vh-k"><span>mismo resultado en todos los backends</span><b>k = 2 122 915</b><span>N = 2·10⁷ · CI en cada PR</span></div>
+    </div>
+    <div class="vlist">
+      <div class="vrow a" style="--d:0.60s"><span class="vb">V1</span><span class="vi"><i data-i="fingerprint"></i></span><div><h3>Equivalencia CPU</h3><p>k e histograma idénticos bit a bit en serial, OpenMP, E1, E2 e híbrido</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:0.72s"><span class="vb">V2</span><span class="vi"><i data-i="gpu"></i></span><div><h3>Equivalencia GPU</h3><p>diferencia 0 en RTX 4060, T1000 y RTX 3050</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:0.84s"><span class="vb">V3</span><span class="vi"><i data-i="sigma"></i></span><div><h3>Conservación</h3><p>Σ temporadas procesadas = N exactamente</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:0.96s"><span class="vb">V4</span><span class="vi"><i data-i="repeat"></i></span><div><h3>Reproducibilidad</h3><p>dos corridas iguales dan resultados idénticos</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:1.08s"><span class="vb">V5</span><span class="vi"><i data-i="bug"></i></span><div><h3>Sin carreras</h3><p>ThreadSanitizer + Archer: cero reportes</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:1.20s"><span class="vb">V6</span><span class="vi"><i data-i="bar-chart"></i></span><div><h3>Estadística</h3><p>7 estadísticos y KS: 16/16 grupos con H5</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:1.32s"><span class="vb">V7</span><span class="vi"><i data-i="function"></i></span><div><h3>Caso analítico</h3><p>con D = 1 cae dentro del IC de Wilson</p></div><span class="vok"><i data-i="check"></i></span></div>
+      <div class="vrow a" style="--d:1.44s"><span class="vb">V8</span><span class="vi"><i data-i="shield-check"></i></span><div><h3>Memoria GPU</h3><p>compute-sanitizer memcheck y racecheck: 0 errores</p></div><span class="vok"><i data-i="check"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 4 · ENTORNO -->
+<section class="slide dark" data-ch="Las PC" data-ico="monitor" data-dur="14000" data-label="Seis tipos de PC">
+  <div class="kick a">04 · Entorno de ejecución</div>
+  <h2 class="a" style="--d:.3s">Medimos en <em>8 máquinas físicas</em> de seis tipos</h2>
+  <div class="pcs" id="pcs"></div>
+</section>
+
+<section class="slide dark" data-dur="12000" data-label="Clúster del laboratorio">
+  <div class="kick a">04 · Clúster homogéneo</div>
+  <h2 class="a" style="--d:.3s">Laboratorio: <em>3 × i9-14900K</em> con GPU T1000</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.5fr 1fr;align-items:center">
+    <svg viewBox="0 0 760 400" class="chart net a z" style="--d:.4s" id="red-lab"></svg>
+    <div class="col">
+      <div class="card a" style="--d:.7s"><div class="row" style="align-items:center"><div class="tile"><i data-i="cpu"></i></div><div><h3 style="margin:0">Por PC</h3><p>24 núcleos (8P+16E), 32 hilos · T1000 8 GB, 14 SM · WSL2 Ubuntu 24.04</p></div></div></div>
+      <div class="card a" style="--d:.9s"><div class="row" style="align-items:center"><div class="tile"><i data-i="network"></i></div><div><h3 style="margin:0">Red</h3><p>LAN 192.168.128.0/24 · ping 1,7–1,9 ms · Open MPI sobre TCP</p></div></div></div>
+      <div class="card hl a" style="--d:1.1s"><div class="row" style="align-items:center"><div class="tile gold"><i data-i="fingerprint"></i></div><div><h3 style="margin:0">Mismo binario</h3><p>Mismo commit y misma huella SHA-256 en las 3 PC.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="13000" data-label="Clúster heterogéneo">
+  <div class="kick a">04 · Clúster heterogéneo</div>
+  <h2 class="a" style="--d:.3s">Tres laptops <em>muy distintas</em>, unidas por cable</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.5fr 1fr;align-items:center">
+    <svg viewBox="0 0 760 400" class="chart net a z" style="--d:.4s" id="red-het"></svg>
+    <div class="col">
+      <p class="a" style="--d:.6s">Capacidad medida de cada PC (temporadas por segundo con todos sus núcleos):</p>
+      <div class="tw a" style="--d:.8s;grid-template-columns:14cqi 1fr"><div class="tw-n">Miguel · nodo1</div><div class="tw-b"><i class="e2" style="--w:100%"><b>6,60 M/s</b></i></div></div>
+      <div class="tw a" style="--d:.95s;grid-template-columns:14cqi 1fr"><div class="tw-n">Angela · master</div><div class="tw-b"><i class="e2" style="--w:27.9%"><b>1,84</b></i></div></div>
+      <div class="tw a" style="--d:1.1s;grid-template-columns:14cqi 1fr"><div class="tw-n">Elizabeth · nodo2</div><div class="tw-b"><i class="e2" style="--w:10.8%"><b>0,71</b></i></div></div>
+      <div class="verdict a" style="--d:1.4s"><p>Una diferencia de <b>9 ×</b> entre la PC más rápida y la más lenta: el banco de pruebas ideal para E2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" data-dur="11000" data-label="Por qué sin Swarm">
+  <div class="kick a">04 · Una decisión de entorno</div>
+  <h2 class="a" style="--d:.3s">Planeamos Docker Swarm; <em>la red no lo permitió</em></h2>
+  <div class="story">
+    <div class="sto a" style="--d:.5s"><div class="st-n">01 · Plan</div><div class="big-ico"><i data-i="box"></i></div>
+      <h3>Docker Swarm</h3><p>Una red overlay entre 3 equipos y la misma imagen <span class="mono">pp-g8</span> en cada nodo.</p>
+      <div class="chips"><span>overlay</span><span>3 nodos</span><span>imagen única</span></div></div>
+    <div class="sto bad a" style="--d:1s"><div class="st-n">02 · Obstáculo</div><div class="big-ico"><i data-i="x-circle"></i></div>
+      <h3>Puertos bloqueados</h3><p>La red universitaria filtra el tráfico que necesita la overlay; sin overlay no hay Swarm.</p>
+      <div class="chips"><span class="x">4789/udp · VXLAN</span><span class="x">7946 · gossip</span></div></div>
+    <div class="sto good a" style="--d:1.5s"><div class="st-n">03 · Solución</div><div class="big-ico"><i data-i="check"></i></div>
+      <h3>Open MPI sobre TCP</h3><p>Instancias WSL2 con red <i>mirrored</i>, la misma pila y el mismo binario en cada PC.</p>
+      <div class="chips"><span class="v">Open MPI 4.1.6</span><span class="v">Ubuntu 24.04</span><span class="v">SHA-256 igual</span></div></div>
+  </div>
+  <div class="note a" style="--d:1.9s"><div class="f-ico"><i data-i="lightbulb"></i></div><p>Docker sigue siendo la base de la reproducibilidad (imagen <span class="mono">pp-g8</span>, Compose y CI): el clúster usa la misma pila, solo sin la capa de Swarm.</p></div>
+</section>
+
+<!-- ===================================================== CAP 5 · RENDIMIENTO -->
+<section class="slide dark" data-ch="Rendimiento" data-ico="gauge" data-dur="10000" data-label="Línea base T1">
+  <div class="kick a">05 · Línea base</div>
+  <h2 class="a" style="--d:.3s">Todo se compara contra <em>un solo núcleo</em></h2>
+  <div class="grid2 fill" style="align-items:center">
+    <div class="col">
+      <div class="counter-hero a" style="--d:.5s"><span data-count="{{T1}}" data-dec="2">0</span><small> s</small></div>
+      <p class="a" style="--d:.7s">T1 para <b>N = 2·10⁷</b> temporadas (σ = {{T1_SD}} s, 5 repeticiones): <b>{{T1_US}} µs</b> por temporada.</p>
+      <p class="a" style="--d:.9s">PC de referencia: <b>Intel Core Ultra 9 275HX</b> (24 núcleos, 8P + 16E, sin SMT), Docker sobre WSL2. Las campañas X1–X3 se midieron todas en esa misma PC.</p>
+    </div>
+    <div class="col">
+      <div class="grid2 met a" style="--d:.6s;gap:1.4cqi">
+        <div class="icard  a" style="--d:0.60s"><div class="big-ico"><i data-i="trending-up"></i></div><h3>Speedup</h3><p><span class="mono">S = T1 / Tp</span></p></div>
+        <div class="icard  a" style="--d:0.75s"><div class="big-ico"><i data-i="gauge"></i></div><h3>Eficiencia</h3><p><span class="mono">E = S / p</span></p></div>
+        <div class="icard  a" style="--d:0.90s"><div class="big-ico"><i data-i="zap"></i></div><h3>Throughput</h3><p>temporadas por segundo</p></div>
+        <div class="icard  a" style="--d:1.05s"><div class="big-ico"><i data-i="function"></i></div><h3>Karp–Flatt</h3><p><span class="mono">e = (1/S − 1/p)/(1 − 1/p)</span></p></div>
+      </div>
+      <div class="row a" style="--d:1.2s;justify-content:center;flex-wrap:wrap"><span class="pill"><i class="ic" data-i="repeat"></i>calentamiento + 5 repeticiones</span><span class="pill"><i class="ic" data-i="check"></i>CV &lt; 5 %</span><span class="pill"><i class="ic" data-i="cpu"></i>sin sobresuscripción</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="12000" data-label="X1 · escalabilidad fuerte">
+  <div class="kick a">05 · X1 · escalabilidad fuerte (N = 2·10⁷)</div>
+  <h2 class="a" style="--d:.3s">Casi lineal hasta 8; con 16, <em>todos rondan 11 ×</em></h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{X1_SVG}}{{X1_LEG}}</div>
+    <div class="col">
+      <div class="card a" style="--d:.8s"><div class="stat"><div class="big gold">{{S16_HIB}}×</div><span>híbrido {{HIB16_FACT}} con 16 recursos: el más rápido ({{T16_HIB}} s)</span></div></div>
+      <div class="card a" style="--d:1s"><div class="stat"><div class="big">{{S8_OMP}}×</div><span>OpenMP con 8 hilos · eficiencia {{E8_OMP}}</span></div></div>
+      <p class="a" style="--d:1.2s">Con 16 recursos: OpenMP {{S16_OMP}}×, E1 {{S16_E1}}×, E2 {{S16_E2}}×. La caída se explica por los núcleos E, más lentos que el núcleo P donde se midió T1 (hipótesis, sin confirmar en WSL2).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="Eficiencia y Karp–Flatt">
+  <div class="kick a">05 · Eficiencia</div>
+  <h2 class="a" style="--d:.3s">Eficiencia <em>≈ 1</em> hasta 4 recursos; E2 paga a su maestro</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{EF_SVG}}{{X1_LEG}}</div>
+    <div class="col">
+      <div class="card a" style="--d:.8s"><div class="row" style="align-items:center"><div class="tile"><i data-i="function"></i></div><div><h3 style="margin:0">Karp–Flatt (OpenMP)</h3><p>e = {{KF8}} con 8 hilos y {{KF16}} con 16.</p></div></div></div>
+      <p class="a" style="--d:.9s">E2 con 2 procesos rinde 0,50: tiene un solo trabajador, porque el maestro solo reparte. Con más procesos ese costo se diluye.</p>
+      <p class="a" style="--d:1s">Una fracción serial experimental tan baja confirma que no hay un cuello de botella del código: el problema es casi 100 % paralelo. La pérdida con 16 viene del hardware (núcleos E) y del reparto, no de sincronización.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="X2 · escalabilidad débil">
+  <div class="kick a">05 · X2 · escalabilidad débil (2,5·10⁶ por recurso)</div>
+  <h2 class="a" style="--d:.3s">Más trabajo y más recursos: <em>el tiempo casi no sube</em></h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{X2_SVG}}{{X2_LEG}}</div>
+    <div class="col">
+      <div class="card a" style="--d:.8s"><div class="stat"><div class="big">{{X2_T1}} → {{X2_OMP16}} s</div><span>de 1 a 16 recursos con OpenMP, con 16 veces más temporadas</span></div></div>
+      <div class="card a" style="--d:1s"><div class="stat"><div class="big gold">{{X2_GUST}}×</div><span>speedup escalado (Gustafson) con 16 hilos</span></div></div>
+      <p class="a" style="--d:1.2s">La línea punteada es el ideal: tiempo constante. MPI e híbrido quedan algo arriba por el arranque de procesos y la reducción final. El pico de E2 con 2 procesos es su único trabajador haciendo el trabajo de dos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="X3 · carga">
+  <div class="kick a">05 · X3 · tamaño del problema (8 recursos)</div>
+  <h2 class="a" style="--d:.3s">El paralelismo <em>se paga solo</em> con cargas grandes</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{X3_SVG}}{{X3_LEG}}</div>
+    <div class="col">
+      <div class="card a" style="--d:.8s"><div class="stat"><div class="big">{{X3_SER_1E8}} → {{X3_HIB_1E8}} s</div><span>N = 10⁸: secuencial frente al híbrido con 8 recursos</span></div></div>
+      <p class="a" style="--d:1s">Con N = 10⁶, E2 tarda {{X3_E2_1E6}} s frente a {{X3_OMP_1E6}} s de OpenMP: arrancar procesos y repartir 16 bloques cuesta más que el cálculo. Desde 10⁷ el throughput de todos los paralelos se estabiliza.</p>
+      <span class="pill a" style="--d:1.2s"><i class="ic" data-i="info"></i>10⁹ se descartó: ~40 min por punto sin aportar información nueva</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 6 · COMPARAR Y ELEGIR -->
+<section class="slide dark" data-ch="Comparar y elegir" data-ico="scale" data-dur="13000" data-label="E1 vs E2 con datos">
+  <div class="kick a">06 · X4 · E1 frente a E2 (N = 2·10⁷)</div>
+  <h2 class="a" style="--d:.3s">El hardware decide <em>qué esquema gana</em></h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{E1E2_SVG}}{{E1E2_LEG}}</div>
+    <div class="col">
+      <div class="card a" style="--d:.8s"><div class="row" style="align-items:center"><div class="tile"><i data-i="server"></i></div><div><h3 style="margin:0">PC iguales → E1</h3><p>E2/E1 = {{HOM16}} con 16: E2 pierde casi exactamente un trabajador (el maestro no calcula).</p></div></div></div>
+      <div class="card hl a" style="--d:1.05s"><div class="row" style="align-items:center"><div class="tile gold"><i data-i="laptop"></i></div><div><h3 style="margin:0">PC distintas → E2</h3><p>E2/E1 = {{HET16}} con 16: <b>{{HET16_PCT}} % menos tiempo</b>.</p></div></div></div>
+      <p class="a" style="--d:1.3s">Por debajo de la línea dorada gana E2. Con 2 procesos E2 siempre pierde: tiene un solo trabajador.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="12000" data-label="Por qué gana E2">
+  <div class="kick a">06 · Dentro del clúster heterogéneo (16 procesos)</div>
+  <h2 class="a" style="--d:.3s">E2 le da <em>más trabajo a quien es más rápido</em></h2>
+  <div class="tw a" style="--d:.3s;margin-top:.6cqi"><div></div><div class="pill" style="justify-self:start">E1 · tramos fijos</div><div class="pill gold" style="justify-self:start">E2 · bloques bajo demanda</div></div>
+  {{TRAB_HET}}
+  <div class="grid3" style="margin-top:1.6cqi">
+    <div class="card a" style="--d:1.2s"><div class="stat"><div class="big">1,59</div><span>desbalance de tiempo de E1: la HP termina mucho después</span></div></div>
+    <div class="card a" style="--d:1.35s"><div class="stat"><div class="big okc">1,04</div><span>desbalance de tiempo de E2: todas terminan casi a la vez</span></div></div>
+    <div class="card a" style="--d:1.5s"><div class="stat"><div class="big">670</div><span>mensajes de E2 en total: un costo despreciable por la red</span></div></div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="H3 · tamaño de bloque">
+  <div class="kick a">06 · H3 · ¿qué tamaño de bloque usar en E2?</div>
+  <h2 class="a" style="--d:.3s">Bloques chicos equilibran mejor; <em>B = {{H3_BEST_L}} gana</em></h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{H3_SVG}}</div>
+    <div class="col">
+      <div class="card hl a" style="--d:.8s"><div class="stat"><div class="big gold">{{H3_BEST_T}} s</div><span>con B = {{H3_BEST_L}} y 16 procesos</span></div></div>
+      <div class="card a" style="--d:1s"><div class="stat"><div class="big">{{H3_WORST_T}} s</div><span>con el bloque más grande: el último bloque deja PC esperando</span></div></div>
+      <p class="a" style="--d:1.2s">El valor por defecto (62 500, {{H3_DEF_T}} s) queda cerca del óptimo; con PC tan distintas conviene bajarlo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="CUDA · X5">
+  <div class="kick a">06 · X5 · configuración de la GPU (RTX 4060, N = 10⁷)</div>
+  <h2 class="a" style="--d:.3s">Lo que importa es <em>ocupar los 24 SM</em></h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{CUDA_SVG}}</div>
+    <div class="col">
+      <div class="card hl a" style="--d:.8s"><div class="stat"><div class="big gold">{{CUDA_BEST}}×</div><span>la mejor grilla, {{CUDA_BEST_G}}: 2,28 veces OpenMP con 6 hilos</span></div></div>
+      <p class="a" style="--d:1s">El speedup crece en proporción a los bloques hasta llenar los 24 SM; después, más bloques o más hilos por bloque casi no cambian nada. El límite es el cómputo del kernel, no la ocupación.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="12000" data-label="X8 · con GPU en el clúster">
+  <div class="kick a">06 · X8 · MPI, MPI + OpenMP y MPI + OpenMP + GPU</div>
+  <h2 class="a" style="--d:.3s">Sumar las GPU al clúster: <em>{{X8_LAB_GPU}}× </em>frente a un núcleo</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.55fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">{{X8_SVG}}{{X8_LEG}}</div>
+    <div class="col">
+      <div class="card hl a" style="--d:.8s"><div class="stat"><div class="big gold">{{X8_LAB_CPU}} → {{X8_LAB_GPU}}×</div><span>laboratorio, 3 PC: al añadir las 3 T1000</span></div></div>
+      <div class="card a" style="--d:1s"><div class="stat"><div class="big">{{X8_HET_GPU}}×</div><span>3 laptops con la RTX 3050 de Angela trabajando</span></div></div>
+      <p class="a" style="--d:1.2s">De 1 a 3 PC el tiempo baja ≈ 3× (ideal 3,13×): la red no es cuello de botella. Cada T1000 aporta lo mismo que 4–4,5 hilos de CPU.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="15000" data-label="La elección">
+  <div class="kick a">06 · Veredicto</div>
+  <h2 class="a" style="--d:.3s">¿Qué conviene usar? <em>Depende del hardware</em>, y lo medimos</h2>
+  <div class="dm a" style="--d:.5s">
+    <div class="h">Si tienes…</div><div class="h">Usa</div><div class="h">Por qué (evidencia)</div>
+    <div><i class="ic" data-i="cpu"></i>Una PC multinúcleo</div><div class="w">OpenMP</div><div>{{S16_OMP}}× con 16 hilos, sin mensajes ni procesos; el más simple de mantener.</div>
+    <div><i class="ic" data-i="server"></i>Varias PC iguales</div><div class="w">MPI E1</div><div>E2/E1 = {{HOM16}}: el reparto fijo ya está balanceado y no pierde al maestro.</div>
+    <div><i class="ic" data-i="laptop"></i>Varias PC distintas</div><div class="w">MPI E2</div><div>{{HET16_PCT}} % menos tiempo que E1 con 16 procesos; bloques de {{H3_BEST_L}}.</div>
+    <div><i class="ic" data-i="network"></i>Clúster de PC multinúcleo</div><div class="w">Híbrido</div><div>Un rango por PC + hilos: 39,75× con 72 hilos en el laboratorio; menos mensajes.</div>
+    <div><i class="ic" data-i="gpu"></i>Clúster con GPU</div><div class="w">Tres niveles</div><div>{{X8_LAB_GPU}}× en el laboratorio: la mejor cifra absoluta del proyecto.</div>
+  </div>
+  <div class="verdict a" style="--d:1.3s;margin-top:1.4cqi"><div class="tile gold sm"><i data-i="trophy"></i></div><p><b>Para la campaña científica</b> elegimos OpenMP con 16 hilos en una sola PC: corre 10⁷ temporadas por punto en segundos, sin depender de la red, y da el mismo k que cualquier otro backend.</p></div>
+</section>
+
+<!-- ===================================================== CAP 7 · RESULTADOS CIENTÍFICOS -->
+<section class="slide light" data-ch="Resultados" data-ico="umbrella" data-dur="13000" data-label="Riesgo por zona">
+  <div class="kick a">07 · Probabilidad de inundación con C = 6 mm/día</div>
+  <h2 class="a" style="--d:.3s">El Niño <em>multiplica</em> el riesgo en toda la costa norte</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.5fr 1fr;align-items:center">
+    <div>
+      {{RIESGO_FILAS}}
+      <div class="legend" style="margin-top:1cqi"><span><i style="background:#84B3CE"></i>Año normal</span><span><i style="background:#16587B"></i>El Niño</span><span><i style="background:transparent;border:2px solid #e3a43a;height:.9cqi"></i>Banda bootstrap 2,5–97,5 %</span></div>
+    </div>
+    <div class="col">
+      <div class="card a" style="--d:1.2s"><div class="stat"><div class="big">{{P_PIZARRO_E6}}</div><span>Tumbes-Puerto Pizarro con El Niño: más de la mitad de las temporadas se inundan</span></div></div>
+      <div class="card a" style="--d:1.4s"><div class="stat"><div class="big">{{P_BERNAL_N6}} → {{P_BERNAL_E6}}</div><span>Piura-Bernal, de normal a El Niño</span></div></div>
+      <p class="a" style="--d:1.6s">La banda es ancha en Piura El Niño porque se calibra con pocas temporadas (1983, 1998): la incertidumbre de los datos domina al error Monte Carlo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" data-dur="12000" data-label="Riesgo–capacidad">
+  <div class="kick a">07 · Curva riesgo–capacidad (OE6)</div>
+  <h2 class="a" style="--d:.3s">¿Cuánto drenaje hace falta? <em>El mapa completo</em></h2>
+  <div class="grid2 fill" style="grid-template-columns:1.25fr 1fr;align-items:center">
+    <div class="a f" style="--d:.4s">
+      <div class="hm">{{HEAT}}</div>
+      <div class="hm-x"><span></span>{{HEAT_CAPS}}</div>
+      <p style="font-size:.95cqi;text-align:center;margin-top:.4cqi">capacidad de drenaje C (mm/día) · color más intenso = mayor P(A<sub>max</sub> &gt; 50 mm)</p>
+    </div>
+    <div class="figure a z" style="--d:.7s;height:28cqi"><img src="{{IMG_RIESGO_TIGRE}}" alt="Curva riesgo-capacidad Tumbes-El Tigre"></div>
+  </div>
+</section>
+
+<section class="slide light" data-dur="11000" data-label="Normal frente a El Niño">
+  <div class="kick a">07 · Comparación ENSO (X6)</div>
+  <h2 class="a" style="--d:.3s">El Niño frente a año normal: <em>cuántas veces</em> más riesgo</h2>
+  <div class="grid2 fill" style="grid-template-columns:1.25fr 1fr;align-items:center">
+    <div class="figure a z" style="--d:.4s;height:30cqi"><img src="{{IMG_ENSO}}" alt="Comparación normal frente a El Niño"></div>
+    <div class="rrs">
+      <div class="rr-h a" style="--d:.5s">Riesgo relativo El Niño / normal, de C = 2 a C = 65 mm/día</div>
+      <div class="rr a" style="--d:0.60s;--c:#e9a93a"><div class="rr-c"><i data-i="map-pin"></i></div><div class="rr-tx"><div class="rr-n">Tumbes · El Tigre</div><p>la zona más expuesta aun en año normal (30,4 % con C = 6)</p></div><div class="rr-v">1,6–4,9×</div></div>
+      <div class="rr a" style="--d:0.75s;--c:#e47db0"><div class="rr-c"><i data-i="map-pin"></i></div><div class="rr-tx"><div class="rr-n">Tumbes · Puerto Pizarro</div><p>El Niño lleva el riesgo a 66,2 % con C = 6</p></div><div class="rr-v">2,5–9,6×</div></div>
+      <div class="rr a" style="--d:0.90s;--c:#3aa35a"><div class="rr-c"><i data-i="map-pin"></i></div><div class="rr-tx"><div class="rr-n">Piura · Miraflores</div><p>nivel intermedio, salto fuerte con El Niño</p></div><div class="rr-v">13–30×</div></div>
+      <div class="rr a" style="--d:1.05s;--c:#ee7d32"><div class="rr-c"><i data-i="map-pin"></i></div><div class="rr-tx"><div class="rr-n">Piura · Bernal</div><p>casi sin riesgo en año normal; el mayor salto relativo</p></div><div class="rr-v">40–1 283×</div></div>
+      <div class="rr a" style="--d:1.20s;--c:#2f7fc1"><div class="rr-c"><i data-i="map-pin"></i></div><div class="rr-tx"><div class="rr-n">Lima · Chosica</div><p>riesgo normal prácticamente nulo (< 10⁻⁵)</p></div><div class="rr-v">> 2 500×</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 8 · DEMO -->
+<section class="slide dark" data-ch="Demo en vivo" data-ico="terminal" data-dur="16000" data-label="Panel de la demo">
+  <div class="grid2 fill" style="grid-template-columns:1fr 2.1fr;align-items:center">
+    <div class="col">
+      <div class="kick a">08 · Demo en el clúster</div>
+      <h2 class="a" style="--d:.3s">Un panel en la terminal <em>para verlo correr</em></h2>
+      <p class="a" style="--d:.5s">Desde <b>master</b> se lanzan todas las variantes sobre las 3 PC y se ve la CPU de cada una en tiempo real. Al final, el panel comprueba que k coincide.</p>
+      <div class="col a" style="--d:.8s;gap:.6cqi">
+        <span class="pill"><i class="ic" data-i="terminal"></i>Python + curses, sin dependencias</span>
+        <span class="pill"><i class="ic" data-i="fingerprint"></i>verifica V1 en cada corrida</span>
+        <span class="pill gold"><i class="ic" data-i="video"></i>video del ensayo completo como respaldo</span>
+      </div>
+    </div>
+    <div class="a z" style="--d:.5s">
+      <div class="reel" id="reel" style="height:31cqi">{{REEL}}</div>
+      <div class="reel-dots" id="reel-dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="13000" data-label="Lo que mostró la demo">
+  <div class="kick a">08 · Demo del 09/12 en el clúster heterogéneo</div>
+  <h2 class="a" style="--d:.3s">En vivo se repite <em>lo que midieron las campañas</em></h2>
+  <div class="grid3 fill" style="align-items:stretch">
+    <div class="card a" style="--d:.5s">
+      <h3><i class="ic" data-i="network"></i> 3 PC · N = 2·10⁷</h3>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">E1</span><div class="bar"><i style="--c:#80aad3;--w:100%;--t:1.6s"></i></div><span class="st" style="--t:1.6s">9,96 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">E2</span><div class="bar"><i style="--c:#f2c46d;--w:85.6%;--t:1.4s"></i></div><span class="st" style="--t:1.4s;color:var(--oro)">8,52 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">Híbrido</span><div class="bar"><i style="--c:#5b86b6;--w:81.6%;--t:1.3s"></i></div><span class="st" style="--t:1.3s">8,12 s</span></div>
+      <p style="margin-top:.8cqi">E2 vuelve a ganarle a E1 en PC distintas. Tres niveles con GPU: <b>5,19 s</b> con N = 5·10⁷.</p>
+    </div>
+    <div class="card a" style="--d:.7s">
+      <h3><i class="ic" data-i="flag"></i> Carrera en master · N = 10⁷</h3>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">Serial</span><div class="bar"><i style="--c:#9fb4cc;--w:100%;--t:3s"></i></div><span class="st" style="--t:3s">29,54 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">OpenMP</span><div class="bar"><i style="--c:#5b86b6;--w:18.5%;--t:.6s"></i></div><span class="st" style="--t:.6s;color:var(--oro)">5,47 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">E1</span><div class="bar"><i style="--c:#16587B;--w:18.7%;--t:.6s"></i></div><span class="st" style="--t:.6s">5,53 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">E2</span><div class="bar"><i style="--c:#80aad3;--w:21.3%;--t:.7s"></i></div><span class="st" style="--t:.7s">6,29 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">Híbrido</span><div class="bar"><i style="--c:#f2c46d;--w:18.6%;--t:.6s"></i></div><span class="st" style="--t:.6s">5,49 s</span></div>
+      <p style="margin-top:.6cqi">Todos con k = 1 060 442.</p>
+    </div>
+    <div class="card hl a" style="--d:.9s">
+      <h3><i class="ic" data-i="alert-triangle"></i> El error de afinidad</h3>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">close</span><div class="bar"><i style="--c:#ff7b7b;--w:100%;--t:1.5s"></i></div><span class="st" style="--t:1.5s;color:var(--mal)">8,72 s</span></div>
+      <div class="lane" style="grid-template-columns:7cqi 1fr 5cqi"><span class="n">false</span><div class="bar"><i style="--c:#4fd1a5;--w:63.3%;--t:1s"></i></div><span class="st" style="--t:1s;color:var(--ok)">5,52 s</span></div>
+      <p style="margin-top:.8cqi">Con <span class="mono">OMP_PROC_BIND=close</span>, los 4 procesos híbridos amontonan sus hilos en los mismos núcleos. Con <span class="mono">false</span> el sistema los reparte: <b>37 % menos tiempo</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== CAP 9 · CIERRE -->
+<section class="slide dark" data-ch="Cierre" data-ico="flag" data-dur="14000" data-label="Rúbrica">
+  <div class="kick a">09 · Cómo cubrimos la rúbrica</div>
+  <h2 class="a" style="--d:.3s">Seis criterios, <em>con evidencia versionada</em></h2>
+  <div class="grid3 icgrid">
+    <div class="icard  a" style="--d:0.40s"><span class="ic-n">1</span><span class="ic-ok"><i data-i="check"></i></span><div class="big-ico"><i data-i="wrench"></i></div><h3>Herramientas</h3><p>OpenMP, MPI y CUDA, más un ejecutable de tres niveles que las combina.</p></div>
+    <div class="icard  a" style="--d:0.52s"><span class="ic-n">2</span><span class="ic-ok"><i data-i="check"></i></span><div class="big-ico"><i data-i="gauge"></i></div><h3>Resolución eficiente</h3><p>T1, speedup, eficiencia, throughput y Karp–Flatt; hasta {{X8_LAB_GPU}}× en clúster.</p></div>
+    <div class="icard  a" style="--d:0.64s"><span class="ic-n">3</span><span class="ic-ok"><i data-i="check"></i></span><div class="big-ico"><i data-i="network"></i></div><h3>Esquema híbrido</h3><p>MPI + OpenMP entre PC (39,75× con 72 hilos) y MPI + OpenMP + GPU.</p></div>
+    <div class="icard  a" style="--d:0.76s"><span class="ic-n">4</span><span class="ic-ok"><i data-i="check"></i></span><div class="big-ico"><i data-i="scale"></i></div><h3>Esquema algorítmico</h3><p>E1 map-reduce frente a E2 maestro–trabajador, comparados en dos clústeres.</p></div>
+    <div class="icard  a" style="--d:0.88s"><span class="ic-n">5</span><span class="ic-ok"><i data-i="check"></i></span><div class="big-ico"><i data-i="monitor"></i></div><h3>Entorno</h3><p>8 PC físicas, dos clústeres de 3 nodos, Docker para reproducir y demo en vivo.</p></div>
+    <div class="icard  a" style="--d:1.00s"><span class="ic-n">6</span><span class="ic-ok"><i data-i="check"></i></span><div class="big-ico"><i data-i="book-open"></i></div><h3>Literatura IEEE</h3><p>Informe IEEE con 24 referencias: Philox, Karp–Flatt, Amdahl, Gustafson, Tse et al.</p></div>
+  </div>
+</section>
+
+<section class="slide dark" data-dur="11000" data-label="Literatura">
+  <div class="kick a">09 · Literatura que guió las decisiones</div>
+  <h2 class="a" style="--d:.3s">Cada decisión <em>tiene una referencia</em></h2>
+  <div class="grid3 icgrid">
+    <div class="icard ref a" style="--d:0.40s"><div class="big-ico"><i data-i="fingerprint"></i></div><h3>Philox: resultado bit a bit</h3><p>Salmon et al., SC'11</p></div>
+    <div class="icard ref a" style="--d:0.52s"><div class="big-ico"><i data-i="shuffle"></i></div><h3>E2 y la GPU como trabajador</h3><p>Tse et al., FPT 2010 · Benguigui y Baude, IEEE CloudCom 2012</p></div>
+    <div class="icard ref a" style="--d:0.64s"><div class="big-ico"><i data-i="function"></i></div><h3>Fracción serial experimental</h3><p>Karp y Flatt, Commun. ACM 1990</p></div>
+    <div class="icard ref a" style="--d:0.76s"><div class="big-ico"><i data-i="trending-up"></i></div><h3>Escalabilidad fuerte y débil</h3><p>Amdahl 1967 · Gustafson 1988</p></div>
+    <div class="icard ref a" style="--d:0.88s"><div class="big-ico"><i data-i="bug"></i></div><h3>Detección de carreras (V5)</h3><p>Serebryany, ThreadSanitizer · Atzeni et al., ARCHER, IEEE IPDPS 2016</p></div>
+    <div class="icard ref a" style="--d:1.00s"><div class="big-ico"><i data-i="cloud-rain"></i></div><h3>El modelo de lluvia</h3><p>Richardson 1981 · Marsaglia y Tsang 2000 · Lindley 1952</p></div>
+  </div>
+  <div class="row a" style="--d:1.2s;justify-content:center;margin-top:1.4cqi;flex-wrap:wrap"><span class="pill"><i class="ic" data-i="sigma"></i>IC de Wilson (1927) · bootstrap de Efron (1979)</span><span class="pill"><i class="ic" data-i="book-open"></i>Youssef, IEEE TPDS 1993</span><span class="pill gold"><i class="ic" data-i="book-open"></i>24 referencias en el informe IEEE</span></div>
+</section>
+
+<section class="slide dark" data-dur="13000" data-label="Conclusiones">
+  <div class="kick a">09 · Conclusiones</div>
+  <h2 class="a" style="--d:.3s">Lo que <em>aprendimos midiendo</em></h2>
+  <div class="grid3 icgrid">
+    <div class="icard  a" style="--d:0.40s"><div class="big-ico"><i data-i="fingerprint"></i></div><h3>Exactitud garantizada</h3><p>Con un generador basado en contador, todos los backends dan el mismo k.</p></div>
+    <div class="icard  a" style="--d:0.52s"><div class="big-ico"><i data-i="trending-up"></i></div><h3>Escala casi lineal</h3><p>Hasta 8 recursos; con 16 el límite es el hardware, no el código (Karp–Flatt ≈ {{KF16}}).</p></div>
+    <div class="icard  a" style="--d:0.64s"><div class="big-ico"><i data-i="scale"></i></div><h3>No hay un esquema único</h3><p>E1 en PC iguales; E2 en PC distintas, con {{HET16_PCT}} % menos tiempo.</p></div>
+    <div class="icard  a" style="--d:0.76s"><div class="big-ico"><i data-i="gpu"></i></div><h3>La GPU suma</h3><p>{{CUDA_BEST}}× sola y {{X8_LAB_GPU}}× junto al clúster de tres niveles.</p></div>
+    <div class="icard  a" style="--d:0.88s"><div class="big-ico"><i data-i="umbrella"></i></div><h3>Tumbes, la más expuesta</h3><p>El Niño multiplica el riesgo y su incertidumbre domina al error Monte Carlo.</p></div>
+    <div class="icard gold a" style="--d:1.00s"><div class="big-ico"><i data-i="lightbulb"></i></div><h3>Trabajo futuro</h3><p>Confirmar la hipótesis P/E en Linux nativo y bloques adaptativos en E2.</p></div>
+  </div>
+</section>
+
+<section class="slide dark cover thanks" data-dur="12000" data-label="Gracias">
+  <div class="kick a" style="--d:.3s">Grupo 8 · FISI UNMSM</div>
+  <h1 class="a" style="--d:.5s">Gracias. <em>¿Preguntas?</em></h1>
+  <p class="sub a" style="--d:.8s">Elizabeth Bayona · Kevin Bohorquez · Miguel Giron · Lita Huanca · David Sevan · Angela Silva<br>Docente: Javier Antonio Prudencio Vidal</p>
+  <div class="meta a" style="--d:1.1s">
+    <div>Código y datos<b>github · Programacion-Paralela-G8</b></div>
+    <div>Reproducir<b>AGENTS.md · docs/guia-reproduccion.md</b></div>
+  </div>
+  <div class="seal a z" style="--d:.6s"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><img src="{{IMG_UNMSM}}" alt="UNMSM"></div>
+</section>
+
+<div class="wipe" id="wipe"><div class="pan b"></div><div class="pan a"></div>
+  <div class="in"><div class="n" id="w-n">01</div><div class="k" id="w-k"></div><div class="t" id="w-t"></div></div></div>
+<div class="autobar" id="autobar"></div>
+<div class="hud" id="hud"><span class="cap" id="hud-cap"></span><div class="trk" id="trk"></div><span id="hud-num"></span>
+  <button id="b-prev" title="Anterior"></button><button id="b-play" title="Reproducción automática (A)"></button><button id="b-next" title="Siguiente"></button><button id="b-fs" title="Pantalla completa (F)"></button></div>
+<div class="help" id="help"><div>
+  <div><kbd>→</kbd><kbd>Espacio</kbd>siguiente · clic en la diapositiva</div><div><kbd>←</kbd>anterior</div>
+  <div><kbd>A</kbd>reproducción automática (o <span class="mono">?auto</span> en la URL)</div><div><kbd>R</kbd>repetir animaciones</div>
+  <div><kbd>F</kbd>pantalla completa</div><div><kbd>H</kbd>ocultar barra</div><div><kbd>Inicio</kbd><kbd>Fin</kbd>primera / última</div><div><kbd>?</kbd>esta ayuda</div></div></div>
+</div>
+
+<script>
+/* ---------------- íconos (trazos estilo Lucide) ---------------- */
+const ICONS={
+cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+"cloud-rain":'<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6M8 14v6M12 16v6"/>',
+droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+waves:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+server:'<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+network:'<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/>',
+laptop:'<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
+monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+gauge:'<path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/>',
+zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+"shield-check":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+layers:'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+split:'<path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.17-2.87L3 3M15 9l6-6"/>',
+shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/>',
+"bar-chart":'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',
+"line-chart":'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+"trending-up":'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+dice:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/>',
+target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+"map-pin":'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+terminal:'<path d="m4 17 6-6-6-6M12 19h8"/>',
+"book-open":'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',
+"alert-triangle":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/>',
+box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+gpu:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M6 18v3M10 18v3M14 18v3M18 18v3"/>',
+scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+repeat:'<path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
+play:'<path d="M6 3l14 9-14 9z"/>',pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
+"arrow-right":'<path d="M5 12h14M12 5l7 7-7 7"/>',"arrow-left":'<path d="M19 12H5M12 19l-7-7 7-7"/>',"arrow-down":'<path d="M12 5v14M19 12l-7 7-7-7"/>',
+"x-circle":'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+sigma:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+crown:'<path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29zM5 21h14"/>',
+umbrella:'<path d="M22 12a10.06 10.06 0 0 0-20 0ZM12 12v8a2 2 0 0 0 4 0M12 2v1"/>',
+code:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+fingerprint:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .13-5.35 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2"/>',
+bug:'<path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/>',
+function:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3M9 11.2h5.7"/>',
+ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0ZM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+video:'<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
+maximize:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'
+};
+const svgI=(n)=>`<svg class="i" viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svgI(e.dataset.i));
+document.querySelectorAll('.card').forEach(c=>{const t=c.firstElementChild;if(!t||!t.classList.contains('tile'))return;const h=t.nextElementSibling;
+ if(!h||h.tagName!=='H3')return;const w=document.createElement('div');w.className='card-h';c.insertBefore(w,t);w.append(t,h)});
+
+/* ---------------- PC ilustradas ---------------- */
+function laptopSVG(col,gpu,id){return `<svg class="dev" viewBox="0 0 220 150">
+<defs><linearGradient id="sc${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="#06152a"/></linearGradient></defs>
+<rect x="30" y="8" width="160" height="104" rx="8" fill="#1d2e45" stroke="#8fb3d9" stroke-opacity=".5"/>
+<rect x="38" y="15" width="144" height="88" rx="3" fill="url(#sc${id})"/>
+<g font-family="Consolas,monospace" font-size="8" fill="#c0e6fd"><text x="46" y="31">$ mpirun -np 16</text>
+<text x="46" y="44" class="scr-line" fill="#f2c46d">▮▮▮▮▮▮▮▮▮▯▯</text><text x="46" y="57" opacity=".7">k = 2 122 915</text><text x="46" y="70" fill="#4fd1a5" opacity=".9">V1 OK</text></g>
+${gpu?`<rect x="140" y="80" width="36" height="16" rx="3" fill="#76b900" opacity=".85"/><text x="158" y="91" text-anchor="middle" font-size="8" font-weight="700" fill="#0b1626" font-family="Segoe UI,Arial">GPU</text>`:''}
+<path d="M10 116h200l-12 18H22z" fill="#2a3e5a" stroke="#8fb3d9" stroke-opacity=".5"/><rect x="92" y="117" width="36" height="5" rx="2.5" fill="#0d1d33"/>
+<circle cx="110" cy="11.5" r="1.6" fill="#4fd1a5" class="led"/></svg>`}
+function towerSVG(col,gpu,id,n){return `<svg class="dev" viewBox="0 0 220 150">
+<defs><linearGradient id="sc${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="#06152a"/></linearGradient></defs>
+<rect x="10" y="10" width="140" height="92" rx="7" fill="#1d2e45" stroke="#8fb3d9" stroke-opacity=".5"/><rect x="17" y="16" width="126" height="78" rx="3" fill="url(#sc${id})"/>
+<g font-family="Consolas,monospace" font-size="8" fill="#c0e6fd"><text x="24" y="31">pp_openmp --hilos 16</text><text x="24" y="44" class="scr-line" fill="#f2c46d">▮▮▮▮▮▮▮▯▯▯</text><text x="24" y="57" opacity=".7">${gpu?'pp_cuda 48×256':'T1 = 47,12 s'}</text></g>
+<path d="M66 102h28l6 22H60z" fill="#2a3e5a"/><rect x="44" y="124" width="72" height="6" rx="3" fill="#2a3e5a"/>
+<rect x="160" y="22" width="48" height="110" rx="6" fill="#16263c" stroke="#8fb3d9" stroke-opacity=".5"/>
+<circle cx="184" cy="46" r="11" fill="none" stroke="#80aad3" stroke-opacity=".6"/><circle cx="184" cy="76" r="11" fill="none" stroke="#80aad3" stroke-opacity=".6"/>
+${gpu?'<rect x="166" y="96" width="36" height="10" rx="2" fill="#76b900" opacity=".85"/>':''}<circle cx="184" cy="122" r="2.2" fill="#4fd1a5" class="led"/>
+${n?`<text x="196" y="18" font-size="13" font-weight="700" fill="#f2c46d" font-family="Segoe UI,Arial">${n}</text>`:''}</svg>`}
+const PCS=[
+ {t:'tower',c:'#1b5c8a',g:1,n:'× 3',who:'Laboratorio FISI',h:'Intel i9-14900K',s:['24 núcleos (8P+16E)','NVIDIA T1000 8 GB','WSL2 · 15,5 GB'],r:'Clúster homogéneo · X8'},
+ {t:'laptop',c:'#6b4fa0',g:1,who:'Miguel · nodo1',h:'Core Ultra 9 275HX',s:['24 núcleos (8P+16E)','RTX 5090 Laptop · 63 GB','Docker sobre WSL2'],r:'PC de referencia · T1, X1–X3'},
+ {t:'laptop',c:'#16587B',g:1,who:'Angela · master',h:'Intel i5-12450HX',s:['8 núcleos (4P+4E)','RTX 3050 6 GB Laptop','WSL2'],r:'Maestro del clúster heterogéneo'},
+ {t:'laptop',c:'#3f6593',g:0,who:'Elizabeth · nodo2',h:'HP ProBook 440 G6',s:['i7-8565U · 4 núcleos','8 hilos · sin GPU','Linux nativo'],r:'La PC lenta: pone a prueba E2'},
+ {t:'tower',c:'#2c7a6a',g:1,who:'Lita',h:'Intel i5-12400F',s:['6 núcleos · 12 hilos','RTX 4060 · 24 SM','CUDA 13.3'],r:'CUDA (X5), X6 y bootstrap H5'},
+ {t:'laptop',c:'#5b86b6',g:0,who:'Kevin',h:'Intel i7-1255U',s:['10 núcleos (2P+8E)','12 hilos · 15,5 GB','Docker sobre WSL2'],r:'Bootstrap H5 · 9 000 puntos'}];
+document.getElementById('pcs').innerHTML=PCS.map((p,i)=>`<div class="pc a z" style="--d:${.4+i*.22}s;--fd:${i*.6}s">
+ ${p.t==='tower'?towerSVG(p.c,p.g,i,p.n):laptopSVG(p.c,p.g,i)}<div class="who">${p.who}</div><h3>${p.h}</h3><ul>${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <span class="pill rol ${i===1?'gold':''}">${p.r}</span></div>`).join('');
+
+/* ---------------- redes animadas ---------------- */
+function red(id,nodos,centro){
+ const el=document.getElementById(id);let s=`<g fill="none" stroke-width="3">`;
+ nodos.forEach(n=>{s+=`<path d="M${centro[0]} ${centro[1]} L${n.x} ${n.y}" stroke="rgba(128,170,211,.25)"/><path class="flow" d="M${centro[0]} ${centro[1]} L${n.x} ${n.y}" stroke="${n.c||'#f2c46d'}" style="animation-duration:${n.v||1}s"/>`});
+ s+=`</g><circle cx="${centro[0]}" cy="${centro[1]}" r="30" fill="#0d2846" stroke="#80aad3" stroke-width="2"/>
+ <g transform="translate(${centro[0]-14} ${centro[1]-14}) scale(1.17)" stroke="#c0e6fd" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS.network}</g>
+ <text x="${centro[0]}" y="${centro[1]+50}" text-anchor="middle" class="node-sub">${centro[2]}</text>`;
+ nodos.forEach(n=>{s+=`<g transform="translate(${n.x-60} ${n.y-62})"><g transform="scale(.55)">${n.t==='tower'?towerSVG(n.col,n.g,id+n.l):laptopSVG(n.col,n.g,id+n.l)}</g></g>
+ <text x="${n.x}" y="${n.y+40}" text-anchor="middle" class="node-lab">${n.l}</text><text x="${n.x}" y="${n.y+58}" text-anchor="middle" class="node-sub">${n.s}</text>`});
+ el.innerHTML=s.replace(/class="dev"/g,'width="220" height="150"');
+}
+red('red-lab',[{x:130,y:80,l:'master',s:'192.168.128.61 · E2 maestro',t:'tower',col:'#1b5c8a',g:1},{x:630,y:80,l:'nodo1',s:'i9-14900K + T1000',t:'tower',col:'#1b5c8a',g:1},{x:380,y:310,l:'nodo2',s:'i9-14900K + T1000',t:'tower',col:'#1b5c8a',g:1}],[380,150,'switch · LAN del laboratorio']);
+red('red-het',[{x:130,y:80,l:'master · Angela',s:'i5-12450HX + RTX 3050',t:'laptop',col:'#16587B',g:1,v:.9},{x:630,y:80,l:'nodo1 · Miguel',s:'Ultra 9 275HX · 2,16 µs/temp.',t:'laptop',col:'#6b4fa0',g:1,v:.45},{x:380,y:310,l:'nodo2 · Elizabeth',s:'i7-8565U · 3,88 µs/temp.',t:'laptop',col:'#3f6593',g:0,v:1.8}],[380,150,'cable · 10.77.77.0/24']);
+/* nodos del esquema híbrido */
+(function(){let s='';[200,600,1000].forEach((x,i)=>{const nom=['master','nodo1','nodo2'][i];
+ s+=`<rect x="${x-170}" y="160" width="340" height="230" rx="16" fill="rgba(27,53,84,.55)" stroke="#5b86b6"/>
+ <text x="${x}" y="190" text-anchor="middle" class="node-lab">${nom} · rango MPI ${i===0?'0 + 1':i+1}</text>`;
+ for(let h=0;h<8;h++){const cx=x-140+(h%4)*42,cy=215+Math.floor(h/4)*48;s+=`<rect x="${cx}" y="${cy}" width="34" height="38" rx="6" fill="#16587B" stroke="#80aad3" stroke-opacity=".5"><animate attributeName="fill" values="#16587B;#3f8fd0;#16587B" dur="${1+((h*7+i*3)%5)/5}s" repeatCount="indefinite"/></rect><text x="${cx+17}" y="${cy+24}" text-anchor="middle" font-size="11" fill="#c0e6fd" font-family="Consolas">h${h}</text>`}
+ s+=`<rect x="${x+38}" y="215" width="108" height="86" rx="8" fill="#76b900" fill-opacity=".18" stroke="#76b900"/><text x="${x+92}" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#b6f05a" font-family="Segoe UI">GPU</text><text x="${x+92}" y="272" text-anchor="middle" font-size="11" fill="#b6f05a" font-family="Segoe UI">cola de bloques</text>
+ <text x="${x}" y="340" text-anchor="middle" class="node-sub">OpenMP: hilos sobre la memoria del nodo</text><text x="${x}" y="362" text-anchor="middle" class="node-sub">CUDA: un hilo de GPU por temporada</text>`;});
+ document.getElementById('nodos-h').innerHTML=s;})();
+
+/* ---------------- Philox: repartos cambiantes, mismo k ---------------- */
+(function(){const g=document.getElementById('philox');const cols=['#80aad3','#f2c46d','#4fd1a5','#5b86b6','#e58fb6','#9b8cf0','#ffb27a','#c0e6fd'];
+ for(let i=0;i<64;i++){const e=document.createElement('i');g.appendChild(e)}
+ const P=[1,2,4,8],lab=document.getElementById('phx-lab');let k=0;
+ window.philoxTick=()=>{const p=P[k%4],din=(k>>2)%2===1;[...g.children].forEach((e,i)=>{const w=din?((i*7+k*3)%p):Math.floor(i/(64/p));e.style.setProperty('--c',cols[w])});
+  lab.textContent=`${p} ${p===1?'trabajador':'trabajadores'} · ${din?'reparto dinámico (E2)':'reparto estático (E1)'}`;k++};philoxTick();})();
+
+/* ---------------- lluvia del tanque ---------------- */
+(function(){const l=document.getElementById('lluvia');for(let i=0;i<40;i++){const d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.animationDelay=(Math.random()*1.2)+'s';d.style.animationDuration=(.7+Math.random()*.6)+'s';l.appendChild(d)}})();
+
+/* ---------------- carrusel de capturas ---------------- */
+(function(){const r=document.getElementById('reel');if(!r)return;const t=[...r.children];const dots=document.getElementById('reel-dots');
+ dots.innerHTML=t.map(()=>'<i></i>').join('');let i=0;window.reelShow=(j)=>{i=(j+t.length)%t.length;t.forEach((e,k)=>e.classList.toggle('v',k===i));[...dots.children].forEach((e,k)=>e.classList.toggle('v',k===i))};
+ window.reelNext=()=>reelShow(i+1);reelShow(0);})();
+
+/* ---------------- fondo animado (partículas de lluvia) ---------------- */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,gotas=[];
+function tam(){const r=cv.getBoundingClientRect();W=cv.width=r.width*devicePixelRatio;H=cv.height=r.height*devicePixelRatio;
+ gotas=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,v:(1+Math.random()*2.5)*devicePixelRatio,l:(8+Math.random()*18)*devicePixelRatio,a:.08+Math.random()*.22}))}
+addEventListener('resize',tam);tam();
+(function loop(){cx.clearRect(0,0,W,H);cx.lineWidth=1.2*devicePixelRatio;for(const g of gotas){g.y+=g.v;g.x-=g.v*.18;if(g.y>H){g.y=-g.l;g.x=Math.random()*W*1.2}
+ cx.strokeStyle=`rgba(192,230,253,${g.a})`;cx.beginPath();cx.moveTo(g.x,g.y);cx.lineTo(g.x+g.l*.18,g.y-g.l);cx.stroke()}requestAnimationFrame(loop)})();
+
+/* ---------------- motor ---------------- */
+const stage=document.getElementById('stage'),S=[...document.querySelectorAll('.slide')];
+const caps=[];let capActual='Inicio';S.forEach((s,i)=>{if(s.dataset.ch){capActual=s.dataset.ch;caps.push({t:capActual,ico:s.dataset.ico,ini:i})}s.dataset.cap=caps.length?caps.length-1:-1});
+const trk=document.getElementById('trk');
+const grupos=[{ini:0,fin:(caps[0]?caps[0].ini:S.length)-1,t:'Inicio'}].concat(caps.map((c,j)=>({ini:c.ini,fin:(caps[j+1]?caps[j+1].ini:S.length)-1,t:c.t})));
+trk.innerHTML=grupos.map(g=>`<div style="--n:${g.fin-g.ini+1}" title="${g.t}"><i></i></div>`).join('');
+[...trk.children].forEach((d,j)=>d.onclick=e=>{e.stopPropagation();ir(grupos[j].ini)});
+['b-prev','b-play','b-next','b-fs'].forEach((id,j)=>document.getElementById(id).innerHTML=svgI(['arrow-left','play','arrow-right','maximize'][j]));
+let cur=-1,auto=false,tAuto=null,t0=0,dur=0,timers=[];
+function contar(s){s.querySelectorAll('[data-count]').forEach(e=>{const fin=parseFloat(e.dataset.count.replace(/\s/g,'').replace(',','.')),dec=+e.dataset.dec||0,t1=performance.now();
+ const f=v=>v.toLocaleString('es-PE',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/,/g,' ').replace('.',',');
+ (function paso(t){const p=Math.min(1,(t-t1)/1600),q=1-Math.pow(1-p,3);e.textContent=f(fin*q);if(p<1&&S[cur]===s)requestAnimationFrame(paso);else e.textContent=f(fin)})(t1)})}
+function wipe(c,n){const w=document.getElementById('wipe');document.getElementById('w-n').textContent=String(n).padStart(2,'0');
+ document.getElementById('w-k').innerHTML=`<span class="tile">${svgI(c.ico)}</span>Capítulo ${String(n).padStart(2,'0')}`;document.getElementById('w-t').textContent=c.t;
+ w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(()=>w.classList.remove('go'),1750)}
+function ir(n,atras){n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;const prev=S[cur],nuevo=S[n];atras=atras??(n<cur);
+ timers.forEach(clearTimeout);timers=[];
+ const esCap=nuevo.dataset.ch&&!atras;const entrar=()=>{
+  S.forEach(s=>s.classList.remove('on','out','back'));if(prev){prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),850)}
+  nuevo.style.setProperty('--cx',atras?'15%':(30+Math.random()*60)+'%');nuevo.style.setProperty('--cy',atras?'50%':(30+Math.random()*60)+'%');
+  void nuevo.offsetWidth;nuevo.classList.add('on');if(atras)nuevo.classList.add('back');contar(nuevo);
+  if(nuevo.querySelector('#philox'))timers.push(setInterval(philoxTick,1700));
+  if(nuevo.querySelector('#reel')){reelShow(0);timers.push(setInterval(reelNext,3200))}};
+ if(esCap){wipe(caps[+nuevo.dataset.cap],+nuevo.dataset.cap+1);timers.push(setTimeout(entrar,620))}else entrar();
+ cur=n;stage.classList.toggle('on-light',nuevo.classList.contains('light'));history.replaceState(null,'','#'+(n+1)+(auto?'?auto':''));hud();programar()}
+function hud(){const g=grupos.findIndex(g=>cur>=g.ini&&cur<=g.fin);[...trk.children].forEach((d,j)=>{const G=grupos[j];d.classList.toggle('cur',j===g);
+ d.firstChild.style.setProperty('--p',cur>G.fin?1:cur<G.ini?0:(cur-G.ini+1)/(G.fin-G.ini+1))});
+ document.getElementById('hud-cap').textContent=(g>0?String(g).padStart(2,'0')+' · ':'')+grupos[g].t;
+ document.getElementById('hud-num').textContent=`${cur+1} / ${S.length}`;
+ document.getElementById('b-play').innerHTML=svgI(auto?'pause':'play')}
+function programar(){clearTimeout(tAuto);const ab=document.getElementById('autobar');ab.style.transition='none';ab.style.width='0';
+ if(!auto)return;dur=+(S[cur].dataset.dur||9000);void ab.offsetWidth;ab.style.transition=`width ${dur}ms linear`;ab.style.width='100%';
+ tAuto=setTimeout(()=>{if(cur<S.length-1)ir(cur+1);else{auto=false;hud();programar()}},dur)}
+function toggleAuto(){auto=!auto;hud();programar()}
+function repetir(){const s=S[cur];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');contar(s)}
+document.getElementById('b-prev').onclick=e=>{e.stopPropagation();ir(cur-1)};document.getElementById('b-next').onclick=e=>{e.stopPropagation();ir(cur+1)};
+document.getElementById('b-play').onclick=e=>{e.stopPropagation();toggleAuto()};
+const fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.getElementById('b-fs').onclick=e=>{e.stopPropagation();fs()};
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();ir(cur+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();ir(cur-1)}else if(k==='Home')ir(0);else if(k==='End')ir(S.length-1);
+ else if(k==='a'||k==='A')toggleAuto();else if(k==='r'||k==='R')repetir();else if(k==='f'||k==='F')fs();
+ else if(k==='h'||k==='H')document.getElementById('hud').style.opacity=document.getElementById('hud').style.opacity==='0'?'1':'0';
+ else if(k==='?')document.getElementById('help').classList.toggle('v');else if(k==='Escape')document.getElementById('help').classList.remove('v')});
+stage.addEventListener('click',e=>{if(e.target.closest('.hud,.help'))return;const r=stage.getBoundingClientRect();(e.clientX-r.left)<r.width*.25?ir(cur-1):ir(cur+1)});
+let tx=0;stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)ir(d<0?cur+1:cur-1)});
+auto=/auto/.test(location.search+location.hash);ir(Math.max(0,(parseInt(location.hash.slice(1))||1)-1),false);
+</script>
+</body>
+</html>
