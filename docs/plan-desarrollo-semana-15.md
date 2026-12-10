@@ -24,7 +24,7 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 3 | T44, T49, T52 |
 | [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 2 | T34, T61 |
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 1 | T59 |
-| [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 2 | T32, T60 |
+| [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 1 | T60 |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
 | [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 4 | T33, T45, T46, T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
@@ -255,7 +255,7 @@ Estado: **En curso** (50 %) · semana S14
 | T26 | Automatizar barridos con N, procesos, hilos, semilla y hardware parametrizables | Completado | Rhamses (R6) | 27/10 |
 | T27 | Medir híbrido con 2/4/8/16 núcleos CPU totales | Completado | David (R1) | 27/10 |
 | T30 | Ejecutar X1 fuerte con 2/4/8/16 recursos por backend CPU | Completado | Rhamses (R6) | 03/11 |
-| T32 | Comparar MPI E1/E2 en CPU heterogéneas con 2/4/8/16 procesos | En curso | Ashley (R3) | 03/11 (vencida) |
+| T32 | Comparar MPI E1/E2 en CPU heterogéneas con 2/4/8/16 procesos | Completado | Ashley (R3) | 03/11 |
 | T38 | Implementar kernel CUDA con Philox e índice global | Completado | Ashley (R3) | 03/11 |
 | T39 | Implementar reducción CUDA y ejecutar V2/V8 | Completado | Ashley (R3) | 10/11 |
 | T40 | Medir CUDA con 2/4/8/16 bloques y 128/256/512 hilos por bloque | Completado | Rhamses (R6) | 10/11 |
@@ -268,9 +268,11 @@ Estado: **En curso** (50 %) · semana S14
 
 #### T32 — Comparar MPI E1/E2 en CPU heterogéneas con 2/4/8/16 procesos
 
-Estado: **En curso** (80 %) · semana S11
+Estado: **Completado** (100 %) · medido el 09/12
 
-**Avance (03/12):** `comparar_mpi_heterogeneo.py` ya registra tiempo de cómputo, espera, mensajes y nodo por rango (`55838b0`). Se midió E1/E2 con 2/4/8/16 procesos en tres PC **iguales** (`results/bench/laboratorio/mpi_homogeneo_p*`): E1 gana en todos los puntos (E2/E1 de 2,03 a 1,08). Falta la corrida en CPU heterogéneas, con las PC de Angela, Miguel y Ashley ([cluster-mpi.md §6](cluster-mpi.md#6-clúster-heterogéneo-para-t32-pc-de-angela-miguel-y-ashley)).
+**Avance (03/12):** `comparar_mpi_heterogeneo.py` ya registra tiempo de cómputo, espera, mensajes y nodo por rango (`55838b0`). Se midió E1/E2 con 2/4/8/16 procesos en tres PC **iguales** (`results/bench/laboratorio/mpi_homogeneo_p*`): E1 gana en todos los puntos (E2/E1 de 2,03 a 1,08). La corrida en CPU heterogéneas se hizo el 09/12 (ver abajo).
+
+**Resultado (09/12):** las PC de Angela (`master`, i5-12450HX con RTX 3050), Miguel (`nodo1`, Ultra 9 275HX) y Ashley (`nodo2`, i7-8565U), N = 2×10⁷, B = 62 500, cinco repeticiones, E1 y E2 equivalentes en todos los puntos. E2/E1 = 2,04 (P = 2), 0,99 (P = 4), 0,73 (P = 8) y 0,60 (P = 16): con P ≥ 4, E2 manda más lotes a la PC rápida y deja el desbalance de tiempo en 1,01–1,07, frente a 1,31–1,59 de E1. Con P = 2, E2 pierde porque su único trabajador cayó en la PC más lenta. Es el resultado opuesto al del laboratorio homogéneo. Se midió además el tamaño de lote de E2 (B = 15 625 a 10⁶ con P = 8 y 16). Datos y tablas en [`results/bench/heterogeneo/`](../results/bench/heterogeneo/README.md).
 
 **Qué hacer:**
 
@@ -281,10 +283,10 @@ Estado: **En curso** (80 %) · semana S11
 
 - **Qué entregar:** `scripts/bench/comparar_mpi_heterogeneo.py`; `results/bench/mpi_heterogeneo.csv`. Formato: CSV E1/E2 en nodos heterogéneos: distribución, balance y tiempos.
 - **Entradas y dependencias:** E1 T19, E2 T20; nodos heterogéneos T25; medir_mpi T21.
-- **Evidencia:** `results/bench/mpi_heterogeneo.csv` y resumen de desbalance y coste de comunicación con mapa rank–nodo.
+- **Evidencia:** `results/bench/heterogeneo/mpi_heterogeneo_p{2,4,8,16}.csv` con sus logs y resúmenes (desbalance, coste de comunicación y mapa rango–nodo), `hardware_red.txt` y `README.md` de la carpeta.
 - **Criterio de aceptación:** Ejecutado en el clúster de T25 con igual N y asignación de procesos; CSV con tiempo de cómputo por rango, balance y coste de los mensajes intercambiados.
 - **Revisor:** Ashley (R3)
-- **Fecha límite:** 03/11 (martes 23:59 de S11), vencida
+- **Fecha límite:** 03/11 (martes 23:59 de S11); cerrada el 09/12
 
 #### T55 — Lado GPU de pp_mpi_omp_cuda: GPU para el primer rango local de cada PC con GPU y vuelta a CPU sin GPU
 
@@ -460,7 +462,9 @@ Trabajo de los seis integrantes; la columna «Responsable» del Excel dice «Tod
 
 #### T51 — Demostración del equipo en el clúster y respaldo
 
-Estado: **En curso** (50 %) · semana S15
+Estado: **En curso** (70 %) · semana S15
+
+**Avance (09/12):** cuatro ensayos de la demo en el clúster heterogéneo, todos los bloques en código 0. El de 15:38 recorre la demo completa con N = 2×10⁷ (`results/bench/heterogeneo/demo_2026-12-09.log`); el de 16:34 a 16:44 la repite con N = 10⁸ y suma la parte de riesgo y convergencia de la sala de control (`demo_ensayo_2026-12-09.log`, que también guarda el primer ensayo técnico de las 15:11); el de 17:07 a 17:20 vuelve a recorrerla entera con N = 10⁸ y agrega E1 y E2 con 36 procesos (15,08 y 12,70 s). Falta el ensayo con los seis integrantes y su duración, y `results/demo/respaldo.csv`.
 
 **Qué hacer:**
 

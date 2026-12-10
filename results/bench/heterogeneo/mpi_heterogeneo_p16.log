@@ -1,0 +1,572 @@
+2026-12-09T13:20:14 inicio scripts/bench/comparar_mpi_heterogeneo.py --n 2e7 --procesos 16 --hosts master:6,nodo1:6,nodo2:4 --red-tcp 10.77.77.0/24 --build-dir build/lab --salida results/bench/heterogeneo/mpi_heterogeneo_p16.csv | commit=55838b0ff7bd cpu=12th Gen Intel(R) Core(TM) i5-12450HX nucleos=18 gpu=NVIDIA GeForce RTX 3050 6GB Laptop GPU driver 581.86 red=eth0=192.168.1.25/24;eth1=10.77.77.1/24
+2026-12-09T13:20:14 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpth1raim_/r.csv
+2026-12-09T13:20:23 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=4.874895 t_esquema=4.874898 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=4.890738 t_esquema=4.890740 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=4.682529 t_esquema=4.682531 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=4.821669 t_esquema=4.821671 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=4.789381 t_esquema=4.789384 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=4.816170 t_esquema=4.816174 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.910755 t_esquema=2.910758 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.912261 t_esquema=2.912268 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.919371 t_esquema=2.919374 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.912568 t_esquema=2.912571 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.904510 t_esquema=2.904513 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo1 t_computo=2.911545 t_esquema=2.911548 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.586525 t_esquema=7.586526 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.582823 t_esquema=7.582824 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.663377 t_esquema=7.663378 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.601946 t_esquema=7.601948 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.7152
+
+2026-12-09T13:20:23 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:20:23 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmphtwqfn3t/r.csv
+2026-12-09T13:20:31 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=4.841955 t_esquema=4.841958 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=4.679421 t_esquema=4.679425 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=4.772755 t_esquema=4.772757 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=4.754211 t_esquema=4.754213 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=4.776755 t_esquema=4.776758 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=4.803149 t_esquema=4.803152 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.960100 t_esquema=2.960102 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.958960 t_esquema=2.958963 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.956486 t_esquema=2.956489 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.969239 t_esquema=2.969242 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.958580 t_esquema=2.958583 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo1 t_computo=2.953324 t_esquema=2.953327 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.647358 t_esquema=7.647359 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.635912 t_esquema=7.635913 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.721534 t_esquema=7.721535 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.623337 t_esquema=7.623339 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.75007
+
+2026-12-09T13:20:31 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:20:31 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpmvkv_33l/r.csv
+2026-12-09T13:20:40 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=4.822956 t_esquema=4.822958 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=4.960788 t_esquema=4.960790 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=4.822602 t_esquema=4.822605 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=4.751710 t_esquema=4.751712 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=4.960235 t_esquema=4.960237 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=4.797614 t_esquema=4.797617 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.911694 t_esquema=2.911697 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.905725 t_esquema=2.905727 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.904259 t_esquema=2.904262 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.919699 t_esquema=2.919703 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.902365 t_esquema=2.902369 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo1 t_computo=2.907679 t_esquema=2.907682 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.665684 t_esquema=7.665685 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.593583 t_esquema=7.593584 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.588576 t_esquema=7.588577 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.605641 t_esquema=7.605643 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.69389
+
+2026-12-09T13:20:40 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:20:40 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpaauipaz5/r.csv
+2026-12-09T13:20:49 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=4.830172 t_esquema=4.830175 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=4.778979 t_esquema=4.778981 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=4.915049 t_esquema=4.915052 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=4.964488 t_esquema=4.964491 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=4.800621 t_esquema=4.800623 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=4.887760 t_esquema=4.887762 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.682155 t_esquema=2.682158 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.682512 t_esquema=2.682514 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.678664 t_esquema=2.678667 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.682456 t_esquema=2.682457 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.685754 t_esquema=2.685757 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo1 t_computo=2.679457 t_esquema=2.679460 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.682923 t_esquema=7.682924 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.607002 t_esquema=7.607003 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.617294 t_esquema=7.617295 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.613775 t_esquema=7.613776 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.70469
+
+2026-12-09T13:20:49 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:20:49 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp72cd47n9/r.csv
+2026-12-09T13:20:58 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=4.967365 t_esquema=4.967368 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=4.844442 t_esquema=4.844444 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=4.978615 t_esquema=4.978618 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=4.843791 t_esquema=4.843794 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=4.790281 t_esquema=4.790284 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=4.836179 t_esquema=4.836181 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.909551 t_esquema=2.909553 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.907010 t_esquema=2.907013 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.903295 t_esquema=2.903299 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.912354 t_esquema=2.912356 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.905326 t_esquema=2.905328 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo1 t_computo=2.909565 t_esquema=2.909568 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.569055 t_esquema=7.569056 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.565657 t_esquema=7.565659 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.657016 t_esquema=7.657017 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.626887 t_esquema=7.626888 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.69816
+
+2026-12-09T13:20:58 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:20:58 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_estatico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpp3hgakup/r.csv
+2026-12-09T13:21:06 [verif] backend=mpi_estatico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=master t_computo=4.980664 t_esquema=4.980669 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=master t_computo=4.757033 t_esquema=4.757035 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=master t_computo=4.752997 t_esquema=4.752999 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=master t_computo=4.804970 t_esquema=4.804973 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=master t_computo=4.818666 t_esquema=4.818669 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=master t_computo=4.739492 t_esquema=4.739494 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=nodo1 t_computo=2.913467 t_esquema=2.913469 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=nodo1 t_computo=2.914643 t_esquema=2.914646 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=8 inicio=10000000 fin=11250000 n_local=1250000 nodo=nodo1 t_computo=2.909437 t_esquema=2.909442 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=9 inicio=11250000 fin=12500000 n_local=1250000 nodo=nodo1 t_computo=2.918067 t_esquema=2.918070 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=10 inicio=12500000 fin=13750000 n_local=1250000 nodo=nodo1 t_computo=2.904025 t_esquema=2.904028 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=11 inicio=13750000 fin=15000000 n_local=1250000 nodo=nodo1 t_computo=2.911127 t_esquema=2.911130 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=12 inicio=15000000 fin=16250000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.612379 t_esquema=7.612381 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=13 inicio=16250000 fin=17500000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.701812 t_esquema=7.701814 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=14 inicio=17500000 fin=18750000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.647779 t_esquema=7.647781 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=15 inicio=18750000 fin=20000000 n_local=1250000 nodo=achliii-HP-ProBook-440-G6 t_computo=7.608868 t_esquema=7.608870 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=7.74114
+
+2026-12-09T13:21:06 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:06 mpi_estatico n=20000000    16x1  media=7.7176s sd=0.0261s k=2122915 equivalencia=ok ref=mpi_estatico
+2026-12-09T13:21:06 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpulqegtgv/r.csv
+2026-12-09T13:21:12 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=4.629380 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=18 n_local=1125000 nodo=master t_computo=4.335269 t_esquema=4.336445 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=2 bloques=19 n_local=1187500 nodo=master t_computo=4.460230 t_esquema=4.461737 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=3 bloques=18 n_local=1125000 nodo=master t_computo=4.354753 t_esquema=4.365545 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=4 bloques=19 n_local=1187500 nodo=master t_computo=4.555963 t_esquema=4.557239 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=5 bloques=19 n_local=1187500 nodo=master t_computo=4.515261 t_esquema=4.571789 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=6 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.014386 t_esquema=4.091190 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=7 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.007292 t_esquema=4.073062 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=8 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.014739 t_esquema=4.047839 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=9 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.002187 t_esquema=4.062947 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=10 bloques=30 n_local=1875000 nodo=nodo1 t_computo=3.995005 t_esquema=4.057758 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=11 bloques=29 n_local=1812500 nodo=nodo1 t_computo=3.873267 t_esquema=3.936369 msg_env=30 msg_rec=30 bytes_env=240 bytes_rec=480
+[verif] rango=12 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.545821 t_esquema=4.554936 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=13 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.543403 t_esquema=4.554515 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=14 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.565578 t_esquema=4.575432 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=15 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.530908 t_esquema=4.539798 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=4.63058
+
+2026-12-09T13:21:12 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:12 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpbtt8anhq/r.csv
+2026-12-09T13:21:18 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=4.640285 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=18 n_local=1125000 nodo=master t_computo=4.398331 t_esquema=4.399477 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=2 bloques=19 n_local=1187500 nodo=master t_computo=4.493307 t_esquema=4.494721 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=3 bloques=18 n_local=1125000 nodo=master t_computo=4.305755 t_esquema=4.317124 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=4 bloques=18 n_local=1125000 nodo=master t_computo=4.385335 t_esquema=4.386435 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=5 bloques=18 n_local=1125000 nodo=master t_computo=4.350808 t_esquema=4.407781 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=6 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.191740 t_esquema=4.274301 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=7 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.196722 t_esquema=4.263067 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=8 bloques=31 n_local=1937500 nodo=nodo1 t_computo=4.339092 t_esquema=4.376637 msg_env=32 msg_rec=32 bytes_env=256 bytes_rec=512
+[verif] rango=9 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.200132 t_esquema=4.280029 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=10 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.207011 t_esquema=4.264571 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=11 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.205937 t_esquema=4.258779 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=12 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.576426 t_esquema=4.585792 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=13 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.518571 t_esquema=4.529342 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=14 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.518999 t_esquema=4.527799 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=15 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.587392 t_esquema=4.596752 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=4.64152
+
+2026-12-09T13:21:18 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:18 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp_bh1utuf/r.csv
+2026-12-09T13:21:23 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=4.603803 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=19 n_local=1187500 nodo=master t_computo=4.533102 t_esquema=4.534269 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=2 bloques=18 n_local=1125000 nodo=master t_computo=4.304372 t_esquema=4.305445 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=3 bloques=19 n_local=1187500 nodo=master t_computo=4.489133 t_esquema=4.518890 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=4 bloques=19 n_local=1187500 nodo=master t_computo=4.562662 t_esquema=4.563900 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=5 bloques=19 n_local=1187500 nodo=master t_computo=4.510064 t_esquema=4.533563 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=6 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.369341 t_esquema=4.436264 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=7 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.373219 t_esquema=4.443869 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=8 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.380977 t_esquema=4.423243 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=9 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.377761 t_esquema=4.442683 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=10 bloques=29 n_local=1812500 nodo=nodo1 t_computo=4.230809 t_esquema=4.313171 msg_env=30 msg_rec=30 bytes_env=240 bytes_rec=480
+[verif] rango=11 bloques=29 n_local=1812500 nodo=nodo1 t_computo=4.225882 t_esquema=4.298260 msg_env=30 msg_rec=30 bytes_env=240 bytes_rec=480
+[verif] rango=12 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.561923 t_esquema=4.571549 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=13 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.537180 t_esquema=4.546424 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=14 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.522111 t_esquema=4.533116 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=15 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.520896 t_esquema=4.530542 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=4.60501
+
+2026-12-09T13:21:23 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:23 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpxh9ocnr_/r.csv
+2026-12-09T13:21:29 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=4.614841 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=18 n_local=1125000 nodo=master t_computo=4.328107 t_esquema=4.329183 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=2 bloques=19 n_local=1187500 nodo=master t_computo=4.566026 t_esquema=4.566963 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=3 bloques=18 n_local=1125000 nodo=master t_computo=4.367952 t_esquema=4.379305 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=4 bloques=18 n_local=1125000 nodo=master t_computo=4.415266 t_esquema=4.416600 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=5 bloques=19 n_local=1187500 nodo=master t_computo=4.546465 t_esquema=4.592231 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=6 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.380888 t_esquema=4.453897 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=7 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.387538 t_esquema=4.448961 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=8 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.379933 t_esquema=4.417322 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=9 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.390825 t_esquema=4.449544 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=10 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.368657 t_esquema=4.434683 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=11 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.370643 t_esquema=4.423964 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=12 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.511986 t_esquema=4.523066 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=13 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.569172 t_esquema=4.578119 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=14 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.529384 t_esquema=4.538523 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=15 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.519787 t_esquema=4.530027 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=4.6149
+
+2026-12-09T13:21:29 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:29 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpr7p_rm17/r.csv
+2026-12-09T13:21:35 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=4.653965 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=19 n_local=1187500 nodo=master t_computo=4.522546 t_esquema=4.523811 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=2 bloques=18 n_local=1125000 nodo=master t_computo=4.338184 t_esquema=4.339549 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=3 bloques=18 n_local=1125000 nodo=master t_computo=4.361153 t_esquema=4.391245 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=4 bloques=19 n_local=1187500 nodo=master t_computo=4.478592 t_esquema=4.479826 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=5 bloques=19 n_local=1187500 nodo=master t_computo=4.443664 t_esquema=4.466673 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=6 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.349275 t_esquema=4.448976 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=7 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.376519 t_esquema=4.443759 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=8 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.369726 t_esquema=4.413092 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=9 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.368762 t_esquema=4.433340 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=10 bloques=29 n_local=1812500 nodo=nodo1 t_computo=4.214276 t_esquema=4.293546 msg_env=30 msg_rec=30 bytes_env=240 bytes_rec=480
+[verif] rango=11 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.364490 t_esquema=4.443746 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=12 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.538448 t_esquema=4.548250 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=13 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.585356 t_esquema=4.596088 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=14 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.535904 t_esquema=4.547439 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=15 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.537105 t_esquema=4.545847 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=4.65552
+
+2026-12-09T13:21:35 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:35 $ mpirun -np 16 --host master:6,nodo1:6,nodo2:4 --map-by slot --mca btl tcp,self --mca btl_tcp_if_include 10.77.77.0/24 --mca oob_tcp_if_include 10.77.77.0/24 /home/mpiuser/pp/build/lab/src/backends/mpi/pp_mpi_dinamico --config /home/mpiuser/pp/config/sintetico.yaml --n 20000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmptnzk8iq8/r.csv
+2026-12-09T13:21:40 [verif] backend=mpi_dinamico procesos=16 n_solicitado=20000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=320 n_local=0 nodo=master t_computo=0.000000 t_esquema=4.670300 msg_env=335 msg_rec=335 bytes_env=5360 bytes_rec=2680
+[verif] rango=1 bloques=18 n_local=1125000 nodo=master t_computo=4.370156 t_esquema=4.371321 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=2 bloques=19 n_local=1187500 nodo=master t_computo=4.528739 t_esquema=4.529864 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=3 bloques=18 n_local=1125000 nodo=master t_computo=4.466984 t_esquema=4.484813 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=4 bloques=19 n_local=1187500 nodo=master t_computo=4.553701 t_esquema=4.555174 msg_env=20 msg_rec=20 bytes_env=160 bytes_rec=320
+[verif] rango=5 bloques=18 n_local=1125000 nodo=master t_computo=4.343940 t_esquema=4.385739 msg_env=19 msg_rec=19 bytes_env=152 bytes_rec=304
+[verif] rango=6 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.005325 t_esquema=4.077972 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=7 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.019404 t_esquema=4.080201 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=8 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.006265 t_esquema=4.041798 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=9 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.006782 t_esquema=4.062784 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=10 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.004228 t_esquema=4.081652 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=11 bloques=30 n_local=1875000 nodo=nodo1 t_computo=4.005146 t_esquema=4.076019 msg_env=31 msg_rec=31 bytes_env=248 bytes_rec=496
+[verif] rango=12 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.528322 t_esquema=4.537986 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=13 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.522567 t_esquema=4.532102 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=14 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.521651 t_esquema=4.531084 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] rango=15 bloques=12 n_local=750000 nodo=achliii-HP-ProBook-440-G6 t_computo=4.590943 t_esquema=4.601577 msg_env=13 msg_rec=13 bytes_env=104 bytes_rec=208
+[verif] comunicacion msg_esquema=670 bytes_esquema=8040 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=20000000 suma_n_rangos=20000000 suma_hist=20000000 k=2122915 estado=OK
+[verif] tiempo_s=4.67168
+
+2026-12-09T13:21:40 Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+Authorization required, but no authorization protocol specified
+
+
+2026-12-09T13:21:40 mpi_dinamico n=20000000    16x1  media=4.6377s sd=0.0277s k=2122915 equivalencia=ok ref=mpi_estatico
+2026-12-09T13:21:40 escrito results/bench/heterogeneo/mpi_heterogeneo_p16.csv (2 filas)
+| procesos | n | t_E1 (s) | t_E2 (s) | E2/E1 | más rápido | desb. E1 | desb. E2 | desb. t E1 | desb. t E2 | espera máx E1 (s) | espera máx E2 (s) | mensajes E2 | trabajo por nodo E1 | trabajo por nodo E2 | cómputo por nodo E1 (s) | cómputo por nodo E2 (s) | V1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | 20000000 | 7.7176 | 4.6377 | 0.601 | E2 | 1.000 | 1.406 | 1.594 | 1.036 | 0.000 | 0.079 | 670 | master=7500000;nodo1=7500000;achliii-HP-ProBook-440-G6=5000000 | master=5750000;nodo1=11250000;achliii-HP-ProBook-440-G6=3000000 | master=29.007;nodo1=17.243;achliii-HP-ProBook-440-G6=30.518 | master=22.193;nodo1=25.533;achliii-HP-ProBook-440-G6=18.167 | ok |
+escrito results/bench/heterogeneo/mpi_heterogeneo_p16_resumen.csv
