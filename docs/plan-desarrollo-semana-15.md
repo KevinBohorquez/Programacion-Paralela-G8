@@ -133,7 +133,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 | T35 | Calcular riesgo, IC Wilson, banda bootstrap y curva riesgo–capacidad | Completado | Rhamses (R6) | 10/11 |
 | T42 | Ejecutar X7 para U=30/50/80 mm y normal/El Niño | Completado | Rhamses (R6) | 17/11 |
 | T56 | Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC | Completado | Rhamses (R6) | 01/12 |
-| T61 | Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸/10⁹ y 8 recursos en la PC de referencia | No iniciado | Lita (R4) | 01/12 |
+| T61 | Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸ y 8 recursos en la PC de referencia | No iniciado | Lita (R4) | 01/12 |
 
 - **T31 (completada):** X2 y X3 medidos el 26/10 en la misma sesión (X3 solo con 10⁶, 5×10⁶ y 2×10⁷); cifras provisionales; la nueva medición es T60 (X2) y T61 (X3).
 
@@ -169,7 +169,7 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 - **Evidencia:** X8 medido el 03/12 en las tres PC del laboratorio (i9-14900K + T1000) con `medir_cpu_gpu.py --experimento x8`: tres variantes en el clúster y en una sola PC, N = 10⁷ a 10⁸ y cinco repeticiones. Datos en `results/bench/laboratorio/x8.csv` y `x8_rangos.csv`; figura `results/figures/laboratorio/x8_fraccion_bloques.{png,svg}`; resumen en [decision-cuda.md §9](decision-cuda.md#9-estado-del-repositorio).
 
-#### T61 — Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸/10⁹ y 8 recursos en la PC de referencia
+#### T61 — Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸ y 8 recursos en la PC de referencia
 
 Estado: **No iniciado** (0 %) · semanas S14–S15
 
@@ -178,15 +178,15 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 1. Esperar el T1 de T59 y coordinar el turno de la PC de referencia con el host en reposo.
 2. Compilar el commit vigente de master en Release (`-DPP_BUILD_MPI=ON`) en la imagen `pp-g8`.
 3. Estimar la duración con `--dry-run`.
-4. Ejecutar `ejecutar_barridos.py --experimento x3 --backend serial,openmp,mpi_estatico,mpi_dinamico,hibrido --recursos 8 --cargas 1e6,1e7,1e8,1e9`.
-5. Si la corrida serial con 10⁹ no cabe, excluirla y declarar la excepción en las notas del CSV y en el informe.
+4. Ejecutar `ejecutar_barridos.py --experimento x3 --backend serial,openmp,mpi_estatico,mpi_dinamico,hibrido --recursos 8 --cargas 1e6,1e7,1e8`.
+5. El punto 10⁹ se descartó (09/12): con los 4 backends paralelos, calentamiento y 5 repeticiones sumaba ≈ 2,5 h más; queda declarado en el log y en el informe.
 6. Comprobar `equivalente = 1`.
 7. Versionar CSV y log con el commit del binario.
 
 - **Qué entregar:** `scripts/bench/ejecutar_barridos.py`; `results/bench/x3.csv`; `results/bench/x3.log`. Formato: CSV X3 con N, backend, recursos, cinco tiempos, k, equivalencia, hardware y commit; log de la corrida.
 - **Entradas y dependencias:** T1 de T59; ejecutor de barridos T26; backends validados (V1); PC de referencia (`docs/guia-reproduccion.md#pc-de-referencia`) con turno coordinado.
 - **Evidencia:** `results/bench/x3.csv` y `x3.log` con commit del binario, hardware, host en reposo, cinco tiempos por punto, `equivalente = 1` y cada excepción declarada.
-- **Criterio de aceptación:** `results/bench/x3.csv` con N = 10⁶, 10⁷, 10⁸ y 10⁹ y 8 recursos por backend, calentamiento y cinco tiempos por punto, host en reposo y binario actual; toda exclusión (p. ej. serial con 10⁹) declarada en las notas del CSV y en el informe; log versionado.
+- **Criterio de aceptación:** `results/bench/x3.csv` con N = 10⁶, 10⁷ y 10⁸ y 8 recursos por backend, calentamiento y cinco tiempos por punto, host en reposo y binario actual; la decisión de no medir 10⁹ declarada en el log y en el informe; log versionado.
 - **Revisor:** Lita (R4)
 - **Fecha límite:** 01/12 (martes 23:59 de S15)
 
