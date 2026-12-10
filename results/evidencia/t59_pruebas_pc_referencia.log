@@ -1,0 +1,74 @@
+Internal ctest changing into directory: /work/build/docker
+Test project /work/build/docker
+      Start  1: smoke
+ 1/28 Test  #1: smoke ............................   Passed    0.02 sec
+      Start  2: v6_generador
+ 2/28 Test  #2: v6_generador .....................   Passed    1.14 sec
+      Start  3: v6_observado
+ 3/28 Test  #3: v6_observado .....................   Passed   25.34 sec
+      Start  4: v1_equivalencia_openmp
+ 4/28 Test  #4: v1_equivalencia_openmp ...........   Passed    0.55 sec
+      Start  5: progreso_sala_control
+ 5/28 Test  #5: progreso_sala_control ............   Passed    2.36 sec
+      Start  6: v7_analitico
+ 6/28 Test  #6: v7_analitico .....................   Passed    0.74 sec
+      Start  7: pp_mpi_estatico_np1
+ 7/28 Test  #7: pp_mpi_estatico_np1 ..............   Passed    1.29 sec
+      Start  8: pp_mpi_estatico_np2
+ 8/28 Test  #8: pp_mpi_estatico_np2 ..............   Passed    0.28 sec
+      Start  9: pp_mpi_estatico_np4
+ 9/28 Test  #9: pp_mpi_estatico_np4 ..............   Passed    0.30 sec
+      Start 10: pp_mpi_estatico_np8
+10/28 Test #10: pp_mpi_estatico_np8 ..............   Passed    0.33 sec
+      Start 11: pp_mpi_estatico_np16
+11/28 Test #11: pp_mpi_estatico_np16 .............   Passed    0.48 sec
+      Start 12: pp_mpi_dinamico_np1
+12/28 Test #12: pp_mpi_dinamico_np1 ..............   Passed    1.28 sec
+      Start 13: pp_mpi_dinamico_np2
+13/28 Test #13: pp_mpi_dinamico_np2 ..............   Passed    0.29 sec
+      Start 14: pp_mpi_dinamico_np4
+14/28 Test #14: pp_mpi_dinamico_np4 ..............   Passed    0.29 sec
+      Start 15: pp_mpi_dinamico_np8
+15/28 Test #15: pp_mpi_dinamico_np8 ..............   Passed    0.33 sec
+      Start 16: pp_mpi_dinamico_np16
+16/28 Test #16: pp_mpi_dinamico_np16 .............   Passed    0.48 sec
+      Start 17: pp_hibrido_1x2
+17/28 Test #17: pp_hibrido_1x2 ...................   Passed    1.29 sec
+      Start 18: pp_hibrido_2x2
+18/28 Test #18: pp_hibrido_2x2 ...................   Passed    0.33 sec
+      Start 19: pp_hibrido_2x4
+19/28 Test #19: pp_hibrido_2x4 ...................   Passed    0.32 sec
+      Start 20: pp_hibrido_4x2
+20/28 Test #20: pp_hibrido_4x2 ...................   Passed    0.51 sec
+      Start 21: pp_hibrido_4x4
+21/28 Test #21: pp_hibrido_4x4 ...................   Passed    0.53 sec
+      Start 22: pp_hibrido_8x2
+22/28 Test #22: pp_hibrido_8x2 ...................   Passed    0.83 sec
+      Start 23: ext3_cpu_np1_h2
+23/28 Test #23: ext3_cpu_np1_h2 ..................   Passed    1.29 sec
+      Start 24: ext3_cpu_np2_h2
+24/28 Test #24: ext3_cpu_np2_h2 ..................   Passed    0.29 sec
+      Start 25: ext3_cpu_np3_h2_kappa
+25/28 Test #25: ext3_cpu_np3_h2_kappa ............   Passed    0.31 sec
+      Start 26: ext3_cpu_np4_h3_dynamic
+26/28 Test #26: ext3_cpu_np4_h3_dynamic ..........   Passed    0.31 sec
+      Start 27: ext3_cpu_np4_lote_grande
+27/28 Test #27: ext3_cpu_np4_lote_grande .........   Passed    0.53 sec
+      Start 28: ext3_integracion
+28/28 Test #28: ext3_integracion .................   Passed    5.52 sec
+
+100% tests passed, 0 tests failed out of 28
+
+Label Time Summary:
+ext3            =   8.24 sec*proc (6 tests)
+v6              =   1.14 sec*proc (1 test)
+v6_observado    =  25.34 sec*proc (1 test)
+
+Total Test time (real) =  47.78 sec
+ssssssss................................................................ [ 27%]
+........................................ssssssssssssssssssssssssssssssss [ 54%]
+ssssssss................................................................ [ 82%]
+...............................................                          [100%]
+215 passed, 48 skipped in 12.57s
+....................................................sss............ss    [100%]
+64 passed, 5 skipped in 14.81s
