@@ -1,0 +1,12 @@
+# T59 fecha=2026-12-09T18:37:59-05:00 commit=a0fb84542878 imagen=pp-g8@d3477410d919 host=LN060763
+# comando: python3 scripts/bench/medir_secuencial.py --build-dir build/docker --n 20000000 --repeticiones 5
+Model name:                              Intel(R) Core(TM) Ultra 9 275HX
+               total        used        free      shared  buff/cache   available
+Mem:              23           1          21           0           0          22
+repetición 1: 47.1672 s  k=2122915
+repetición 2: 47.3216 s  k=2122915
+repetición 3: 47.1351 s  k=2122915
+repetición 4: 46.9671 s  k=2122915
+repetición 5: 46.9876 s  k=2122915
+T1 = 47.1157 s (sd 0.1448 s), 2.356 µs/temporada, k=2122915 idéntico en 6 corridas
+escrito /work/results/bench/secuencial_t1.csv

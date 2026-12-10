@@ -1,0 +1,957 @@
+2026-12-09T19:52:51-05:00 # DECISIÓN T61: X3 hasta N=1e8 (sin 1e9): el punto 1e9 sumaría ~2,5 h con los 4 backends paralelos y no cabe en el turno.
+2026-12-10T00:52:51 inicio scripts/bench/ejecutar_barridos.py --experimento x3 --backend serial,openmp,mpi_estatico,mpi_dinamico,hibrido --build-dir build/docker --recursos 8 --cargas 1e6,1e7,1e8 | commit=a0fb84542878 cpu=Intel(R) Core(TM) Ultra 9 275HX nucleos=24 gpu=- red=eth0=172.17.0.2/16
+2026-12-10T00:52:51 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp5l7qne93/r.csv
+2026-12-10T00:52:54 
+2026-12-10T00:52:54 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpyqtr89xu/r.csv
+2026-12-10T00:52:56 
+2026-12-10T00:52:56 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmphy3cv17i/r.csv
+2026-12-10T00:52:58 
+2026-12-10T00:52:58 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp7qzf9jfs/r.csv
+2026-12-10T00:53:01 
+2026-12-10T00:53:01 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp1e57_l1i/r.csv
+2026-12-10T00:53:03 
+2026-12-10T00:53:03 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmph6po2mte/r.csv
+2026-12-10T00:53:05 
+2026-12-10T00:53:05 serial       n=1000000      1x1  media=2.3325s sd=0.0068s k=106165 equivalencia=ok ref=serial
+2026-12-10T00:53:05 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp7bj4rx6n/r.csv
+2026-12-10T00:53:29 
+2026-12-10T00:53:29 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpr2dvlanq/r.csv
+2026-12-10T00:53:53 
+2026-12-10T00:53:53 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpyk_yigm5/r.csv
+2026-12-10T00:54:16 
+2026-12-10T00:54:16 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpat9bpq7p/r.csv
+2026-12-10T00:54:40 
+2026-12-10T00:54:40 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpixsleg1m/r.csv
+2026-12-10T00:55:03 
+2026-12-10T00:55:03 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpapi7qfhw/r.csv
+2026-12-10T00:55:27 
+2026-12-10T00:55:27 serial       n=10000000     1x1  media=23.5650s sd=0.0877s k=1060442 equivalencia=ok ref=serial
+2026-12-10T00:55:27 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpfo0ijbth/r.csv
+2026-12-10T00:59:21 
+2026-12-10T00:59:21 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp661vpag_/r.csv
+2026-12-10T01:03:16 
+2026-12-10T01:03:16 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmppgdtv54u/r.csv
+2026-12-10T01:07:09 
+2026-12-10T01:07:09 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp9bwffhf6/r.csv
+2026-12-10T01:11:01 
+2026-12-10T01:11:01 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpnppyaob2/r.csv
+2026-12-10T01:15:37 
+2026-12-10T01:15:37 $ /work/build/docker/src/backends/serial/pp_serial --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpwivbola4/r.csv
+2026-12-10T01:18:49 
+2026-12-10T01:18:49 serial       n=100000000    1x1  media=233.6180s sd=1.1430s k=10612438 equivalencia=ok ref=serial
+2026-12-10T01:18:49 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpt7utf5zo/r.csv
+2026-12-10T01:18:50 
+2026-12-10T01:18:50 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmptsyv4z2i/r.csv
+2026-12-10T01:18:50 
+2026-12-10T01:18:50 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpg_dj63dv/r.csv
+2026-12-10T01:18:50 
+2026-12-10T01:18:50 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpn39de380/r.csv
+2026-12-10T01:18:51 
+2026-12-10T01:18:51 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpqysipte0/r.csv
+2026-12-10T01:18:51 
+2026-12-10T01:18:51 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmppsp0bfnk/r.csv
+2026-12-10T01:18:51 
+2026-12-10T01:18:51 openmp       n=1000000      1x8  media=0.3069s sd=0.0020s k=106165 equivalencia=ok ref=serial
+2026-12-10T01:18:51 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmp9tni0wx7/r.csv
+2026-12-10T01:18:54 
+2026-12-10T01:18:54 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpui1ibw7f/r.csv
+2026-12-10T01:18:57 
+2026-12-10T01:18:57 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpqjsi4j1d/r.csv
+2026-12-10T01:19:00 
+2026-12-10T01:19:00 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpdssgwxwi/r.csv
+2026-12-10T01:19:04 
+2026-12-10T01:19:04 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpm_9b881s/r.csv
+2026-12-10T01:19:07 
+2026-12-10T01:19:07 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmp5hvufojm/r.csv
+2026-12-10T01:19:10 
+2026-12-10T01:19:10 openmp       n=10000000     1x8  media=3.0473s sd=0.0261s k=1060442 equivalencia=ok ref=serial
+2026-12-10T01:19:10 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmp01raw9li/r.csv
+2026-12-10T01:19:41 
+2026-12-10T01:19:41 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpxb11h25u/r.csv
+2026-12-10T01:20:14 
+2026-12-10T01:20:14 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmplii263tp/r.csv
+2026-12-10T01:20:48 
+2026-12-10T01:20:48 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmpgus6m1k7/r.csv
+2026-12-10T01:21:22 
+2026-12-10T01:21:22 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmp_qnfrg7p/r.csv
+2026-12-10T01:21:57 
+2026-12-10T01:21:57 $ /work/build/docker/src/backends/openmp/pp_openmp --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 8 --schedule static --salida /tmp/tmph0mbcutu/r.csv
+2026-12-10T01:22:32 
+2026-12-10T01:22:32 openmp       n=100000000    1x8  media=34.2441s sd=0.5964s k=10612438 equivalencia=ok ref=serial
+2026-12-10T01:22:32 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpcco5wu_q/r.csv
+2026-12-10T01:22:33 [verif] backend=mpi_estatico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=125000 n_local=125000 nodo=aff95bae122e t_computo=0.301010 t_esquema=0.301011 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=125000 fin=250000 n_local=125000 nodo=aff95bae122e t_computo=0.297650 t_esquema=0.297652 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=250000 fin=375000 n_local=125000 nodo=aff95bae122e t_computo=0.300267 t_esquema=0.300269 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=375000 fin=500000 n_local=125000 nodo=aff95bae122e t_computo=0.298863 t_esquema=0.298865 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=500000 fin=625000 n_local=125000 nodo=aff95bae122e t_computo=0.300133 t_esquema=0.300134 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=625000 fin=750000 n_local=125000 nodo=aff95bae122e t_computo=0.297555 t_esquema=0.297556 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=750000 fin=875000 n_local=125000 nodo=aff95bae122e t_computo=0.295944 t_esquema=0.295947 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=875000 fin=1000000 n_local=125000 nodo=aff95bae122e t_computo=0.298096 t_esquema=0.298098 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.30107
+
+2026-12-10T01:22:33 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpw2qjqx0b/r.csv
+2026-12-10T01:22:33 [verif] backend=mpi_estatico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=125000 n_local=125000 nodo=aff95bae122e t_computo=0.328780 t_esquema=0.328782 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=125000 fin=250000 n_local=125000 nodo=aff95bae122e t_computo=0.326816 t_esquema=0.326818 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=250000 fin=375000 n_local=125000 nodo=aff95bae122e t_computo=0.329231 t_esquema=0.329232 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=375000 fin=500000 n_local=125000 nodo=aff95bae122e t_computo=0.324569 t_esquema=0.324571 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=500000 fin=625000 n_local=125000 nodo=aff95bae122e t_computo=0.326207 t_esquema=0.326209 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=625000 fin=750000 n_local=125000 nodo=aff95bae122e t_computo=0.327557 t_esquema=0.327558 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=750000 fin=875000 n_local=125000 nodo=aff95bae122e t_computo=0.333223 t_esquema=0.333225 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=875000 fin=1000000 n_local=125000 nodo=aff95bae122e t_computo=0.324863 t_esquema=0.324864 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.333288
+
+2026-12-10T01:22:33 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpyif3nx_2/r.csv
+2026-12-10T01:22:34 [verif] backend=mpi_estatico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=125000 n_local=125000 nodo=aff95bae122e t_computo=0.323488 t_esquema=0.323489 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=125000 fin=250000 n_local=125000 nodo=aff95bae122e t_computo=0.319918 t_esquema=0.319920 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=250000 fin=375000 n_local=125000 nodo=aff95bae122e t_computo=0.325354 t_esquema=0.325356 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=375000 fin=500000 n_local=125000 nodo=aff95bae122e t_computo=0.330476 t_esquema=0.330478 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=500000 fin=625000 n_local=125000 nodo=aff95bae122e t_computo=0.322850 t_esquema=0.322851 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=625000 fin=750000 n_local=125000 nodo=aff95bae122e t_computo=0.324449 t_esquema=0.324451 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=750000 fin=875000 n_local=125000 nodo=aff95bae122e t_computo=0.326488 t_esquema=0.326490 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=875000 fin=1000000 n_local=125000 nodo=aff95bae122e t_computo=0.321436 t_esquema=0.321438 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.331734
+
+2026-12-10T01:22:34 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpfbtaxbts/r.csv
+2026-12-10T01:22:35 [verif] backend=mpi_estatico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=125000 n_local=125000 nodo=aff95bae122e t_computo=0.314431 t_esquema=0.314433 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=125000 fin=250000 n_local=125000 nodo=aff95bae122e t_computo=0.316495 t_esquema=0.316497 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=250000 fin=375000 n_local=125000 nodo=aff95bae122e t_computo=0.318547 t_esquema=0.318549 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=375000 fin=500000 n_local=125000 nodo=aff95bae122e t_computo=0.323258 t_esquema=0.323260 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=500000 fin=625000 n_local=125000 nodo=aff95bae122e t_computo=0.316854 t_esquema=0.316856 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=625000 fin=750000 n_local=125000 nodo=aff95bae122e t_computo=0.321814 t_esquema=0.321816 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=750000 fin=875000 n_local=125000 nodo=aff95bae122e t_computo=0.322984 t_esquema=0.322985 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=875000 fin=1000000 n_local=125000 nodo=aff95bae122e t_computo=0.313766 t_esquema=0.313769 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.323339
+
+2026-12-10T01:22:35 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpulv0w599/r.csv
+2026-12-10T01:22:36 [verif] backend=mpi_estatico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=125000 n_local=125000 nodo=aff95bae122e t_computo=0.310455 t_esquema=0.310456 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=125000 fin=250000 n_local=125000 nodo=aff95bae122e t_computo=0.311419 t_esquema=0.311420 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=250000 fin=375000 n_local=125000 nodo=aff95bae122e t_computo=0.316755 t_esquema=0.316756 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=375000 fin=500000 n_local=125000 nodo=aff95bae122e t_computo=0.309608 t_esquema=0.309610 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=500000 fin=625000 n_local=125000 nodo=aff95bae122e t_computo=0.307723 t_esquema=0.307725 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=625000 fin=750000 n_local=125000 nodo=aff95bae122e t_computo=0.310363 t_esquema=0.310364 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=750000 fin=875000 n_local=125000 nodo=aff95bae122e t_computo=0.310259 t_esquema=0.310260 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=875000 fin=1000000 n_local=125000 nodo=aff95bae122e t_computo=0.314150 t_esquema=0.314153 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.316844
+
+2026-12-10T01:22:36 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpvbu0q0l9/r.csv
+2026-12-10T01:22:36 [verif] backend=mpi_estatico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=125000 n_local=125000 nodo=aff95bae122e t_computo=0.300476 t_esquema=0.300478 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=125000 fin=250000 n_local=125000 nodo=aff95bae122e t_computo=0.302294 t_esquema=0.302295 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=250000 fin=375000 n_local=125000 nodo=aff95bae122e t_computo=0.304151 t_esquema=0.304152 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=375000 fin=500000 n_local=125000 nodo=aff95bae122e t_computo=0.296755 t_esquema=0.296758 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=500000 fin=625000 n_local=125000 nodo=aff95bae122e t_computo=0.299375 t_esquema=0.299376 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=625000 fin=750000 n_local=125000 nodo=aff95bae122e t_computo=0.302238 t_esquema=0.302239 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=750000 fin=875000 n_local=125000 nodo=aff95bae122e t_computo=0.301882 t_esquema=0.301884 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=875000 fin=1000000 n_local=125000 nodo=aff95bae122e t_computo=0.304230 t_esquema=0.304232 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.304303
+
+2026-12-10T01:22:36 mpi_estatico n=1000000      8x1  media=0.3219s sd=0.0119s k=106165 equivalencia=ok ref=serial
+2026-12-10T01:22:36 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp3fnsvbrm/r.csv
+2026-12-10T01:22:40 [verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=aff95bae122e t_computo=3.177076 t_esquema=3.177078 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=aff95bae122e t_computo=3.168383 t_esquema=3.168384 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=aff95bae122e t_computo=3.155017 t_esquema=3.155019 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=aff95bae122e t_computo=3.173975 t_esquema=3.173977 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=aff95bae122e t_computo=3.166223 t_esquema=3.166224 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=aff95bae122e t_computo=3.152801 t_esquema=3.152803 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=aff95bae122e t_computo=3.155917 t_esquema=3.155918 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=aff95bae122e t_computo=3.162970 t_esquema=3.162972 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.17715
+
+2026-12-10T01:22:40 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpf247bfs9/r.csv
+2026-12-10T01:22:44 [verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=aff95bae122e t_computo=3.685321 t_esquema=3.685323 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=aff95bae122e t_computo=3.485468 t_esquema=3.485470 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=aff95bae122e t_computo=3.505674 t_esquema=3.505676 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=aff95bae122e t_computo=3.480042 t_esquema=3.480043 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=aff95bae122e t_computo=3.478993 t_esquema=3.478995 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=aff95bae122e t_computo=3.468339 t_esquema=3.468341 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=aff95bae122e t_computo=3.478778 t_esquema=3.478779 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=aff95bae122e t_computo=3.492324 t_esquema=3.492326 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.68543
+
+2026-12-10T01:22:44 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpb6byx_sa/r.csv
+2026-12-10T01:22:48 [verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=aff95bae122e t_computo=3.331393 t_esquema=3.331394 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=aff95bae122e t_computo=3.312477 t_esquema=3.312478 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=aff95bae122e t_computo=3.309208 t_esquema=3.309209 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=aff95bae122e t_computo=3.288017 t_esquema=3.288018 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=aff95bae122e t_computo=3.318603 t_esquema=3.318605 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=aff95bae122e t_computo=3.295940 t_esquema=3.295941 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=aff95bae122e t_computo=3.334084 t_esquema=3.334086 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=aff95bae122e t_computo=3.308836 t_esquema=3.308837 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.33417
+
+2026-12-10T01:22:48 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp0nx5a_e_/r.csv
+2026-12-10T01:22:51 [verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=aff95bae122e t_computo=3.372716 t_esquema=3.372717 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=aff95bae122e t_computo=3.367400 t_esquema=3.367402 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=aff95bae122e t_computo=3.356805 t_esquema=3.356807 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=aff95bae122e t_computo=3.362273 t_esquema=3.362274 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=aff95bae122e t_computo=3.352619 t_esquema=3.352620 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=aff95bae122e t_computo=3.364145 t_esquema=3.364146 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=aff95bae122e t_computo=3.335001 t_esquema=3.335003 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=aff95bae122e t_computo=3.353738 t_esquema=3.353739 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.37277
+
+2026-12-10T01:22:51 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpgm819qgz/r.csv
+2026-12-10T01:22:55 [verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=aff95bae122e t_computo=3.354814 t_esquema=3.354816 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=aff95bae122e t_computo=3.337884 t_esquema=3.337886 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=aff95bae122e t_computo=3.339614 t_esquema=3.339615 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=aff95bae122e t_computo=3.357029 t_esquema=3.357030 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=aff95bae122e t_computo=3.354090 t_esquema=3.354091 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=aff95bae122e t_computo=3.341432 t_esquema=3.341433 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=aff95bae122e t_computo=3.349528 t_esquema=3.349529 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=aff95bae122e t_computo=3.356447 t_esquema=3.356448 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.3571
+
+2026-12-10T01:22:55 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp4mhsbwzo/r.csv
+2026-12-10T01:22:59 [verif] backend=mpi_estatico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=1250000 n_local=1250000 nodo=aff95bae122e t_computo=3.249325 t_esquema=3.249327 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=1250000 fin=2500000 n_local=1250000 nodo=aff95bae122e t_computo=3.265710 t_esquema=3.265712 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=2500000 fin=3750000 n_local=1250000 nodo=aff95bae122e t_computo=3.266589 t_esquema=3.266591 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=3750000 fin=5000000 n_local=1250000 nodo=aff95bae122e t_computo=3.272352 t_esquema=3.272354 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=5000000 fin=6250000 n_local=1250000 nodo=aff95bae122e t_computo=3.243206 t_esquema=3.243209 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=6250000 fin=7500000 n_local=1250000 nodo=aff95bae122e t_computo=3.255380 t_esquema=3.255382 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=7500000 fin=8750000 n_local=1250000 nodo=aff95bae122e t_computo=3.256629 t_esquema=3.256631 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=8750000 fin=10000000 n_local=1250000 nodo=aff95bae122e t_computo=3.248528 t_esquema=3.248530 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.27246
+
+2026-12-10T01:22:59 mpi_estatico n=10000000     8x1  media=3.4044s sd=0.1617s k=1060442 equivalencia=ok ref=serial
+2026-12-10T01:22:59 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpng69qnhu/r.csv
+2026-12-10T01:23:33 [verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=aff95bae122e t_computo=34.079801 t_esquema=34.079802 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=aff95bae122e t_computo=34.148364 t_esquema=34.148366 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=aff95bae122e t_computo=34.045185 t_esquema=34.045186 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=aff95bae122e t_computo=34.034387 t_esquema=34.034388 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=aff95bae122e t_computo=34.131026 t_esquema=34.131028 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=aff95bae122e t_computo=34.180043 t_esquema=34.180045 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=aff95bae122e t_computo=33.960800 t_esquema=33.960802 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=aff95bae122e t_computo=34.078883 t_esquema=34.078884 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=34.1802
+
+2026-12-10T01:23:33 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmppyt8he8u/r.csv
+2026-12-10T01:24:07 [verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=aff95bae122e t_computo=33.707096 t_esquema=33.707098 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=aff95bae122e t_computo=33.745802 t_esquema=33.745804 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=aff95bae122e t_computo=33.622012 t_esquema=33.622015 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=aff95bae122e t_computo=33.753722 t_esquema=33.753723 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=aff95bae122e t_computo=33.744883 t_esquema=33.744884 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=aff95bae122e t_computo=33.684760 t_esquema=33.684763 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=aff95bae122e t_computo=33.675208 t_esquema=33.675210 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=aff95bae122e t_computo=33.754304 t_esquema=33.754306 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.7544
+
+2026-12-10T01:24:07 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp09c6lzd3/r.csv
+2026-12-10T01:24:42 [verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=aff95bae122e t_computo=33.747989 t_esquema=33.747992 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=aff95bae122e t_computo=33.828226 t_esquema=33.828228 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=aff95bae122e t_computo=33.859124 t_esquema=33.859126 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=aff95bae122e t_computo=33.857092 t_esquema=33.857093 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=aff95bae122e t_computo=33.769934 t_esquema=33.769936 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=aff95bae122e t_computo=33.862904 t_esquema=33.862906 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=aff95bae122e t_computo=33.833469 t_esquema=33.833471 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=aff95bae122e t_computo=33.820019 t_esquema=33.820021 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.863
+
+2026-12-10T01:24:42 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmptoehcqcg/r.csv
+2026-12-10T01:25:16 [verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=aff95bae122e t_computo=34.286794 t_esquema=34.286796 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=aff95bae122e t_computo=34.274540 t_esquema=34.274541 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=aff95bae122e t_computo=34.302295 t_esquema=34.302297 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=aff95bae122e t_computo=34.314016 t_esquema=34.314017 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=aff95bae122e t_computo=34.249096 t_esquema=34.249098 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=aff95bae122e t_computo=34.327050 t_esquema=34.327053 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=aff95bae122e t_computo=34.344113 t_esquema=34.344115 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=aff95bae122e t_computo=34.304844 t_esquema=34.304845 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=34.3442
+
+2026-12-10T01:25:16 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp7c3t26xh/r.csv
+2026-12-10T01:25:50 [verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=aff95bae122e t_computo=33.595065 t_esquema=33.595067 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=aff95bae122e t_computo=33.573339 t_esquema=33.573342 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=aff95bae122e t_computo=33.632877 t_esquema=33.632879 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=aff95bae122e t_computo=33.616801 t_esquema=33.616802 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=aff95bae122e t_computo=33.664817 t_esquema=33.664819 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=aff95bae122e t_computo=33.661481 t_esquema=33.661483 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=aff95bae122e t_computo=33.634865 t_esquema=33.634867 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=aff95bae122e t_computo=33.574737 t_esquema=33.574739 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.6649
+
+2026-12-10T01:25:50 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_estatico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpuf1ep892/r.csv
+2026-12-10T01:26:25 [verif] backend=mpi_estatico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 inicio=0 fin=12500000 n_local=12500000 nodo=aff95bae122e t_computo=33.661453 t_esquema=33.661455 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=12500000 fin=25000000 n_local=12500000 nodo=aff95bae122e t_computo=33.771693 t_esquema=33.771694 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=25000000 fin=37500000 n_local=12500000 nodo=aff95bae122e t_computo=33.701774 t_esquema=33.701776 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=37500000 fin=50000000 n_local=12500000 nodo=aff95bae122e t_computo=33.715202 t_esquema=33.715203 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=4 inicio=50000000 fin=62500000 n_local=12500000 nodo=aff95bae122e t_computo=33.826111 t_esquema=33.826113 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=5 inicio=62500000 fin=75000000 n_local=12500000 nodo=aff95bae122e t_computo=33.789586 t_esquema=33.789588 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=6 inicio=75000000 fin=87500000 n_local=12500000 nodo=aff95bae122e t_computo=33.618415 t_esquema=33.618417 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=7 inicio=87500000 fin=100000000 n_local=12500000 nodo=aff95bae122e t_computo=33.825070 t_esquema=33.825072 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.8262
+
+2026-12-10T01:26:25 mpi_estatico n=100000000    8x1  media=33.8905s sd=0.2646s k=10612438 equivalencia=ok ref=serial
+2026-12-10T01:26:25 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp29c8m5th/r.csv
+2026-12-10T01:26:25 [verif] backend=mpi_dinamico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=16 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=0.444708 msg_env=23 msg_rec=23 bytes_env=368 bytes_rec=184
+[verif] rango=1 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298564 t_esquema=0.298847 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=2 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298830 t_esquema=0.299102 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=3 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.299827 t_esquema=0.300083 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=4 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.443624 t_esquema=0.443915 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=5 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.299130 t_esquema=0.299397 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=6 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298944 t_esquema=0.299274 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=7 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.444365 t_esquema=0.444685 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] comunicacion msg_esquema=46 bytes_esquema=552 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.444833
+
+2026-12-10T01:26:25 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp6e5ahr6e/r.csv
+2026-12-10T01:26:26 [verif] backend=mpi_dinamico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=16 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=0.443682 msg_env=23 msg_rec=23 bytes_env=368 bytes_rec=184
+[verif] rango=1 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.299089 t_esquema=0.299333 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=2 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.295784 t_esquema=0.295997 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=3 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.443424 t_esquema=0.443700 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=4 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.440100 t_esquema=0.440377 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=5 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298642 t_esquema=0.298860 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=6 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298321 t_esquema=0.298532 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=7 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.296982 t_esquema=0.297209 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] comunicacion msg_esquema=46 bytes_esquema=552 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.443785
+
+2026-12-10T01:26:26 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpxfi8vl2i/r.csv
+2026-12-10T01:26:27 [verif] backend=mpi_dinamico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=16 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=0.444905 msg_env=23 msg_rec=23 bytes_env=368 bytes_rec=184
+[verif] rango=1 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.444594 t_esquema=0.444922 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=2 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.295996 t_esquema=0.296281 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=3 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.295803 t_esquema=0.296098 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=4 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.296323 t_esquema=0.296619 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=5 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.297754 t_esquema=0.298052 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=6 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.440195 t_esquema=0.440541 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=7 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.300188 t_esquema=0.300480 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] comunicacion msg_esquema=46 bytes_esquema=552 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.444978
+
+2026-12-10T01:26:27 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpp2_usks4/r.csv
+2026-12-10T01:26:28 [verif] backend=mpi_dinamico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=16 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=0.468324 msg_env=23 msg_rec=23 bytes_env=368 bytes_rec=184
+[verif] rango=1 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.468051 t_esquema=0.468341 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=2 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.299221 t_esquema=0.299448 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=3 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.300901 t_esquema=0.301129 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=4 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.464576 t_esquema=0.464838 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=5 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.300856 t_esquema=0.301083 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=6 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.299798 t_esquema=0.300025 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=7 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.300958 t_esquema=0.301176 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] comunicacion msg_esquema=46 bytes_esquema=552 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.468397
+
+2026-12-10T01:26:28 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp4sp0jag5/r.csv
+2026-12-10T01:26:29 [verif] backend=mpi_dinamico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=16 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=0.464529 msg_env=23 msg_rec=23 bytes_env=368 bytes_rec=184
+[verif] rango=1 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.464205 t_esquema=0.464538 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=2 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.325174 t_esquema=0.325509 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=3 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.323385 t_esquema=0.323699 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=4 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.319324 t_esquema=0.319628 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=5 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.320931 t_esquema=0.321240 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=6 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.319123 t_esquema=0.319430 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=7 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.461323 t_esquema=0.461693 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] comunicacion msg_esquema=46 bytes_esquema=552 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.464606
+
+2026-12-10T01:26:29 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp7u5xdols/r.csv
+2026-12-10T01:26:29 [verif] backend=mpi_dinamico procesos=8 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=16 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=0.440123 msg_env=23 msg_rec=23 bytes_env=368 bytes_rec=184
+[verif] rango=1 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.300126 t_esquema=0.300372 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=2 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298816 t_esquema=0.299045 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=3 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.298700 t_esquema=0.298958 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=4 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.301159 t_esquema=0.301405 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=5 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.439650 t_esquema=0.439929 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] rango=6 bloques=2 n_local=125000 nodo=aff95bae122e t_computo=0.301996 t_esquema=0.302227 msg_env=3 msg_rec=3 bytes_env=24 bytes_rec=48
+[verif] rango=7 bloques=3 n_local=187500 nodo=aff95bae122e t_computo=0.439875 t_esquema=0.440118 msg_env=4 msg_rec=4 bytes_env=32 bytes_rec=64
+[verif] comunicacion msg_esquema=46 bytes_esquema=552 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.440225
+
+2026-12-10T01:26:29 mpi_dinamico n=1000000      8x1  media=0.4524s sd=0.0131s k=106165 equivalencia=ok ref=serial
+2026-12-10T01:26:29 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpk0xm6ny5/r.csv
+2026-12-10T01:26:34 [verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=3.699108 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.671174 t_esquema=3.671705 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=2 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.691773 t_esquema=3.692281 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=3 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.698651 t_esquema=3.699122 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.675395 t_esquema=3.675993 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.677606 t_esquema=3.678248 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=6 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.664384 t_esquema=3.665072 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=22 n_local=1375000 nodo=aff95bae122e t_computo=3.534292 t_esquema=3.534831 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.69921
+
+2026-12-10T01:26:34 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmp7nrnyz4j/r.csv
+2026-12-10T01:26:38 [verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=3.804867 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=22 n_local=1375000 nodo=aff95bae122e t_computo=3.639880 t_esquema=3.640421 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.787001 t_esquema=3.787632 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=3 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.797676 t_esquema=3.798284 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.785448 t_esquema=3.786223 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.804314 t_esquema=3.804863 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=6 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.793751 t_esquema=3.794267 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.769577 t_esquema=3.770316 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.80493
+
+2026-12-10T01:26:38 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpqr5ci2je/r.csv
+2026-12-10T01:26:42 [verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=3.873114 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=22 n_local=1375000 nodo=aff95bae122e t_computo=3.704612 t_esquema=3.705142 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.831125 t_esquema=3.831817 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=3 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.842176 t_esquema=3.842712 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.864255 t_esquema=3.864851 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.872619 t_esquema=3.873110 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=6 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.864289 t_esquema=3.864858 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.860519 t_esquema=3.861085 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.87317
+
+2026-12-10T01:26:42 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpdlryxujg/r.csv
+2026-12-10T01:26:46 [verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=4.022532 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=22 n_local=1375000 nodo=aff95bae122e t_computo=3.855441 t_esquema=3.856025 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=2 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=4.017166 t_esquema=4.017893 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=3 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=4.012602 t_esquema=4.013445 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=4.013729 t_esquema=4.014363 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=4.012913 t_esquema=4.013501 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=6 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=4.021893 t_esquema=4.022531 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=4.019455 t_esquema=4.020117 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=4.02259
+
+2026-12-10T01:26:46 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpr2ehgu_y/r.csv
+2026-12-10T01:26:51 [verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=3.767760 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.750954 t_esquema=3.751873 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=2 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.767117 t_esquema=3.767792 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=3 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.755922 t_esquema=3.756700 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.762037 t_esquema=3.762681 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=22 n_local=1375000 nodo=aff95bae122e t_computo=3.624292 t_esquema=3.624950 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=6 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.763052 t_esquema=3.763741 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.765165 t_esquema=3.765786 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.76784
+
+2026-12-10T01:26:51 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpcuh8u0gf/r.csv
+2026-12-10T01:26:55 [verif] backend=mpi_dinamico procesos=8 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=160 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=3.793549 msg_env=167 msg_rec=167 bytes_env=2672 bytes_rec=1336
+[verif] rango=1 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.792933 t_esquema=3.793571 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=2 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.769046 t_esquema=3.769797 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=3 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.792199 t_esquema=3.792796 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=4 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.772506 t_esquema=3.773118 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=5 bloques=22 n_local=1375000 nodo=aff95bae122e t_computo=3.627798 t_esquema=3.628410 msg_env=23 msg_rec=23 bytes_env=184 bytes_rec=368
+[verif] rango=6 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.769883 t_esquema=3.770521 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] rango=7 bloques=23 n_local=1437500 nodo=aff95bae122e t_computo=3.782902 t_esquema=3.783520 msg_env=24 msg_rec=24 bytes_env=192 bytes_rec=384
+[verif] comunicacion msg_esquema=334 bytes_esquema=4008 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.79361
+
+2026-12-10T01:26:55 mpi_dinamico n=10000000     8x1  media=3.8524s sd=0.1028s k=1060442 equivalencia=ok ref=serial
+2026-12-10T01:26:55 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpmak5oj7d/r.csv
+2026-12-10T01:27:34 [verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=38.836310 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.803656 t_esquema=38.808296 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=2 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.705088 t_esquema=38.709390 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=3 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.832560 t_esquema=38.836317 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=4 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.681065 t_esquema=38.685002 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=5 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.685457 t_esquema=38.688948 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=6 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.695190 t_esquema=38.699855 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=7 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.741536 t_esquema=38.745247 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=38.8364
+
+2026-12-10T01:27:34 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpmg32v81i/r.csv
+2026-12-10T01:28:13 [verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=38.568721 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.417212 t_esquema=38.420781 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=2 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.540294 t_esquema=38.544826 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=3 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.563633 t_esquema=38.566910 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=4 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.564681 t_esquema=38.568721 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=5 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.500325 t_esquema=38.504650 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=6 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.426839 t_esquema=38.430600 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=7 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.423202 t_esquema=38.426504 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=38.5688
+
+2026-12-10T01:28:13 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpj1uni5uq/r.csv
+2026-12-10T01:28:52 [verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=39.030160 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=39.008940 t_esquema=39.014384 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=2 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.984777 t_esquema=38.988994 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=3 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=39.026146 t_esquema=39.030144 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=4 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.915685 t_esquema=38.919787 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=5 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=39.025800 t_esquema=39.029341 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=6 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.881245 t_esquema=38.884675 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=7 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.914987 t_esquema=38.918553 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=39.0302
+
+2026-12-10T01:28:52 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpdjicnkb8/r.csv
+2026-12-10T01:29:31 [verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=38.734275 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.705987 t_esquema=38.709497 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=2 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.725835 t_esquema=38.730016 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=3 bloques=230 n_local=14375000 nodo=aff95bae122e t_computo=38.730004 t_esquema=38.734282 msg_env=231 msg_rec=231 bytes_env=1848 bytes_rec=3696
+[verif] rango=4 bloques=230 n_local=14375000 nodo=aff95bae122e t_computo=38.714135 t_esquema=38.718372 msg_env=231 msg_rec=231 bytes_env=1848 bytes_rec=3696
+[verif] rango=5 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.691936 t_esquema=38.695801 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=6 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.723664 t_esquema=38.727190 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=7 bloques=224 n_local=14000000 nodo=aff95bae122e t_computo=38.629993 t_esquema=38.633775 msg_env=225 msg_rec=225 bytes_env=1800 bytes_rec=3600
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=38.7344
+
+2026-12-10T01:29:31 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpi547go4g/r.csv
+2026-12-10T01:30:11 [verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=38.874509 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.793239 t_esquema=38.797623 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=2 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.713249 t_esquema=38.717479 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=3 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.753962 t_esquema=38.757831 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=4 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.820669 t_esquema=38.824451 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=5 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.870098 t_esquema=38.874492 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=6 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.755326 t_esquema=38.759167 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=7 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.839287 t_esquema=38.843060 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=38.8746
+
+2026-12-10T01:30:11 $ mpirun -np 8 /work/build/docker/src/backends/mpi/pp_mpi_dinamico --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --salida /tmp/tmpct4tzpbh/r.csv
+2026-12-10T01:30:50 [verif] backend=mpi_dinamico procesos=8 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] rango=0 bloques=1600 n_local=0 nodo=aff95bae122e t_computo=0.000000 t_esquema=38.581860 msg_env=1607 msg_rec=1607 bytes_env=25712 bytes_rec=12856
+[verif] rango=1 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.493963 t_esquema=38.498074 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=2 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.532912 t_esquema=38.536765 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=3 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.578319 t_esquema=38.581851 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=4 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.515228 t_esquema=38.519253 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] rango=5 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.563243 t_esquema=38.568279 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=6 bloques=229 n_local=14312500 nodo=aff95bae122e t_computo=38.561259 t_esquema=38.565068 msg_env=230 msg_rec=230 bytes_env=1840 bytes_rec=3680
+[verif] rango=7 bloques=228 n_local=14250000 nodo=aff95bae122e t_computo=38.449889 t_esquema=38.453646 msg_env=229 msg_rec=229 bytes_env=1832 bytes_rec=3664
+[verif] comunicacion msg_esquema=3214 bytes_esquema=38568 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=38.582
+
+2026-12-10T01:30:50 mpi_dinamico n=100000000    8x1  media=38.7580s sd=0.1969s k=10612438 equivalencia=ok ref=serial
+2026-12-10T01:30:50 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmp69u6kt2n/r.csv
+2026-12-10T01:30:50 [verif] backend=hibrido procesos=2 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=500000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.328744 t_esquema=0.329093 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=500000 fin=1000000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.323823 t_esquema=0.324161 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.329172
+
+2026-12-10T01:30:50 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmptyp3s9_m/r.csv
+2026-12-10T01:30:51 [verif] backend=hibrido procesos=2 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=500000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.319942 t_esquema=0.320114 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=500000 fin=1000000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.323357 t_esquema=0.323697 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.323748
+
+2026-12-10T01:30:51 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpaxj7z09g/r.csv
+2026-12-10T01:30:52 [verif] backend=hibrido procesos=2 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=500000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.299007 t_esquema=0.299259 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=500000 fin=1000000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.311117 t_esquema=0.311339 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.31142
+
+2026-12-10T01:30:52 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpx7_keeu6/r.csv
+2026-12-10T01:30:52 [verif] backend=hibrido procesos=2 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=500000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.324446 t_esquema=0.324798 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=500000 fin=1000000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.321712 t_esquema=0.322057 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.324852
+
+2026-12-10T01:30:52 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpv5ssy6qn/r.csv
+2026-12-10T01:30:53 [verif] backend=hibrido procesos=2 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=500000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.357574 t_esquema=0.357943 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=500000 fin=1000000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.350514 t_esquema=0.350877 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.358004
+
+2026-12-10T01:30:53 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpi6_o9pmd/r.csv
+2026-12-10T01:30:54 [verif] backend=hibrido procesos=2 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=500000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.368179 t_esquema=0.368416 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=500000 fin=1000000 hilos=4 n_local=500000 nodo=aff95bae122e t_computo=0.371589 t_esquema=0.371811 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.371877
+
+2026-12-10T01:30:54 hibrido      n=1000000      2x4  media=0.3380s sd=0.0256s k=106165 equivalencia=ok ref=serial
+2026-12-10T01:30:54 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpcrgyi28p/r.csv
+2026-12-10T01:30:54 [verif] backend=hibrido procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=250000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.304521 t_esquema=0.304638 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=250000 fin=500000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.303988 t_esquema=0.304119 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=500000 fin=750000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.304261 t_esquema=0.304402 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=750000 fin=1000000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.307484 t_esquema=0.307634 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.307736
+
+2026-12-10T01:30:54 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmp670n1_hx/r.csv
+2026-12-10T01:30:55 [verif] backend=hibrido procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=250000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.334273 t_esquema=0.334467 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=250000 fin=500000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.307702 t_esquema=0.307870 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=500000 fin=750000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.313344 t_esquema=0.313500 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=750000 fin=1000000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.338668 t_esquema=0.338836 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.338973
+
+2026-12-10T01:30:55 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmp2ihsxbsr/r.csv
+2026-12-10T01:30:56 [verif] backend=hibrido procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=250000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.304889 t_esquema=0.305143 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=250000 fin=500000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.304539 t_esquema=0.304731 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=500000 fin=750000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.305957 t_esquema=0.306317 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=750000 fin=1000000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.305128 t_esquema=0.305346 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.306447
+
+2026-12-10T01:30:56 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpx_04fvbv/r.csv
+2026-12-10T01:30:56 [verif] backend=hibrido procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=250000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.331971 t_esquema=0.332331 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=250000 fin=500000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.298424 t_esquema=0.298762 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=500000 fin=750000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.330514 t_esquema=0.330867 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=750000 fin=1000000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.297898 t_esquema=0.298265 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.332383
+
+2026-12-10T01:30:56 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmp82ypmsjn/r.csv
+2026-12-10T01:30:57 [verif] backend=hibrido procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=250000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.304898 t_esquema=0.305330 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=250000 fin=500000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.302579 t_esquema=0.302990 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=500000 fin=750000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.329123 t_esquema=0.329545 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=750000 fin=1000000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.324204 t_esquema=0.324624 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.329672
+
+2026-12-10T01:30:57 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 1000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpfvnsotdy/r.csv
+2026-12-10T01:30:58 [verif] backend=hibrido procesos=4 n_solicitado=1000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=250000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.311741 t_esquema=0.311933 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=250000 fin=500000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.348110 t_esquema=0.348272 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=500000 fin=750000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.343714 t_esquema=0.343867 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=750000 fin=1000000 hilos=2 n_local=250000 nodo=aff95bae122e t_computo=0.317050 t_esquema=0.317212 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=1000000 suma_n_rangos=1000000 suma_hist=1000000 k=106165 estado=OK
+[verif] tiempo_s=0.348347
+
+2026-12-10T01:30:58 hibrido      n=1000000      4x2  media=0.3312s sd=0.0156s k=106165 equivalencia=ok ref=serial
+2026-12-10T01:30:58 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpd6ux2eqh/r.csv
+2026-12-10T01:31:01 [verif] backend=hibrido procesos=2 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=5000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.044289 t_esquema=3.044818 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.040593 t_esquema=3.040905 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.0449
+
+2026-12-10T01:31:01 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpc2bgyk7l/r.csv
+2026-12-10T01:31:05 [verif] backend=hibrido procesos=2 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=5000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.357249 t_esquema=3.357612 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.367805 t_esquema=3.368115 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.36818
+
+2026-12-10T01:31:05 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpuz62kt7n/r.csv
+2026-12-10T01:31:09 [verif] backend=hibrido procesos=2 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=5000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.299522 t_esquema=3.300023 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.296054 t_esquema=3.296493 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.30008
+
+2026-12-10T01:31:09 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmp1gn622tf/r.csv
+2026-12-10T01:31:12 [verif] backend=hibrido procesos=2 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=5000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.346108 t_esquema=3.346334 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.361067 t_esquema=3.361278 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.36134
+
+2026-12-10T01:31:12 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmp_y_ercdb/r.csv
+2026-12-10T01:31:16 [verif] backend=hibrido procesos=2 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=5000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.338823 t_esquema=3.339184 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.323515 t_esquema=3.323809 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.33925
+
+2026-12-10T01:31:16 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpys3d182d/r.csv
+2026-12-10T01:31:20 [verif] backend=hibrido procesos=2 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=5000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.262880 t_esquema=3.263192 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=5000000 fin=10000000 hilos=4 n_local=5000000 nodo=aff95bae122e t_computo=3.279797 t_esquema=3.280044 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.28011
+
+2026-12-10T01:31:20 hibrido      n=10000000     2x4  media=3.3298s sd=0.0384s k=1060442 equivalencia=ok ref=serial
+2026-12-10T01:31:20 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmp98mcim9s/r.csv
+2026-12-10T01:31:23 [verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.273168 t_esquema=3.273654 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.284527 t_esquema=3.284863 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.269572 t_esquema=3.270085 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.288894 t_esquema=3.289227 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.28941
+
+2026-12-10T01:31:23 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpiczjxamt/r.csv
+2026-12-10T01:31:27 [verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.404303 t_esquema=3.404600 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.412042 t_esquema=3.412291 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.416377 t_esquema=3.416700 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.408836 t_esquema=3.409103 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.41685
+
+2026-12-10T01:31:27 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmppv1rp5qg/r.csv
+2026-12-10T01:31:31 [verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.257072 t_esquema=3.257228 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.275062 t_esquema=3.275202 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.252038 t_esquema=3.252165 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.230185 t_esquema=3.230339 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.27532
+
+2026-12-10T01:31:31 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmp2hmegs0l/r.csv
+2026-12-10T01:31:34 [verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.315439 t_esquema=3.315710 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.313774 t_esquema=3.314087 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.324542 t_esquema=3.324784 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.319523 t_esquema=3.319780 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.32493
+
+2026-12-10T01:31:34 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpi926k9mk/r.csv
+2026-12-10T01:31:38 [verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.304096 t_esquema=3.304455 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.312359 t_esquema=3.312679 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.315591 t_esquema=3.315928 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.299082 t_esquema=3.299390 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.31609
+
+2026-12-10T01:31:38 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 10000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpks96uxfb/r.csv
+2026-12-10T01:31:42 [verif] backend=hibrido procesos=4 n_solicitado=10000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=2500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.369549 t_esquema=3.369769 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=2500000 fin=5000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.352573 t_esquema=3.352776 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=5000000 fin=7500000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.368688 t_esquema=3.368915 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=7500000 fin=10000000 hilos=2 n_local=2500000 nodo=aff95bae122e t_computo=3.360900 t_esquema=3.361089 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=10000000 suma_n_rangos=10000000 suma_hist=10000000 k=1060442 estado=OK
+[verif] tiempo_s=3.36981
+
+2026-12-10T01:31:42 hibrido      n=10000000     4x2  media=3.3406s sd=0.0543s k=1060442 equivalencia=ok ref=serial
+2026-12-10T01:31:42 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpxq9wkkgs/r.csv
+2026-12-10T01:32:16 [verif] backend=hibrido procesos=2 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=50000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=34.152491 t_esquema=34.152785 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=50000000 fin=100000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=34.131233 t_esquema=34.131586 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=34.1528
+
+2026-12-10T01:32:16 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpodci3sgd/r.csv
+2026-12-10T01:32:50 [verif] backend=hibrido procesos=2 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=50000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.573967 t_esquema=33.574505 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=50000000 fin=100000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.608035 t_esquema=33.608542 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.6086
+
+2026-12-10T01:32:50 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmprhluexmm/r.csv
+2026-12-10T01:33:24 [verif] backend=hibrido procesos=2 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=50000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.931102 t_esquema=33.931497 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=50000000 fin=100000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.885704 t_esquema=33.886134 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.9316
+
+2026-12-10T01:33:24 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpvhfztryj/r.csv
+2026-12-10T01:33:59 [verif] backend=hibrido procesos=2 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=50000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.960677 t_esquema=33.961127 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=50000000 fin=100000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.911796 t_esquema=33.912211 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.9612
+
+2026-12-10T01:33:59 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpmm82qkqz/r.csv
+2026-12-10T01:34:33 [verif] backend=hibrido procesos=2 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=50000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.695073 t_esquema=33.695595 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=50000000 fin=100000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=33.652673 t_esquema=33.653270 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.6957
+
+2026-12-10T01:34:33 $ mpirun -np 2 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 4 --schedule static --salida /tmp/tmpvuw2vky3/r.csv
+2026-12-10T01:35:07 [verif] backend=hibrido procesos=2 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=2 hilos_por_proceso=4 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=50000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=34.126364 t_esquema=34.126927 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=50000000 fin=100000000 hilos=4 n_local=50000000 nodo=aff95bae122e t_computo=34.121093 t_esquema=34.121624 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=34.127
+
+2026-12-10T01:35:07 hibrido      n=100000000    2x4  media=33.8648s sd=0.2102s k=10612438 equivalencia=ok ref=serial
+2026-12-10T01:35:07 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmprzw81wz9/r.csv
+2026-12-10T01:35:41 [verif] backend=hibrido procesos=4 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=25000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.521338 t_esquema=33.521494 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=25000000 fin=50000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.514232 t_esquema=33.514393 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=50000000 fin=75000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.485280 t_esquema=33.485472 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=75000000 fin=100000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.533387 t_esquema=33.533569 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.5337
+
+2026-12-10T01:35:41 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpp4g4leoy/r.csv
+2026-12-10T01:36:15 [verif] backend=hibrido procesos=4 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=25000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.630524 t_esquema=33.631037 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=25000000 fin=50000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.581419 t_esquema=33.581910 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=50000000 fin=75000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.613995 t_esquema=33.614487 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=75000000 fin=100000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.608580 t_esquema=33.609058 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.6311
+
+2026-12-10T01:36:15 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpwexx0o9n/r.csv
+2026-12-10T01:36:49 [verif] backend=hibrido procesos=4 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=25000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.811143 t_esquema=33.811657 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=25000000 fin=50000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.812301 t_esquema=33.812787 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=50000000 fin=75000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.781696 t_esquema=33.782235 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=75000000 fin=100000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.873629 t_esquema=33.874130 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.8743
+
+2026-12-10T01:36:49 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpoptvsid1/r.csv
+2026-12-10T01:37:24 [verif] backend=hibrido procesos=4 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=25000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=34.374182 t_esquema=34.374464 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=25000000 fin=50000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=34.403596 t_esquema=34.404050 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=50000000 fin=75000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=34.415912 t_esquema=34.416213 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=75000000 fin=100000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=34.354100 t_esquema=34.354573 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=34.4163
+
+2026-12-10T01:37:24 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmproy940ps/r.csv
+2026-12-10T01:37:58 [verif] backend=hibrido procesos=4 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=25000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.469220 t_esquema=33.469418 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=25000000 fin=50000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.530960 t_esquema=33.531166 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=50000000 fin=75000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.461833 t_esquema=33.462055 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=75000000 fin=100000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.510538 t_esquema=33.510772 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.5313
+
+2026-12-10T01:37:58 $ mpirun -np 4 --bind-to none -x OMP_PROC_BIND -x OMP_PLACES /work/build/docker/src/backends/hybrid/pp_hibrido --config /work/config/sintetico.yaml --n 100000000 --semilla 20261015 --config-id 0 --silencioso --hilos 2 --schedule static --salida /tmp/tmpbsrtgxzq/r.csv
+2026-12-10T01:38:32 [verif] backend=hibrido procesos=4 n_solicitado=100000000 nivel_hilos_mpi=MPI_THREAD_FUNNELED nucleo=pp_core
+[verif] hibrido procesos=4 hilos_por_proceso=2 nucleos_totales=8 schedule=static OMP_PROC_BIND=false OMP_PLACES=cores
+[verif] rango=0 inicio=0 fin=25000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.663283 t_esquema=33.663470 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=1 inicio=25000000 fin=50000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.605870 t_esquema=33.606142 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=2 inicio=50000000 fin=75000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.656871 t_esquema=33.657051 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] rango=3 inicio=75000000 fin=100000000 hilos=2 n_local=25000000 nodo=aff95bae122e t_computo=33.658027 t_esquema=33.658234 msg_env=0 msg_rec=0 bytes_env=0 bytes_rec=0
+[verif] comunicacion msg_esquema=0 bytes_esquema=0 reduccion=MPI_Reduce bytes_reduccion_por_rango=4112
+[verif] suma_n=100000000 suma_n_rangos=100000000 suma_hist=100000000 k=10612438 estado=OK
+[verif] tiempo_s=33.6635
+
+2026-12-10T01:38:32 hibrido      n=100000000    4x2  media=33.8233s sd=0.3543s k=10612438 equivalencia=ok ref=serial
+2026-12-10T01:38:32 escrito /work/results/bench/x3.csv (18 filas)

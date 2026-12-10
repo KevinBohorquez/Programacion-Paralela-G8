@@ -169,7 +169,7 @@ python3 scripts/bench/ejecutar_barridos.py --experimento x2 --backend serial,ope
 python3 scripts/bench/ejecutar_barridos.py --experimento x3 --backend serial,openmp,mpi_estatico,mpi_dinamico,hibrido --build-dir build/docker --recursos 8 --cargas 1e6,5e6,2e7
 ```
 
-> Afinidad del híbrido en estos barridos: `ejecutar_barridos.py` lanza el híbrido con `--bind-to none`, pero su `--omp-bind` vale `close` por defecto. Según [contratos.md §6](contratos.md#6-log-de-verificación-mpi), esa combinación puede apilar hilos de procesos distintos en los mismos núcleos; la columna `afinidad` del CSV registra el valor usado. Para medir el híbrido con la afinidad recomendada, agregue `--omp-bind false`.
+> Afinidad del híbrido en estos barridos: `ejecutar_barridos.py` lanza el híbrido con `--bind-to none` y, con `--omp-bind auto` (valor por defecto), `OMP_PROC_BIND=false`, la afinidad recomendada en [contratos.md §6](contratos.md#6-log-de-verificación-mpi); `close` apilaría hilos de procesos distintos en los mismos núcleos. La columna `afinidad` del CSV registra el valor usado.
 
 | Experimento | Qué varía | Por defecto |
 | --- | --- | --- |
