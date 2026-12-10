@@ -345,7 +345,7 @@ Estado: **No iniciado** (0 %) · semana S15
 2. Comprobar que T59–T61 tienen CSV y log versionados con el commit del binario.
 3. Reproducir la guía en la PC de referencia.
 4. Verificar que existe cada entregable.
-5. Ejecutar la corrida de respaldo de la demo.
+5. Comprobar que el video de respaldo de la demo se abre y que los logs de ensayo están versionados.
 6. Registrar el resultado y, si todo pasa, habilitar la etiqueta `entrega-final` de T44.
 
 - **Qué entregar:** `docs/verificacion-final.md`. Formato: Checklist MD con resultado y evidencia por punto.
@@ -475,11 +475,11 @@ Estado: **En curso** (70 %) · semana S15
 **Qué hacer:**
 
 1. Trabajo del equipo: cada integrante muestra lo que construyó (David el clúster, Ashley y Lita el ejecutable de tres niveles, Angela los resultados X8, Rhamses el relato).
-2. Ensayar el día previo, medir la duración y guardar el log. La corrida de respaldo en la PC de referencia se comprueba dentro de T57.
+2. Ensayar el día previo, medir la duración y guardar el log. El respaldo es el video grabado de un ensayo completo (fuera del repositorio por su tamaño) junto con los logs de ensayo versionados; T57 comprueba que el video se abre.
 
-- **Qué entregar:** `scripts/run/demo-cluster.ps1`. Formato: PowerShell, log de ensayo y resultados CSV de respaldo.
+- **Qué entregar:** `scripts/demo/panel_cluster.py`. Formato: panel en la terminal de master, logs de ensayo y video de respaldo.
 - **Entradas y dependencias:** Clúster T25; tres niveles T54–T55; X8 T56; versión etiquetada T44; script `demo-cluster.ps1`.
-- **Evidencia:** Log de ensayo fechado, comando único de demo y `results/demo/respaldo.csv` validado.
+- **Evidencia:** Log de ensayo fechado, comando único de demo (`panel_cluster.py`) y video de respaldo de un ensayo completo. Decisión del 09/12: el video y los logs (`results/bench/heterogeneo/demo_*.log`, todos los bloques en código 0 y el mismo k) reemplazan a `results/demo/respaldo.csv`, que venía de `demo-cluster.ps1`, ya sustituido por el panel.
 - **Criterio de aceptación:** Ensayo del equipo con log de ejecución el día previo; cada integrante muestra su parte.
 - **Revisor:** David (R1)
 - **Fecha límite:** 01/12 (martes 23:59 de S15)
