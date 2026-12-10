@@ -22,9 +22,9 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | Integrante | Tareas | Pendientes | Tareas con ficha |
 | --- | --- | --- | --- |
 | [David (R1)](#david-r1--integración-mpi-clúster-y-entregas) | 11 | 3 | T44, T49, T52 |
-| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 2 | T34, T61 |
-| [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 1 | T59 |
-| [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 1 | T60 |
+| [Angela (R2)](#angela-r2--datos-riesgo-y-campañas-x3-x6-y-x8) | 10 | 1 | T34 |
+| [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 0 | — |
+| [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 1 | T57 |
 | [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 4 | T33, T45, T46, T50 |
 | [Equipo](#tareas-del-equipo) | 1 | 1 | T51 |
@@ -133,7 +133,7 @@ Las corridas pendientes y los respaldos siguen abiertos; este avance no cambia l
 | T35 | Calcular riesgo, IC Wilson, banda bootstrap y curva riesgo–capacidad | Completado | Rhamses (R6) | 10/11 |
 | T42 | Ejecutar X7 para U=30/50/80 mm y normal/El Niño | Completado | Rhamses (R6) | 17/11 |
 | T56 | Medir X8 de los tres niveles: MPI, MPI+OpenMP, MPI+OpenMP+GPU y las tres en una sola PC | Completado | Rhamses (R6) | 01/12 |
-| T61 | Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸ y 8 recursos en la PC de referencia | No iniciado | Lita (R4) | 01/12 |
+| T61 | Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸ y 8 recursos en la PC de referencia | Completado | Lita (R4) | 01/12 |
 
 - **T31 (completada):** X2 y X3 medidos el 26/10 en la misma sesión (X3 solo con 10⁶, 5×10⁶ y 2×10⁷); cifras provisionales; la nueva medición es T60 (X2) y T61 (X3).
 
@@ -171,7 +171,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T61 — Medir de nuevo X3 con cargas 10⁶/10⁷/10⁸ y 8 recursos en la PC de referencia
 
-Estado: **No iniciado** (0 %) · semanas S14–S15
+Estado: **Completado** (100 %) · medido el 09/12
+
+**Resultado (09/12):** `results/bench/x3.csv` con N = 10⁶, 10⁷ y 10⁸ y 8 recursos, 18 filas (el híbrido con 2×4 y 4×2), cinco repeticiones y `equivalente = 1` en todas, medido en la PC de referencia con el commit `a0fb845`. La decisión de no medir 10⁹ está en `x3.log` y en la metodología del informe.
 
 **Qué hacer:**
 
@@ -188,7 +190,7 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 - **Evidencia:** `results/bench/x3.csv` y `x3.log` con commit del binario, hardware, host en reposo, cinco tiempos por punto, `equivalente = 1` y cada excepción declarada.
 - **Criterio de aceptación:** `results/bench/x3.csv` con N = 10⁶, 10⁷ y 10⁸ y 8 recursos por backend, calentamiento y cinco tiempos por punto, host en reposo y binario actual; la decisión de no medir 10⁹ declarada en el log y en el informe; log versionado.
 - **Revisor:** Lita (R4)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
+- **Fecha límite:** 01/12 (martes 23:59 de S15); cerrada el 09/12
 
 ### Ashley (R3) — núcleo, pruebas, imagen Docker, T1 y lado CPU de los tres niveles
 
@@ -205,7 +207,7 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 | T37 | Documentar procesos MPI, hilos OpenMP, reducción y afinidad | Completado | David (R1) | 10/11 |
 | T48 | Preparar anexo de reproducibilidad y esquemas de datos | Completado | David (R1) | 24/11 |
 | T54 | Lado CPU del ejecutable de tres niveles `pp_mpi_omp_cuda`: trabajador E2 con OpenMP por bloque | Completado | Lita (R4) | 24/11 |
-| T59 | Medir de nuevo T1 secuencial con el binario actual de master en la PC de referencia | En curso | David (R1) | 24/11 |
+| T59 | Medir de nuevo T1 secuencial con el binario actual de master en la PC de referencia | Completado | David (R1) | 24/11 |
 
 - **T14 (completada):** T1 medido y versionado el 15/10 (`results/bench/secuencial_t1.csv`, `results/evidencia/t14_medir_secuencial.log`); la nueva medición con el binario actual es T59.
 
@@ -223,7 +225,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T59 — Medir de nuevo T1 secuencial con el binario actual de master en la PC de referencia
 
-Estado: **En curso** (50 %) · semana S14
+Estado: **Completado** (100 %) · medido el 09/12
+
+**Resultado (09/12):** T1 = 47,12 s (desviación 0,14 s, N = 2×10⁷), 2,356 µs por temporada, k idéntico en seis corridas, en la PC de referencia con el commit `a0fb845` (`results/bench/secuencial_t1.csv` y `results/evidencia/t59_medir_secuencial.log`; pruebas previas en `t59_pruebas_pc_referencia.log`). El T1 de octubre (59,70 s, commit `43be549`) queda en `secuencial_t1_43be549.csv`: es la referencia de `openmp.csv`, `mpi.csv` e `hibrido.csv`, que no se volvieron a medir.
 
 **Avance (03/12):** T1 = 41,51 s (N = 2×10⁷, desviación 0,19 s, k idéntico en seis corridas) con el binario `55838b0` en la PC `master` del laboratorio (`results/bench/laboratorio/secuencial_t1_master.csv`). Sirve como T1 de las mediciones del clúster, pero no reemplaza la medición en la PC de referencia con el binario de `master`.
 
@@ -242,7 +246,7 @@ Estado: **En curso** (50 %) · semana S14
 - **Evidencia:** `results/bench/secuencial_t1.csv` y `results/evidencia/t59_medir_secuencial.log` con comando, fecha, commit del binario, imagen, host en reposo, cinco tiempos y k idéntico.
 - **Criterio de aceptación:** `results/bench/secuencial_t1.csv` con calentamiento, cinco tiempos, media, desviación, CPU y commit del binario actual de master, medido con el host en reposo; log versionado; la referencia T1 de X1–X3 y del informe queda actualizada.
 - **Revisor:** David (R1)
-- **Fecha límite:** 24/11 (martes 23:59 de S14)
+- **Fecha límite:** 24/11 (martes 23:59 de S14); cerrada el 09/12
 
 ### Lita (R4) — correctitud, barridos X1–X2 y extensión CUDA
 
@@ -262,7 +266,7 @@ Estado: **En curso** (50 %) · semana S14
 | T41 | Integrar GPU como trabajador MPI y comparar CPU frente a CPU+GPU | Completado | David (R1) | 17/11 |
 | T55 | Lado GPU de `pp_mpi_omp_cuda`: GPU para el primer rango local de cada PC con GPU y vuelta a CPU sin GPU | Completado | Ashley (R3) | 24/11 |
 | T58 | Corregir `kernel.cu` (liberación ante fallo de `cudaMalloc` y errores de versión) y regenerar la evidencia CUDA final | Completado | Ashley (R3) | 24/11 |
-| T60 | Medir de nuevo X1 fuerte y X2 débil con el binario actual en la PC de referencia | No iniciado | Ashley (R3) | 01/12 |
+| T60 | Medir de nuevo X1 fuerte y X2 débil con el binario actual en la PC de referencia | Completado | Ashley (R3) | 01/12 |
 
 - **T30 (completada):** X1 medido el 26/10 (5 backends, 1–16 recursos, 5 repeticiones, N = 2×10⁷); la sesión se declaró no válida como referencia por carga ajena ([guion de la semana 11](guion-exposicion-semana-11.md)) y la nueva medición es T60.
 
@@ -302,7 +306,9 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 #### T60 — Medir de nuevo X1 fuerte y X2 débil con el binario actual en la PC de referencia
 
-Estado: **No iniciado** (0 %) · semanas S14–S15
+Estado: **Completado** (100 %) · medido el 09/12
+
+**Resultado (09/12):** medido en la PC de referencia (Ultra 9 275HX, Docker sobre WSL2) con el commit `a0fb845`, cinco repeticiones y calentamiento. `x1.csv` y `x2.csv` tienen 25 filas cada uno, `equivalente = 1` en todas y ningún punto sobresuscrito (24 núcleos). X1 se midió con N = 2×10⁷ en lugar de 2×10⁸ (excepción declarada en `x1.log`): con 16 recursos el speedup frente al serial de la misma campaña va de 10,3 (E2) a 11,2 (híbrido 2×8). X2 usa 2,5×10⁶ escenarios por recurso.
 
 **Qué hacer:**
 
@@ -319,7 +325,7 @@ Estado: **No iniciado** (0 %) · semanas S14–S15
 - **Evidencia:** `results/bench/x1.csv`, `x1.log`, `x2.csv` y `x2.log` con commit del binario, hardware, host en reposo, cinco tiempos por punto, `equivalente = 1` y el N elegido.
 - **Criterio de aceptación:** `results/bench/x1.csv` y `x2.csv` con serial, OpenMP, MPI E1, MPI E2 e híbrido para 1/2/4/8/16 recursos, calentamiento y cinco tiempos por punto, host en reposo y binario actual; V1 equivalente en todas las filas antes de calcular speedup; N de X1 declarado en el CSV y en el informe; logs versionados.
 - **Revisor:** Ashley (R3)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
+- **Fecha límite:** 01/12 (martes 23:59 de S15); cerrada el 09/12
 
 ### Miguel (R5) — verificación final de la entrega
 
