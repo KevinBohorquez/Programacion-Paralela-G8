@@ -26,10 +26,12 @@ Cada integrante tiene primero una tabla con todas sus tareas y después una fich
 | [Ashley (R3)](#ashley-r3--núcleo-pruebas-imagen-docker-t1-y-lado-cpu-de-los-tres-niveles) | 12 | 0 | — |
 | [Lita (R4)](#lita-r4--correctitud-barridos-x1x2-y-extensión-cuda) | 15 | 0 | — |
 | [Miguel (R5)](#miguel-r5--verificación-final-de-la-entrega) | 1 | 0 | — |
-| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 10 | 1 | T50 |
+| [Rhamses (R6)](#rhamses-r6--cronograma-documentación-informe-y-exposición) | 9 | 0 | — |
 | [Equipo](#tareas-del-equipo) | 1 | 0 | — |
 
 **T53 retirada (07/12).** Por decisión del equipo se eliminó «Exponer el proyecto y registrar preguntas y respuestas» (`docs/acta-exposicion-final.md`). Su ID no se reutiliza y el validador la excluye (`RETIRED` en `scripts/validar_cronograma.py`).
+
+**T50 retirada (09/12).** Por decisión del equipo se eliminó «Preparar presentación y guion de exposición» (`presentacion/proyecto-final.pptx`); la presentación queda fuera del repositorio y de la entrega versionada. Su ID no se reutiliza y el validador la excluye.
 
 ### David (R1) — integración, MPI, clúster y entregas
 
@@ -117,7 +119,7 @@ Estado: **Completado** (100 %) · 09/12
 4. Registrar commit/tag y comprobar que paquete se abre en equipo distinto.
 
 - **Qué entregar:** `docs/manifiesto-entrega.md`. Formato: Manifiesto MD con rutas, hashes, commit/tag y enlaces al paquete final.
-- **Entradas y dependencias:** Tag T44; PDF T49; diapositivas T50; demo T51.
+- **Entradas y dependencias:** Tag T44; PDF T49; demo T51.
 - **Evidencia:** `docs/manifiesto-entrega.md` con ruta, hash, versión y enlace de cada artefacto.
 - **Criterio de aceptación:** Índice de archivos con hashes y enlaces al commit/tag `entrega-final`.
 - **Revisor:** Rhamses (R6)
@@ -359,7 +361,7 @@ Estado: **Completado** (100 %) · 09/12
 6. Registrar el resultado y, si todo pasa, habilitar la etiqueta `entrega-final` de T44.
 
 - **Qué entregar:** `docs/verificacion-final.md`. Formato: Checklist MD con resultado y evidencia por punto.
-- **Entradas y dependencias:** CI de master; V1–V8; mediciones T59–T61; X8 T56; informe T46; diapositivas T50; demo T51.
+- **Entradas y dependencias:** CI de master; V1–V8; mediciones T59–T61; X8 T56; informe T46; demo T51.
 - **Evidencia:** `docs/verificacion-final.md` con fecha, commit verificado y enlace a la evidencia de cada punto.
 - **Criterio de aceptación:** `docs/verificacion-final.md` con cada punto comprobado y su evidencia; habilita la etiqueta de T44.
 - **Revisor:** David (R1)
@@ -378,7 +380,6 @@ Estado: **Completado** (100 %) · 09/12
 | T45 | Generar figuras finales de rendimiento, riesgo y sensibilidad | Completado | Angela (R2) | 17/11 (vencida) |
 | T46 | Integrar informe IEEE con problema, modelo, método y resultados | Completado | David (R1) | 24/11 |
 | T47 | Vincular cada referencia IEEE con una decisión de diseño | Completado | Angela (R2) | 24/11 |
-| T50 | Preparar presentación y guion de exposición | No iniciado | David (R1) | 01/12 |
 
 #### T01 — Cerrar la definición única y registrar aprobación interna del equipo
 
@@ -390,7 +391,7 @@ Estado: **Completado** (100 %) · revisado el 07/12
 
 Estado: **Completado** (100 %) · revisado el 07/12
 
-- **Evidencia:** Cronograma interno con 60 IDs (T01–T61 sin T53) y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
+- **Evidencia:** Cronograma interno con 60 IDs (T01–T61 sin T53; 59 desde el retiro de T50 el 09/12) y los estados revisados el 07/12; `scripts/validar_cronograma.py` en verde (`results/evidencia/t07_validar_cronograma.log`).
 
 #### T33 — Calcular tiempo, speedup, eficiencia, throughput y Karp–Flatt de X1–X4
 
@@ -457,23 +458,6 @@ Estado: **Completado** (100 %) · 09/12
 - **Revisor:** David (R1)
 - **Fecha límite:** 24/11 (martes 23:59 de S14)
 
-#### T50 — Preparar presentación y guion de exposición
-
-Estado: **No iniciado** (0 %) · semana S15
-
-**Qué hacer:**
-
-1. Construir diapositivas de problema, método, versiones, validación, 2/4/8/16, riesgo y conclusiones.
-2. Asignar turnos y tiempos a seis.
-3. Ensayar con cifras verificadas.
-
-- **Qué entregar:** `presentacion/proyecto-final.pptx`; `presentacion/proyecto-final.pdf`. Formato: Presentación PPTX/PDF y guion de los seis integrantes.
-- **Entradas y dependencias:** Informe T46; figuras T45; X8 T56; demo T51; seis integrantes.
-- **Evidencia:** `presentacion/proyecto-final.pptx` y PDF; guion con diapositiva, responsable, duración y mensaje principal.
-- **Criterio de aceptación:** Diapositivas con una conclusión por gráfico y guion asignado a los seis integrantes.
-- **Revisor:** David (R1)
-- **Fecha límite:** 01/12 (martes 23:59 de S15)
-
 ### Tareas del equipo
 
 Trabajo de los seis integrantes; la columna «Responsable» del Excel dice «Todos».
@@ -507,14 +491,14 @@ Estado: **Completado** (100 %) · 09/12
 ```text
 T59 T1 (Ashley) ─┬─> T60 X1–X2 (Lita) ──┐
                  └─> T61 X3 (Angela) ───┴─> T33 análisis (Rhamses) ─┐
-T54 (Ashley) ─┐                                                     ├─> T46 informe, T50 (Rhamses) ─> T57 verificación (Miguel) ─> T44 etiqueta (David)
+T54 (Ashley) ─┐                                                     ├─> T46 informe (Rhamses) ───────> T57 verificación (Miguel) ─> T44 etiqueta (David)
 T55 (Lita)  ──┼─> T56 X8 (Angela) ──────────────────────────────────┘
 T25 (David) ──┘          └─> T51 demo (equipo)
 ```
 
 - T59 va primero: T60, T61 y T56 usan su T1 como referencia secuencial.
 - T54, T55 y T25 se trabajan en paralelo; T56 necesita las tres.
-- T46 y T50 esperan las cifras de T33 (con los datos de T60 y T61) y de T56.
+- T46 espera las cifras de T33 (con los datos de T60 y T61) y de T56.
 - T51 se ensaya después de T56 y su respaldo se comprueba en T57; T57 también comprueba que T59–T61 tienen CSV y log versionados.
 
 ## Comparación de 2, 4, 8 y 16 recursos

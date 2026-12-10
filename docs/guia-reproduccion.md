@@ -429,4 +429,4 @@ git commit -m "docs(T52): manifiesto de la entrega final"
 git push -u origin docs/manifiesto-entrega   # y PR a master
 ```
 
-Para comprobar el paquete en otra PC, con el manifiesto ya fusionado: clonar el repositorio (master) y correr `python3 scripts/manifiesto_entrega.py --ref entrega-final --verificar`, que debe decir «manifiesto coincide». Si la presentación (T50) se agrega después de la etiqueta, se vuelve a etiquetar con `git tag -f -a entrega-final` y `git push -f origin entrega-final`, y se regenera el manifiesto.
+Para comprobar el paquete en otra PC, con el manifiesto ya fusionado: clonar el repositorio (master) y correr `python3 scripts/manifiesto_entrega.py --ref entrega-final --verificar`, que debe decir «manifiesto coincide». Si después de la etiqueta entra otro cambio a la entrega, se vuelve a etiquetar con `git tag -f -a entrega-final` y `git push -f origin entrega-final`, y se regenera el manifiesto.
