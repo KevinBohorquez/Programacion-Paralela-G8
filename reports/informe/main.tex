@@ -29,8 +29,8 @@
 
 \title{Estimación paralela del riesgo de inundación urbana ante lluvias mediante simulación Monte Carlo distribuida}
 
-% TODO-T46: completar apellidos y correos institucionales de los integrantes.
-\author{\IEEEauthorblockN{David, Angela, Ashley, Lita, Miguel y Rhamses}
+% TODO-T46: agregar los correos institucionales si el formato de entrega los pide.
+\author{\IEEEauthorblockN{Elizabeth Ashley Bayona Vera, Kevin Bohorquez Huaringa, Miguel Giron Altamirano,\\ Lita Nikole Huanca Tapia, David Sevan Reyes y Angela Estrella Silva Medrano}
 \IEEEauthorblockA{Grupo 8 --- Programación Concurrente y Paralela\\
 Facultad de Ingeniería de Sistemas e Informática\\
 Universidad Nacional Mayor de San Marcos, Lima, Perú}}
@@ -38,8 +38,7 @@ Universidad Nacional Mayor de San Marcos, Lima, Perú}}
 \maketitle
 
 \begin{abstract}
-Se presenta un simulador Monte Carlo, escrito en C++17, que estima la probabilidad de que el agua acumulada en una zona urbana supere un umbral crítico durante una temporada de lluvias, en función de la capacidad de drenaje. La lluvia diaria se genera con una cadena de Markov de dos estados y montos gamma calibrados con series del SENAMHI para estaciones de la costa norte y de Lima, separando años normales y años El Niño según el Índice Costero El Niño. La acumulación sigue la recursión de Lindley. El cómputo se paraleliza con OpenMP, con MPI en dos esquemas (reparto estático con reducción y maestro--trabajador dinámico) y con un esquema híbrido MPI + OpenMP, desplegados en un clúster de tres PC con Open MPI sobre TCP; una extensión CUDA agrega la GPU como trabajador del esquema maestro--trabajador. Un generador Philox basado en contador hace que todos los backends produzcan conteos idénticos bit a bit. En el equipo de referencia, con $N = 2\times10^{7}$ temporadas, la versión secuencial tarda \qty{59.70}{\second} y OpenMP con 16 hilos alcanza un speedup de \num{10.94}.
-% TODO-T46: completar el resumen con MPI, híbrido, X1--X3 y los resultados científicos (T33, T35, T42).
+Se presenta un simulador Monte Carlo, escrito en C++17, que estima la probabilidad de que el agua acumulada en una zona urbana supere un umbral crítico durante una temporada de lluvias, en función de la capacidad de drenaje. La lluvia diaria se genera con una cadena de Markov de dos estados, montos gamma y una escala aleatoria por temporada (H5), calibrados con series del SENAMHI de cinco estaciones de Piura, Tumbes y Lima, separando años normales y El Niño. La acumulación sigue la recursión de Lindley. El cómputo se paraleliza con OpenMP, con MPI en dos esquemas (reparto estático con reducción y maestro--trabajador), con MPI + OpenMP y con CUDA, hasta un ejecutable de tres niveles MPI + OpenMP + GPU; un generador Philox basado en contador hace que todos den conteos idénticos bit a bit. En el equipo de referencia, el híbrido alcanza un speedup de 11,2 con 16 núcleos; en un clúster de tres PC iguales llega a 39,7, y en tres PC distintas el maestro--trabajador tarda un 40\,\% menos que el reparto estático. La campaña de $1{,}87\times10^{10}$ temporadas muestra que Tumbes es la zona más expuesta: con 6~mm/día de drenaje se inunda en el 30\,\% de las temporadas normales y en el 60\,\% de las El Niño.
 \end{abstract}
 
 \begin{IEEEkeywords}

@@ -1,10 +1,16 @@
 \section{Conclusiones}
 \label{sec:conclusiones}
 
-% TODO-T46: redactar cuando estén T33, T35, T42 y V6. Una conclusión por pregunta y por criterio, cada una con su evidencia:
-%   (1) correctitud: V1/V3/V4/V5 aprobadas; equivalencia bit a bit en todos los backends gracias a Philox;
-%   (2) rendimiento OpenMP, MPI E1/E2 e híbrido (speedup, eficiencia, Karp–Flatt) y límites del hardware (P/E solo como hipótesis, sin confirmar);
-%   (3) E1 frente a E2 en nodos heterogéneos (H2);
-%   (4) riesgo por zona y régimen, capacidad mínima C* y efecto de El Niño;
-%   (5) limitaciones: V6 en la cola, modelo no hidráulico, CUDA en desarrollo (EXT1/EXT2); trabajo futuro (variante scan de Lindley).
-\textit{[Pendiente: conclusiones, T46.]}
+\textbf{Correctitud.} Un generador Philox basado en contador, con reducciones solo de enteros, basta para que los ocho ejecutables den resultados idénticos bit a bit. La equivalencia V1 se comprobó en cada corrida de rendimiento, incluidas las de GPU y las de los dos clústeres, y las pruebas V1--V8 están aprobadas. Cada medición fue, por eso, también una prueba de correctitud.
+
+\textbf{Rendimiento en una PC.} En el equipo de referencia, con el binario actual, OpenMP, E1 y el híbrido escalan de forma casi ideal hasta 4 recursos, alcanzan 0,92--0,94 de eficiencia con 8 y 0,69--0,70 con 16; el mejor speedup con 16 recursos es 11,24 (híbrido $2\times8$). La fracción de Karp--Flatt no pasa de 0,03 y la escalabilidad débil se mantiene en 1,00 hasta 4 recursos. La pérdida a partir de 8 recursos es compatible con el límite de 8 núcleos P del equipo, pero esa explicación queda como hipótesis sin confirmar. X3 muestra un costo proporcional a $N$ sin costo fijo apreciable desde $10^{6}$ temporadas.
+
+\textbf{Rendimiento distribuido.} En el clúster de tres PC iguales del laboratorio, el híbrido con un proceso por PC llegó a un speedup de 39,7 frente al $T_1$ de esa PC, y la combinación MPI + OpenMP + GPU a 34,9 con la carga de X8, un 16--20\,\% menos de tiempo que MPI solo.
+
+\textbf{Esquema MPI y hardware.} El esquema conveniente depende de las PC (Tabla~\ref{tab:e1e2-het}). Con PC iguales gana el reparto estático E1, que no se comunica durante el cómputo; con PC distintas gana el maestro--trabajador E2, que con 16 procesos tardó un 40\,\% menos porque manda más lotes a la PC rápida. El lote por defecto de \num{62500} temporadas quedó a menos del 3\,\% del mejor.
+
+\textbf{GPU.} Una RTX~4060 completa, aun en doble precisión, rinde como unos 10 núcleos de CPU en este problema, y como trabajador de la cola E2 recibe el 75\,\% del trabajo sin ajuste manual.
+
+\textbf{Riesgo.} Con $C = 6$~mm/día y $U = \qty{50}{\milli\metre}$, Tumbes es la zona más expuesta: El Tigre se inunda en el 30\,\% de las temporadas normales y en el 60\,\% de las El Niño, y en El Niño ninguna capacidad hasta 65~mm/día baja el riesgo del 10\,\%. Piura tiene riesgo bajo en año normal y alto en El Niño, que exige entre 32 y 47~mm/día para quedar en 10\,\%. Lima-Chosica tiene un riesgo casi nulo en año normal y del 1,5\,\% en El Niño. El umbral cambia el orden de magnitud del riesgo donde este es bajo, pero no el orden de las zonas.
+
+\textbf{Validación y limitaciones.} La comparación con las series observadas fue la que más cambió los resultados: sin la escala por temporada H5 el modelo subestimaba los años normales y exageraba los El Niño; con H5, V6 pasa en los 16 grupos, aunque en parte dentro de muestra. Las probabilidades dependen de un modelo de un solo depósito sin hidráulica, y la banda bootstrap no cubre el error de su forma. Como trabajo futuro quedan una formulación de Lindley como prefijo en la GPU, una versión Pthreads, un tercer esquema algorítmico medido y la grilla de capacidades con otros umbrales.
